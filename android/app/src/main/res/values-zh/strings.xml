@@ -1,0 +1,309 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 简体中文。First language to build and test (D13). Say it the way a grandchild would. -->
+<resources>
+    <string name="a11y_label">CucuTech 小帮手</string>
+    <string name="a11y_description">让 CucuTech 看到屏幕，在阿公阿嬷需要帮忙时指出要按哪里。只有在帮忙的时候才会看屏幕。</string>
+
+    <string name="bubble_label">帮我</string>
+    <string name="sheet_help_me">帮帮我</string>
+    <string name="sheet_close">关掉</string>
+    <string name="tool_read">读给我听</string>
+
+    <string name="listen_prompt">你想做什么？请跟我说。</string>
+    <string name="listen_hearing">我在听…</string>
+    <string name="listen_heard">你说：%1$s\n我看看…</string>
+    <string name="listen_or_choose">请按你想做的事。</string>
+    <string name="listen_choose_title">或者按一个：</string>
+    <string name="confirm_goal">你是想：%1$s，对吗？</string>
+    <string name="listen_say_again">好的。请你再说一次，慢慢说。</string>
+    <string name="read_by_default">你没有说话，我先告诉你这一页在说什么。</string>
+    <string name="btn_see_more">🔎 上网看更多</string>
+    <string name="web_searching">我帮你上网找一找。</string>
+    <string name="web_opened">这是 Google 找到的。要我读给你听吗？</string>
+    <string name="answer_thinking">我想一想…</string>
+    <string name="thinking">我看看…</string>
+
+    <string name="btn_say_again">🔁 再说一次</string>
+    <string name="btn_do_it">✋ 帮我按</string>
+    <string name="btn_call">📞 叫家人</string>
+    <string name="btn_stop">停</string>
+    <string name="btn_done_step">✓ 我做好了</string>
+    <string name="btn_yes">好</string>
+    <string name="btn_yes_delete">好，删除</string>
+    <string name="btn_no">不要</string>
+    <string name="btn_keep_trying">我再试试</string>
+    <string name="btn_ok">好</string>
+    <string name="btn_ok_now">现在好了</string>
+    <string name="btn_back_more">再退一步</string>
+
+    <string name="helping_badge">CucuTech 帮忙中</string>
+    <string name="step_wrong_tap">没关系。按发亮的地方。</string>
+    <string name="step_not_worked">好像没有成功。没关系，我们再试一次。</string>
+    <string name="step_offer_help">要我帮你按吗？还是叫家人？</string>
+    <string name="its_okay">没关系。</string>
+    <string name="doing_it">好，我帮你按。</string>
+    <string name="going_back">我帮你退回去。</string>
+    <string name="confirm_destructive">这会删除：%1$s。\n确定吗？</string>
+    <string name="confirm_destructive_generic">这会删除东西。\n确定吗？</string>
+    <string name="confirm_spending">这一步会花钱（叫车、买东西或付款）。请先看清楚价钱。要继续吗？</string>
+    <string name="confirm_type">我帮你写：%1$s。\n可以吗？</string>
+
+    <string name="done_well">做好了！你真棒！</string>
+    <string name="not_sure">这个我不太确定。要不要叫家人？</string>
+    <string name="ask_is_done">这样好了吗？是你要的吗？</string>
+    <string name="blocked">这是钱或密码的地方，我不能帮你按。要不要叫家人？</string>
+    <string name="not_installed">这个手机没有这个应用。要不要叫家人？</string>
+    <string name="ai_error">我现在想不到。等一下再试，或者叫家人。</string>
+    <string name="calling">我帮你打给 %1$s。</string>
+    <string name="no_contact">家人还没有放电话号码。请叫他们帮你设定。</string>
+    <string name="stopped">好，我停了。</string>
+
+    <string name="wrong_start">没关系，我带你回去。</string>
+    <string name="wrong_done">现在好了吗？</string>
+    <string name="read_nothing">这里没有字可以读。</string>
+    <string name="read_preparing">我读给你听…</string>
+    <string name="scam_checking">我帮你看看这个信息…</string>
+    <string name="scam_safe">看起来没问题。</string>
+    <string name="scam_suspicious">要小心，这个怪怪的。\n不要按链接，不要转钱。</string>
+    <string name="scam_scam">这很像骗子！\n不要按链接，不要转钱，不要给任何号码。</string>
+    <string name="scam_unknown">我不能确定。做任何事之前，先问家人。</string>
+    <string name="scam_ask_family">📞 问家人</string>
+    <string name="call_choose">你要打给谁？</string>
+
+    <string name="setup_title">设定 CucuTech</string>
+    <string name="setup_intro">帮阿公或阿嬷设定一次就好，大约 5 分钟。</string>
+    <string name="setup_lang_title">1. 语言</string>
+    <string name="setup_lang_body">CucuTech 要说什么语言？</string>
+    <string name="setup_perm_title">2. 麦克风、电话和提醒</string>
+    <string name="setup_perm_body">让他们可以跟 CucuTech 说话，卡住的时候也可以打给你，吃药和看医生的提醒也能跳出来。</string>
+    <string name="setup_perm_btn">允许</string>
+    <string name="setup_restricted_title">3. 允许受限制的设置</string>
+    <string name="setup_restricted_body">不是从 Play 商店装的应用，Android 会挡住小帮手。打开“应用信息”，按右上角 ⋮，再按“允许受限制的设置”。（如果看不到 ⋮，先做第 4 步，试过一次之后才会出现。）</string>
+    <string name="setup_restricted_btn">打开应用信息</string>
+    <string name="setup_a11y_title">4. 打开小帮手</string>
+    <string name="setup_a11y_body">找“已下载的应用”或“已安装的服务”，选“CucuTech 小帮手”，然后打开。</string>
+    <string name="setup_a11y_btn">打开无障碍设置</string>
+    <string name="setup_battery_title">5. 让小帮手一直醒着</string>
+    <string name="setup_battery_body_honor">荣耀：设置 → 应用 → 应用启动管理 → CucuTech → 关掉“自动管理”，再把三个开关都打开。</string>
+    <string name="setup_battery_body_generic">允许 CucuTech 在后台运行，并关掉它的省电限制。</string>
+    <string name="setup_battery_btn">打开自启动设置</string>
+    <string name="setup_battery_ignore_btn">关掉 CucuTech 的省电限制</string>
+    <string name="setup_family_title">6. 家人电话</string>
+    <string name="setup_family_body">卡住的时候，CucuTech 要打给谁？</string>
+    <string name="setup_family_name">名字</string>
+    <string name="setup_family_phone">电话号码</string>
+    <string name="setup_save">保存</string>
+    <string name="setup_doit_title">允许“帮我按”</string>
+    <string name="setup_doit_body">CucuTech 可以帮他们按。会删除东西的，一定先问。</string>
+    <string name="setup_status_on">小帮手已打开 ✓</string>
+    <string name="setup_status_off">小帮手没有打开</string>
+    <string name="setup_try">试试看：在任何画面按橙色的“帮我”按钮。</string>
+    <string name="setup_ai_on">AI：已连接（%1$s）</string>
+    <string name="setup_ai_off">AI：还没设定。内置的任务还是可以用。请在 android/local.properties 加 LLM_API_KEY。</string>
+    <string name="setup_done_badge">完成 ✓</string>
+    <string name="setup_recent">最近的帮忙</string>
+
+    <!-- Home screen (elder-facing, after setup) -->
+    <string name="again_start">好，我们再做一次：%1$s</string>
+    <string name="home_hello">你好！我在这里帮你。</string>
+    <string name="home_bubble_title">帮我按钮</string>
+    <string name="home_bubble_on">开着。橙色的“帮我”按钮在你的画面上。</string>
+    <string name="home_bubble_off">关了。“帮我”按钮藏起来了。</string>
+    <string name="home_helper_off">小帮手关掉了。请叫家人帮你打开。</string>
+    <string name="home_helper_off_btn">打开小帮手（家人用）</string>
+    <string name="home_call">📞 打给 %1$s</string>
+    <string name="home_history_title">你之前问过的</string>
+    <string name="home_history_empty">还没有。按“帮我”，告诉我你想做什么。</string>
+    <string name="home_again">🔁 再做一次</string>
+    <string name="home_status_done">✅ 做好了</string>
+    <string name="home_status_family">📞 打给家人了</string>
+    <string name="home_status_other">还没做完</string>
+    <string name="time_today">今天 %1$s</string>
+    <string name="time_yesterday">昨天 %1$s</string>
+    <string name="home_family_settings">⚙️ 家人设定</string>
+    <string name="setup_finish">完成：去主画面</string>
+    <string name="setup_switch_title">让应用自己打开小帮手（可选）</string>
+    <string name="setup_switch_body">有些手机（包括荣耀）会自己关掉小帮手。用电脑执行一次：adb shell pm grant com.cucutech android.permission.WRITE_SECURE_SETTINGS。之后应用里的“帮我按钮”开关就能直接打开小帮手，不用进设置。</string>
+
+    <!-- Close an advert -->
+    <string name="ad_looking">我找一找关掉的地方…</string>
+    <string name="ad_wait">这个广告还不能关，我等几秒。</string>
+    <string name="ad_closing">找到了，我帮你关掉广告。</string>
+    <string name="ad_press_here">按发亮的小叉叉，就可以关掉广告。</string>
+    <string name="ad_opened_back">广告被打开了。没关系，我帮你退回去了。</string>
+    <string name="ad_closed">广告关掉了。</string>
+    <string name="ad_not_found">我找不到关掉的地方。要我帮你按返回吗？这样常常可以关掉。</string>
+
+    <!-- Reminders (alarm, notification, big card) -->
+    <string name="rem_say_medicine">%1$s 了，该吃药了：%2$s。</string>
+    <string name="rem_say_appointment">%1$s 要去：%2$s。请准备出门。</string>
+    <string name="rem_say_exercise">%1$s 了，该运动了：%2$s。</string>
+    <string name="rem_say_other">%1$s 了，记得：%2$s。</string>
+    <string name="rem_channel">提醒</string>
+    <string name="rem_channel_desc">吃药、看医生和运动</string>
+    <string name="rem_btn_done">✓ 我做好了</string>
+    <string name="rem_btn_later">⏰ 10 分钟后再提醒我</string>
+
+    <!-- My day (calendar) -->
+    <string name="home_title">主页</string>
+    <string name="cal_title">📅 我的日程</string>
+    <string name="cal_today">今天</string>
+    <string name="cal_tomorrow">明天</string>
+    <string name="cal_yesterday">昨天</string>
+    <string name="cal_prev">‹ 前一天</string>
+    <string name="cal_next">后一天 ›</string>
+    <string name="cal_back_today">回到今天</string>
+    <string name="cal_empty">这一天没有要做的事。</string>
+    <string name="cal_read">🔊 读给我听</string>
+    <string name="cal_add">＋ 加一个提醒</string>
+    <string name="cal_coming">快到的预约</string>
+    <string name="cal_done">✓ 做好了</string>
+    <string name="cal_mark_done">我做好了</string>
+    <string name="cal_edit">✏️ 改</string>
+    <string name="cal_every_day">每天</string>
+    <string name="cal_some_days">每个 %1$s</string>
+    <string name="cal_once">只有这一天</string>
+    <string name="cal_local_note">提醒现在只存在这部手机上。</string>
+    <string name="cal_notify_title">让提醒可以在手机上跳出来、响起来。</string>
+    <string name="cal_notify_btn">允许</string>
+    <string name="cal_said_intro">%1$s：</string>
+    <string name="cal_said_item">%1$s，%2$s。</string>
+    <string name="cal_said_done">已经做好了。</string>
+    <string name="home_next">下一个：%1$s，%2$s</string>
+    <string name="home_nothing_today">今天没有别的事了。</string>
+    <string name="home_open_calendar">打开我的日程</string>
+    <string name="kind_medicine">💊 吃药</string>
+    <string name="kind_appointment">🩺 看医生、预约</string>
+    <string name="kind_exercise">🚶 运动</string>
+    <string name="kind_other">🔔 别的事</string>
+    <string name="ed_step">第 %1$d 步，共 %2$d 步</string>
+    <string name="ed_kind_q">这是什么提醒？</string>
+    <string name="ed_title_q">叫什么？</string>
+    <string name="ed_title_ph">写下来，或按下面一个</string>
+    <string name="ed_time_q">几点？</string>
+    <string name="ed_time_other">🕐 别的时间…</string>
+    <string name="ed_time_appt_note">选预约的时间。我会提早一个小时提醒你。</string>
+    <string name="ed_repeat_q">多久一次？</string>
+    <string name="ed_repeat_daily">每天</string>
+    <string name="ed_repeat_weekly">每个星期的某几天</string>
+    <string name="ed_repeat_once">只有一天</string>
+    <string name="ed_pick_date">📅 选日子</string>
+    <string name="ed_note_q">有什么要记的吗？可以不写。</string>
+    <string name="ed_note_ph">例如：饭后吃 2 粒</string>
+    <string name="ed_next">下一步</string>
+    <string name="ed_back">返回</string>
+    <string name="ed_save">✓ 保存</string>
+    <string name="ed_cancel">取消</string>
+    <string name="ed_delete">🗑 删除这个提醒</string>
+    <string name="ed_delete_q">删除“%1$s”吗？\n以后不会再提醒。</string>
+    <string name="period_morning">早上</string>
+    <string name="period_noon">中午</string>
+    <string name="period_afternoon">下午</string>
+    <string name="period_evening">傍晚</string>
+    <string name="period_night">晚上</string>
+    <string name="clock_with_period">%1$s %2$s</string>
+    <string-array name="sug_medicine">
+        <item>降血压药</item>
+        <item>糖尿病药</item>
+        <item>降胆固醇药</item>
+        <item>维他命</item>
+    </string-array>
+    <string-array name="sug_appointment">
+        <item>看医生（复诊）</item>
+        <item>政府诊所</item>
+        <item>医院预约</item>
+        <item>看牙医</item>
+    </string-array>
+    <string-array name="sug_exercise">
+        <item>早上散步</item>
+        <item>伸展运动</item>
+        <item>太极</item>
+        <item>傍晚散步</item>
+    </string-array>
+    <string-array name="sug_other">
+        <item>喝水</item>
+        <item>打电话给家人</item>
+        <item>手机充电</item>
+    </string-array>
+
+    <!-- Drag the help button to the bin to hide it -->
+    <string name="bin_label">拖到这里收起来</string>
+    <string name="bubble_hidden">帮我按钮收起来了。要再拿出来，请打开 CucuTech 应用，打开帮我按钮。</string>
+
+    <!-- Learn once, do it again: skills and form filling (DESIGN.md §20) -->
+    <string name="learn_offer">这个我可以跟你学。你做一次，我在旁边看着记住，下次我帮你填。要我学吗？</string>
+    <string name="btn_learn_yes">👀 好，学一下</string>
+    <string name="btn_learn_no">不用，现在帮我就好</string>
+    <string name="learn_intro">我们一起做一次“%1$s”。你照平常那样做，我在旁边看着记住。密码和验证码我不会记。</string>
+    <string name="btn_start">▶ 开始</string>
+    <string name="learn_watching">👀 我在看，在学…</string>
+    <string name="learn_blocked">🔒 这里我不看（银行、密码或验证码）。过了这里我再继续。</string>
+    <string name="btn_finished">✓ 做完了</string>
+    <string name="btn_say_it">🎤 你说，我帮你写</string>
+    <string name="btn_what_next">🙋 下一步按哪里？</string>
+    <string name="learn_say_prompt">这一格要写什么？请告诉我。</string>
+    <string name="learn_ai_done">看起来做好了。请按“做完了”，我就记住。</string>
+    <string name="learn_ai_unsure">下一步我不太确定。你自己继续，或者叫家人帮忙。</string>
+    <string name="learn_nothing">我没看到要记的步骤。下次再试吧。</string>
+    <string name="learn_review">我会记住怎么：%1$s。要记住吗？</string>
+    <string name="learn_fills">下次我会帮你写：</string>
+    <string name="learn_will_ask">会变的东西，像日期，我每次都会问你。</string>
+    <string name="btn_remember">✓ 好，记住</string>
+    <string name="learn_not_saved">好，我不记。</string>
+    <string name="learn_saved">记住了！下次你只要说“%1$s”，我就帮你做。</string>
+    <string name="skill_opening">我帮你打开。</string>
+    <string name="skill_this_box">这一格</string>
+    <string name="skill_intro">我记得怎么：%1$s。\n我照上次那样做。会变的东西（像日期）你自己选，最后一个按钮你自己按。</string>
+    <string name="btn_do_for_me">▶ 帮我做</string>
+    <string name="btn_show_me">👀 教我怎么做</string>
+    <string name="skill_done">做好了，跟上次一样！</string>
+    <string name="skill_press">请按“%1$s”。</string>
+    <string name="skill_press_circled">请按圈起来的按钮。</string>
+    <string name="skill_ask_value">“%1$s”要写什么？\n上次写：%2$s</string>
+    <string name="skill_ask_new">“%1$s”要写什么？</string>
+    <string name="btn_same">✓ 跟上次一样</string>
+    <string name="btn_say_new">🎤 说一个新的</string>
+    <string name="btn_write_myself">✍️ 我自己写</string>
+    <string name="skill_say_value">“%1$s”要写什么？请告诉我。</string>
+    <string name="skill_writing">✍️ 我在写：%1$s</string>
+    <string name="skill_write_yourself">请在圈起来的格子里写“%1$s”，写好了按“我做好了”。</string>
+    <string name="skill_choose">请在屏幕上选你这次要的。上次选的是：%1$s。选好了按“我做好了”。</string>
+    <string name="skill_submit">都填好了。请看一看对不对。对的话，你自己按“%1$s”。</string>
+    <string name="skill_missing">这一页我找不到“%1$s”。请你自己按，按好了按“我做好了”。</string>
+    <string name="skill_missing_plain">这一页我找不到下一步。请你自己做，做好了按“我做好了”。</string>
+    <string name="skill_changed">这一页跟我上次学的时候不一样了。要不要我们再一起学一次？</string>
+    <string name="skill_looking">🔍 我在这一页找…</string>
+    <string name="fill_title">帮我填表</string>
+    <string name="fill_none_known">我还不知道你的资料。请家人在“家人设置”里加上，或者你填一次表，我在旁边学。</string>
+    <string name="fill_nothing_here">这里我看不到会填的格子。往下拉一下，再问我一次。</string>
+    <string name="fill_offer">我可以帮你填：\n%1$s\n要填吗？</string>
+    <string name="btn_fill_yes">✍️ 好，帮我填</string>
+    <string name="fill_offer_say">我可以帮你填 %1$d 格。要填吗？</string>
+    <string name="fill_done">填好了。请你看一看。我没有按送出。</string>
+    <string name="concept_name">名字</string>
+    <string name="concept_ic">身份证号码</string>
+    <string name="concept_passport">护照号码</string>
+    <string name="concept_phone">电话号码</string>
+    <string name="concept_email">电邮</string>
+    <string name="concept_address">地址</string>
+    <string name="concept_postcode">邮编</string>
+    <string name="concept_dob">出生日期</string>
+    <string name="home_ask_title">你想做什么？</string>
+    <string name="home_ask_example">比如：“我要在 Gleneagles 预约看医生”</string>
+    <string name="home_ask_speak">🎤 按这里，跟我说</string>
+    <string name="home_ask_listening">🎤 我在听…请说。</string>
+    <string name="home_ask_type">或者在这里打字</string>
+    <string name="home_ask_go">好</string>
+    <string name="home_ask_not_heard">我没听到。请再试一次。</string>
+    <string name="home_skills_title">我学会的事</string>
+    <string name="home_skill_last">上次：%1$s</string>
+    <string name="home_skill_go">▶ 帮我做</string>
+    <string name="setup_details_title">我的资料（填表用）</string>
+    <string name="setup_details_body">阿公或阿嬷要填表时，CucuTech 用这些资料帮忙填。资料只存在这个手机里，不会发给 AI。</string>
+    <string name="setup_skills_title">CucuTech 学会的事</string>
+    <string name="setup_skills_body">CucuTech 看阿公或阿嬷做过一次、现在会帮忙再做的事，还有它记住的答案。</string>
+    <string name="setup_skills_empty">还没有。按“帮我”后说“学一下”，或者说要预约。</string>
+    <string name="setup_skill_used">用过 %1$d 次 · %2$d 步</string>
+    <string name="setup_skill_forget">忘掉</string>
+    <string name="setup_skill_forget_sure">好，忘掉它和它的答案</string>
+</resources>

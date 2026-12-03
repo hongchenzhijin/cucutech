@@ -1,0 +1,21 @@
+{
+  "shot": "01-phone-full",
+  "title": "Same question as ChatGPT, answered for her Honor phone",
+  "seconds": 27.767,
+  "aiWaitCut": [
+    4
+  ],
+  "readAloudClips": 1,
+  "deviceVoice": [],
+  "conversation": [
+    {
+      "heard": "我的手机满了怎么清理"
+    },
+    {
+      "answer": "好的，我们一步一步来清理手机空间。\n\n跟着做：\n第 1 步，共 5 步\n电话\n信息\nWhatsApp\n相机\n设置\n图库\n这是画出来的，你的手机可能有一点不一样。\n\n在手机主屏幕上，找到并按“设置”那个灰色齿轮。\n\n下一步\n来自 CucuTech 教学\n再说一次"
+    }
+  ],
+  "problems": [],
+  "take": 1,
+  "recordedAt": "2026-12-03T05:06:27.444Z"
+}

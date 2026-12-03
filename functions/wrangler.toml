@@ -1,0 +1,27 @@
+# Cloudflare Worker for the website's AI chat and voice (functions/src/worker.ts, PLAN.md D39).
+# Deploy from functions/: npm run deploy. The key is a secret, never in this file:
+#   npx wrangler secret put LLM_API_KEY
+name = "cucutech-api"
+main = "src/worker.ts"
+compatibility_date = "2026-11-25"
+workers_dev = true
+preview_urls = false
+
+# The CucuHelp APK (copied by web/scripts/copy-apk.mjs). The Worker runs first to add download headers.
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = ["/downloads/*"]
+
+[vars]
+# Set both after creating the Firebase project (see README / PLAN.md P5).
+FIREBASE_PROJECT_ID = "ilmu-b34ed"
+ALLOWED_ORIGINS = "https://ilmu-b34ed.web.app,https://ilmu-b34ed.firebaseapp.com,http://localhost:5173"
+
+# Same settings as functions/.env.local (minus the key).
+LLM_BASE_URL = "https://api.ilmu.ai/v1"
+LLM_MODEL = "ilmu-v3.1"
+SPEECH_TTS_MODEL = "ilmu-tts-v2.1"
+SPEECH_STT_MODEL = "ilmu-asr-v4.2"
+SPEECH_VOICE = ""
+SPEECH_LANGS = "zh,ms,en"

@@ -1,0 +1,14 @@
+/* Mock phone screens for the demo questions (docs/demo/DEMO-QUESTIONS.md).
+   360 x 780 CSS px, rendered at 3x by tools/render-demo-shots.mjs. All names, numbers and links are made up. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 360px; height: 780px; overflow: hidden; }
+body {
+  font-family: Roboto, "Segoe UI", "Microsoft YaHei", "Noto Sans SC", Arial, sans-serif;
+  color: #111b21; background: #fff; position: relative;
+}
+.status { height: 32px; display: flex; align-items: center; justify-content: space-between; padding: 0 20px; font-size: 13px; font-weight: 500; }
+.status .icons { display: flex; gap: 6px; align-items: center; }
+.nav-pill { position: absolute; bottom: 8px; left: 126px; width: 108px; height: 4px; border-radius: 2px; background: #1f1f1f; opacity: .55; }
+svg { display: block; }
+.ic { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.avatar { border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 600; flex: none; }

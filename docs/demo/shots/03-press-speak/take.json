@@ -1,0 +1,20 @@
+{
+  "shot": "03-press-speak",
+  "title": "Press the big button and say it",
+  "seconds": 27.933,
+  "aiWaitCut": [
+    2.46
+  ],
+  "readAloudClips": 1,
+  "deviceVoice": [],
+  "conversation": [
+    {
+      "heard": "我想删掉一个WhatsApp聊天"
+    },
+    {
+      "answer": "好的，我一步一步教您删除聊天。\n\n跟着做：\n第 1 步，共 4 步\nWhatsApp\n电话\n信息\n相机\n这是画出来的，你的手机可能有一点不一样。\n\n先按手机主页上那个绿色的 WhatsApp 图标。\n\n下一步\n来自 CucuTech 教学\n再说一次"
+    }
+  ],
+  "problems": [],
+  "recordedAt": "2026-12-03T03:54:03.738Z"
+}

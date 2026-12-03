@@ -1,0 +1,24 @@
+{
+  "id": "bigger-text",
+  "version": 1,
+  "_check": "ms and ta text need a native-speaker review; Honor display-settings label needs checking",
+  "title": { "zh": "把字变大", "ms": "Besarkan tulisan", "ta": "எழுத்தைப் பெரிதாக்கு", "en": "Make the text bigger" },
+  "app": [],
+  "destructive": false,
+  "match": {
+    "zh": [["字"], ["大", "看不清", "小"]],
+    "ms": [["tulisan", "huruf", "font", "teks"], ["besar", "kecil"]],
+    "ta": [["எழுத்து"], ["பெரி", "சிறி"]],
+    "en": [["text", "font", "letters", "words"], ["bigger", "larger", "big", "small"]]
+  },
+  "done": { "zh": "好了，字变大了！", "ms": "Siap, tulisan sudah besar!", "ta": "முடிந்தது, எழுத்து பெரிதானது!", "en": "Done, the text is bigger!" },
+  "steps": [
+    { "id": "display", "action": "open_settings", "intent": "android.settings.DISPLAY_SETTINGS",
+      "say": { "zh": "我帮你打开屏幕设定", "ms": "Saya buka tetapan paparan", "ta": "திரை அமைப்புகளைத் திறக்கிறேன்", "en": "I'll open the screen settings" } },
+    { "id": "size", "action": "tap",
+      "target": { "anyText": ["Text and display size", "Display size & text", "Display size and text", "Font size and display size", "Font & display size", "Font size", "Display size and text", "字体与显示大小", "文字与显示大小", "字体大小", "Saiz teks dan paparan", "Saiz fon"], "verify": true },
+      "say": { "zh": "按“字体与显示大小”", "ms": "Tekan Saiz teks dan paparan", "ta": "Text and display size அழுத்துங்கள்", "en": "Tap Text and display size" } },
+    { "id": "slide", "action": "wait_user",
+      "say": { "zh": "看到下面的小圆点吗？用手指把它往右边拉，字就会变大。拉好了就按“我做好了”", "ms": "Nampak titik kecil di bawah? Tarik ke kanan, tulisan jadi besar. Kemudian tekan Sudah", "ta": "கீழே உள்ள சிறிய புள்ளியை வலதுபுறம் இழுங்கள், எழுத்து பெரிதாகும். பிறகு செய்துவிட்டேன் அழுத்துங்கள்", "en": "See the small dot below? Drag it to the right and the text gets bigger. Then press I've done it" } }
+  ]
+}

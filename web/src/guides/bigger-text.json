@@ -1,0 +1,37 @@
+{
+  "id": "bigger-text",
+  "version": 1,
+  "_check": "ms and ta need a native-speaker review; every Settings label per brand needs checking on a real phone",
+  "app": "settings",
+  "icon": "🔠",
+  "title": { "zh": "把字变大", "ms": "Besarkan tulisan", "ta": "எழுத்தைப் பெரிதாக்கு", "en": "Make the text bigger" },
+  "keywords": {
+    "zh": ["字", "变大", "大一点", "看不清", "太小", "字体"],
+    "ms": ["tulisan", "huruf", "font", "besar", "kecil"],
+    "ta": ["எழுத்து", "பெரி", "சிறி"],
+    "en": ["text", "font", "letters", "bigger", "larger", "small"]
+  },
+  "done": { "zh": "好了，字变大了！", "ms": "Siap, tulisan sudah besar!", "ta": "முடிந்தது, எழுத்து பெரிதானது!", "en": "Done, the text is bigger!" },
+  "testedOn": [],
+  "steps": [
+    { "id": "settings", "gesture": "tap", "highlight": [0.025, 0.442, 0.233, 0.129],
+      "say": { "zh": "回到手机主页，按“设置”，就是灰色齿轮的图案。", "ms": "Pergi ke skrin utama, tekan Tetapan, gambar gear kelabu.", "ta": "முகப்புத் திரைக்குச் சென்று, சாம்பல் நிற சக்கரப் படமான Settings அழுத்துங்கள்.", "en": "Go to your home screen and tap Settings, the grey gear picture." } },
+    { "id": "display", "gesture": "tap", "highlight": [0.039, 0.384, 0.922, 0.074], "verify": true,
+      "say": { "zh": "往下滑，按“显示”或“显示和亮度”。", "ms": "Leret ke bawah, tekan Paparan.", "ta": "கீழே தள்ளி, Display அழுத்துங்கள்.", "en": "Scroll down and tap Display." },
+      "byBrand": {
+        "honor": { "say": { "zh": "往下滑，按“显示和亮度”（Display & brightness）。", "ms": "Leret ke bawah, tekan Display & brightness.", "ta": "கீழே தள்ளி, Display & brightness அழுத்துங்கள்.", "en": "Scroll down and tap Display & brightness." } },
+        "xiaomi": { "say": { "zh": "往下滑，按“显示和亮度”（Display & brightness）。", "ms": "Leret ke bawah, tekan Display & brightness.", "ta": "கீழே தள்ளி, Display & brightness அழுத்துங்கள்.", "en": "Scroll down and tap Display & brightness." } },
+        "samsung": { "say": { "zh": "往下滑，按“显示”（Display）。", "ms": "Leret ke bawah, tekan Display.", "ta": "கீழே தள்ளி, Display அழுத்துங்கள்.", "en": "Scroll down and tap Display." } }
+      } },
+    { "id": "size", "gesture": "tap", "highlight": [0.039, 0.387, 0.922, 0.082], "verify": true,
+      "say": { "zh": "按“字体大小”。", "ms": "Tekan Saiz fon.", "ta": "Font size அழுத்துங்கள்.", "en": "Tap Font size." },
+      "byBrand": {
+        "honor": { "say": { "zh": "按“文字和显示大小”（Text and display size）。", "ms": "Tekan Text and display size.", "ta": "Text and display size அழுத்துங்கள்.", "en": "Tap Text and display size." } },
+        "samsung": { "say": { "zh": "按“字体大小和样式”（Font size and style）。", "ms": "Tekan Font size and style.", "ta": "Font size and style அழுத்துங்கள்.", "en": "Tap Font size and style." } },
+        "xiaomi": { "say": { "zh": "按“字体大小”（Text size）。", "ms": "Tekan Text size.", "ta": "Text size அழுத்துங்கள்.", "en": "Tap Text size." } }
+      } },
+    { "id": "slide", "gesture": "drag", "highlight": [0.222, 0.558, 0.156, 0.074],
+      "say": { "zh": "看到那条线上的小圆点吗？用手指把它往右边拉，字就会变大。", "ms": "Nampak titik kecil pada garisan? Tarik ke kanan, tulisan jadi besar.", "ta": "கோட்டில் உள்ள சிறிய புள்ளியை வலதுபுறம் இழுங்கள், எழுத்து பெரிதாகும்.", "en": "See the small dot on the line? Drag it to the right and the text gets bigger." },
+      "check": { "zh": "上面的示范文字变大了。", "ms": "Tulisan contoh di atas menjadi besar.", "ta": "மேலே உள்ள மாதிரி எழுத்து பெரிதாகும்.", "en": "The sample text at the top gets bigger." } }
+  ]
+}

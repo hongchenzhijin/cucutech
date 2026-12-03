@@ -1,0 +1,317 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- English (default). Keep sentences short and spoken-style; no tech words in elder strings. -->
+<resources>
+    <string name="app_name">CucuTech</string>
+    <string name="a11y_label">CucuTech helper</string>
+    <string name="a11y_description">Lets CucuTech see the screen and point at buttons when grandma or grandpa asks for help. The screen is only read while helping.</string>
+
+    <!-- Floating button and tool sheet -->
+    <string name="bubble_label">Help</string>
+    <string name="sheet_help_me">Help me</string>
+    <string name="sheet_close">Close</string>
+    <string name="tool_read">Read to me</string>
+
+    <!-- Listening -->
+    <string name="listen_prompt">What would you like to do? Please tell me.</string>
+    <string name="listen_hearing">I\'m listening…</string>
+    <string name="listen_heard">You said: %1$s\nLet me have a look…</string>
+    <string name="listen_or_choose">Please press what you want to do.</string>
+    <string name="listen_choose_title">Or press one:</string>
+    <string name="confirm_goal">Do you want to: %1$s?</string>
+    <string name="listen_say_again">Okay. Please say it again, slowly.</string>
+    <string name="read_by_default">You didn\'t say anything, so I\'ll tell you what is on this screen.</string>
+    <string name="btn_see_more">🔎 See more online</string>
+    <string name="web_searching">I\'ll look it up on the internet for you.</string>
+    <string name="web_opened">This is what Google found. Shall I read it to you?</string>
+    <string name="answer_thinking">Let me think…</string>
+    <string name="thinking">Let me have a look…</string>
+
+    <!-- Buttons -->
+    <string name="btn_say_again">🔁 Say again</string>
+    <string name="btn_do_it">✋ Do it for me</string>
+    <string name="btn_call">📞 Call family</string>
+    <string name="btn_stop">Stop</string>
+    <string name="btn_done_step">✓ I\'ve done it</string>
+    <string name="btn_yes">Yes</string>
+    <string name="btn_yes_delete">Yes, delete</string>
+    <string name="btn_no">No</string>
+    <string name="btn_keep_trying">Let me try again</string>
+    <string name="btn_ok">OK</string>
+    <string name="btn_ok_now">It\'s okay now</string>
+    <string name="btn_back_more">Go back one more</string>
+
+    <!-- Steps -->
+    <string name="helping_badge">CucuTech is helping</string>
+    <string name="step_wrong_tap">That\'s okay. Press where it glows.</string>
+    <string name="step_not_worked">That didn\'t quite work. That\'s okay, let\'s try once more.</string>
+    <string name="step_offer_help">Shall I press it for you, or call your family?</string>
+    <string name="its_okay">That\'s okay.</string>
+    <string name="doing_it">Okay, I\'ll press it for you.</string>
+    <string name="going_back">I\'ll go back for you.</string>
+    <string name="confirm_destructive">This will delete: %1$s.\nAre you sure?</string>
+    <string name="confirm_destructive_generic">This will delete something.\nAre you sure?</string>
+    <string name="confirm_spending">This step spends money (a ride, an order or a payment). Please check the price first. Do you want to go on?</string>
+    <string name="confirm_type">I\'ll write: %1$s.\nIs that okay?</string>
+
+    <!-- Endings -->
+    <string name="done_well">Done! Well done!</string>
+    <string name="not_sure">I\'m not sure about this one. Shall I call your family?</string>
+    <string name="ask_is_done">Is this what you wanted?</string>
+    <string name="blocked">This is a money or password page. I can\'t press things here. Shall I call your family?</string>
+    <string name="not_installed">This phone doesn\'t have that app. Shall I call your family?</string>
+    <string name="ai_error">I can\'t think right now. Please try again later, or call your family.</string>
+    <string name="calling">I\'m calling %1$s for you.</string>
+    <string name="no_contact">Your family hasn\'t added a phone number yet. Please ask them.</string>
+    <string name="stopped">Okay, I\'ll stop.</string>
+
+    <!-- Daily tools -->
+    <string name="wrong_start">That\'s okay. I\'ll take you back.</string>
+    <string name="wrong_done">Is it okay now?</string>
+    <string name="read_nothing">There are no words here for me to read.</string>
+    <string name="read_preparing">Let me read it for you…</string>
+    <string name="scam_checking">Let me check this message…</string>
+    <string name="scam_safe">This looks safe.</string>
+    <string name="scam_suspicious">Be careful. This looks strange.\nDon\'t press links. Don\'t send money.</string>
+    <string name="scam_scam">This looks like a scam!\nDon\'t press links. Don\'t send money. Don\'t give any code.</string>
+    <string name="scam_unknown">I can\'t be sure. Please ask your family before doing anything.</string>
+    <string name="scam_ask_family">📞 Ask family</string>
+    <string name="call_choose">Who do you want to call?</string>
+
+    <!-- Setup (family-facing) -->
+    <string name="setup_title">Set up CucuTech</string>
+    <string name="setup_intro">Do this once for grandma or grandpa. It takes about 5 minutes.</string>
+    <string name="setup_lang_title">1. Language</string>
+    <string name="setup_lang_body">Which language should CucuTech speak?</string>
+    <string name="setup_perm_title">2. Microphone, calls and reminders</string>
+    <string name="setup_perm_body">So they can talk to CucuTech, so it can phone you when they are stuck, and so medicine and appointment reminders can pop up.</string>
+    <string name="setup_perm_btn">Allow</string>
+    <string name="setup_restricted_title">3. Allow restricted settings</string>
+    <string name="setup_restricted_body">Android blocks helpers from apps not installed from the Play Store. Open App info, tap ⋮ at the top right, then “Allow restricted settings”. (If you don\'t see ⋮, try step 4 first; Android shows the option after the first try.)</string>
+    <string name="setup_restricted_btn">Open App info</string>
+    <string name="setup_a11y_title">4. Turn on the helper</string>
+    <string name="setup_a11y_body">Find “Downloaded apps” or “Installed services”, choose “CucuTech helper” and turn it on.</string>
+    <string name="setup_a11y_btn">Open Accessibility settings</string>
+    <string name="setup_battery_title">5. Keep the helper awake</string>
+    <string name="setup_battery_body_honor">Honor: Settings → Apps → App launch → CucuTech → turn off “Manage automatically”, then turn on all three switches.</string>
+    <string name="setup_battery_body_generic">Let CucuTech run in the background, and turn off battery saving for it.</string>
+    <string name="setup_battery_btn">Open auto-launch settings</string>
+    <string name="setup_battery_ignore_btn">Stop battery saving for CucuTech</string>
+    <string name="setup_family_title">6. Family contact</string>
+    <string name="setup_family_body">Who should CucuTech phone when they are stuck?</string>
+    <string name="setup_family_name">Name</string>
+    <string name="setup_family_phone">Phone number</string>
+    <string name="setup_save">Save</string>
+    <string name="setup_doit_title">Allow “Do it for me”</string>
+    <string name="setup_doit_body">CucuTech can press buttons for them. Anything that deletes always asks first.</string>
+    <string name="setup_status_on">Helper is ON ✓</string>
+    <string name="setup_status_off">Helper is OFF</string>
+    <string name="setup_try">Try it: press the orange Help button on any screen.</string>
+    <string name="setup_ai_on">AI: connected (%1$s)</string>
+    <string name="setup_ai_off">AI: not set up. Built-in tasks still work. Add LLM_API_KEY to android/local.properties.</string>
+    <string name="setup_done_badge">Done ✓</string>
+    <string name="setup_recent">Recent help</string>
+
+    <!-- Home screen (elder-facing, after setup) -->
+    <string name="again_start">Okay, let\'s do it again: %1$s</string>
+    <string name="home_hello">Hello! I\'m here to help.</string>
+    <string name="home_bubble_title">Help button</string>
+    <string name="home_bubble_on">On. The orange Help button is on your screen.</string>
+    <string name="home_bubble_off">Off. The Help button is hidden.</string>
+    <string name="home_helper_off">The helper is turned off. Please ask your family to turn it on.</string>
+    <string name="home_helper_off_btn">Turn on the helper (for family)</string>
+    <string name="home_call">📞 Call %1$s</string>
+    <string name="home_history_title">What you asked before</string>
+    <string name="home_history_empty">Nothing yet. Press Help and tell me what you want to do.</string>
+    <string name="home_again">🔁 Do it again</string>
+    <string name="home_status_done">✅ Done</string>
+    <string name="home_status_family">📞 Called family</string>
+    <string name="home_status_other">Not finished</string>
+    <string name="time_today">Today %1$s</string>
+    <string name="time_yesterday">Yesterday %1$s</string>
+    <string name="home_family_settings">⚙️ Family settings</string>
+    <string name="setup_finish">Finish: go to the home screen</string>
+    <string name="setup_switch_title">Let the app turn the helper back on (optional)</string>
+    <string name="setup_switch_body">Some phones (Honor too) switch helpers off by themselves. With a computer, run this once: adb shell pm grant com.cucutech android.permission.WRITE_SECURE_SETTINGS. Then the Help button switch in the app can turn the helper back on, with no trip to Settings.</string>
+
+    <!-- Close an advert -->
+    <string name="ad_looking">Let me find the close button…</string>
+    <string name="ad_wait">This advert can\'t be closed yet. I\'ll wait a few seconds.</string>
+    <string name="ad_closing">Found it. I\'ll close the advert for you.</string>
+    <string name="ad_press_here">Press the small cross where it glows. That closes the advert.</string>
+    <string name="ad_opened_back">That opened the advert. That\'s okay, I\'ve gone back.</string>
+    <string name="ad_closed">The advert is closed.</string>
+    <string name="ad_not_found">I can\'t find the close button. Shall I press Back? That often closes it.</string>
+
+    <!-- Reminders (alarm, notification, big card) -->
+    <string name="rem_say_medicine">It\'s %1$s. Time to take your medicine: %2$s.</string>
+    <string name="rem_say_appointment">At %1$s you need to go to: %2$s. Please get ready.</string>
+    <string name="rem_say_exercise">It\'s %1$s. Time to exercise: %2$s.</string>
+    <string name="rem_say_other">It\'s %1$s. Remember: %2$s.</string>
+    <string name="rem_channel">Reminders</string>
+    <string name="rem_channel_desc">Medicine, appointments and exercise</string>
+    <string name="rem_btn_done">✓ I did it</string>
+    <string name="rem_btn_later">⏰ Remind me in 10 minutes</string>
+
+    <!-- My day (calendar) -->
+    <string name="home_title">Home</string>
+    <string name="cal_title">📅 My day</string>
+    <string name="cal_today">Today</string>
+    <string name="cal_tomorrow">Tomorrow</string>
+    <string name="cal_yesterday">Yesterday</string>
+    <string name="cal_prev">‹ Day before</string>
+    <string name="cal_next">Next day ›</string>
+    <string name="cal_back_today">Back to today</string>
+    <string name="cal_empty">Nothing to do on this day.</string>
+    <string name="cal_read">🔊 Read my day to me</string>
+    <string name="cal_add">＋ Add a reminder</string>
+    <string name="cal_coming">Appointments coming up</string>
+    <string name="cal_done">✓ Done</string>
+    <string name="cal_mark_done">I did it</string>
+    <string name="cal_edit">✏️ Change</string>
+    <string name="cal_every_day">Every day</string>
+    <string name="cal_some_days">Every %1$s</string>
+    <string name="cal_once">Only on this day</string>
+    <string name="cal_local_note">Reminders are kept on this phone only for now.</string>
+    <string name="cal_notify_title">Let reminders pop up and ring on this phone.</string>
+    <string name="cal_notify_btn">Allow</string>
+    <string name="cal_said_intro">%1$s:</string>
+    <string name="cal_said_item">%1$s, %2$s.</string>
+    <string name="cal_said_done"> Already done.</string>
+    <string name="home_next">Next: %1$s, %2$s</string>
+    <string name="home_nothing_today">Nothing more to do today.</string>
+    <string name="home_open_calendar">Open my day</string>
+    <string name="kind_medicine">💊 Medicine</string>
+    <string name="kind_appointment">🩺 Doctor or appointment</string>
+    <string name="kind_exercise">🚶 Exercise</string>
+    <string name="kind_other">🔔 Something else</string>
+    <string name="ed_step">Step %1$d of %2$d</string>
+    <string name="ed_kind_q">What is this reminder for?</string>
+    <string name="ed_title_q">What is it called?</string>
+    <string name="ed_title_ph">Write it, or press one below</string>
+    <string name="ed_time_q">What time?</string>
+    <string name="ed_time_other">🕐 Another time…</string>
+    <string name="ed_time_appt_note">Choose the time of the appointment. I\'ll remind you one hour before.</string>
+    <string name="ed_repeat_q">How often?</string>
+    <string name="ed_repeat_daily">Every day</string>
+    <string name="ed_repeat_weekly">Some days of the week</string>
+    <string name="ed_repeat_once">Only one day</string>
+    <string name="ed_pick_date">📅 Choose the day</string>
+    <string name="ed_note_q">Anything to remember? You can skip this.</string>
+    <string name="ed_note_ph">For example: after food, 2 pills</string>
+    <string name="ed_next">Next</string>
+    <string name="ed_back">Back</string>
+    <string name="ed_save">✓ Save</string>
+    <string name="ed_cancel">Cancel</string>
+    <string name="ed_delete">🗑 Delete this reminder</string>
+    <string name="ed_delete_q">Delete “%1$s”?\nIt won\'t remind you any more.</string>
+    <string name="period_morning">Morning</string>
+    <string name="period_noon">Noon</string>
+    <string name="period_afternoon">Afternoon</string>
+    <string name="period_evening">Evening</string>
+    <string name="period_night">Night</string>
+    <string name="clock_with_period">%1$s %2$s</string>
+    <string-array name="sug_medicine">
+        <item>Blood pressure pill</item>
+        <item>Diabetes pill</item>
+        <item>Cholesterol pill</item>
+        <item>Vitamins</item>
+    </string-array>
+    <string-array name="sug_appointment">
+        <item>Doctor check-up</item>
+        <item>Clinic (Klinik Kesihatan)</item>
+        <item>Hospital appointment</item>
+        <item>Dentist</item>
+    </string-array>
+    <string-array name="sug_exercise">
+        <item>Morning walk</item>
+        <item>Stretching</item>
+        <item>Tai chi</item>
+        <item>Evening walk</item>
+    </string-array>
+    <string-array name="sug_other">
+        <item>Drink water</item>
+        <item>Call my family</item>
+        <item>Charge the phone</item>
+    </string-array>
+
+    <!-- Drag the help button to the bin to hide it -->
+    <string name="bin_label">Drag here to hide</string>
+    <string name="bubble_hidden">The Help button is hidden. To bring it back, open the CucuTech app and turn on the Help button.</string>
+
+    <!-- Learn once, do it again: skills and form filling (DESIGN.md §20) -->
+    <string name="learn_offer">I can learn this with you. Do it once while I watch, and next time I\'ll fill it in for you. Shall I learn it?</string>
+    <string name="btn_learn_yes">👀 Yes, learn it</string>
+    <string name="btn_learn_no">No, just help me now</string>
+    <string name="learn_intro">Let\'s do “%1$s” together once. Do it the way you always do, and I\'ll watch and remember. I never remember passwords or codes.</string>
+    <string name="btn_start">▶ Start</string>
+    <string name="learn_watching">👀 I\'m watching and learning…</string>
+    <string name="learn_blocked">🔒 I don\'t watch here (bank, password or code). I\'ll carry on after.</string>
+    <string name="btn_finished">✓ Finished</string>
+    <string name="btn_say_it">🎤 Say it, I\'ll write it</string>
+    <string name="btn_what_next">🙋 What do I press?</string>
+    <string name="learn_say_prompt">Tell me what to write in this box.</string>
+    <string name="learn_ai_done">It looks finished. Press Finished, and I\'ll remember it.</string>
+    <string name="learn_ai_unsure">I\'m not sure what comes next. Carry on yourself, or call your family.</string>
+    <string name="learn_nothing">I didn\'t see any steps to remember. Let\'s try again another time.</string>
+    <string name="learn_review">I\'ll remember how to: %1$s. Shall I?</string>
+    <string name="learn_fills">Next time I\'ll write:</string>
+    <string name="learn_will_ask">Things that change, like the date, I\'ll ask you each time.</string>
+    <string name="btn_remember">✓ Yes, remember it</string>
+    <string name="learn_not_saved">Okay, I won\'t remember it.</string>
+    <string name="learn_saved">Remembered! Next time just say “%1$s”, and I\'ll do it for you.</string>
+    <string name="skill_opening">I\'ll open it for you.</string>
+    <string name="skill_this_box">this box</string>
+    <string name="skill_intro">I remember how to: %1$s.\nI\'ll do it like last time. You choose what changes, like the date, and you press the last button yourself.</string>
+    <string name="btn_do_for_me">▶ Do it for me</string>
+    <string name="btn_show_me">👀 Show me how</string>
+    <string name="skill_done">All done, just like last time!</string>
+    <string name="skill_press">Press “%1$s”.</string>
+    <string name="skill_press_circled">Press the button in the circle.</string>
+    <string name="skill_ask_value">What shall I write for “%1$s”?\nLast time: %2$s</string>
+    <string name="skill_ask_new">What shall I write for “%1$s”?</string>
+    <string name="btn_same">✓ Same as last time</string>
+    <string name="btn_say_new">🎤 Say a new one</string>
+    <string name="btn_write_myself">✍️ I\'ll write it myself</string>
+    <string name="skill_say_value">Tell me what to write for “%1$s”.</string>
+    <string name="skill_writing">✍️ I\'m writing: %1$s</string>
+    <string name="skill_write_yourself">Please write “%1$s” in the box I circled, then press I\'ve done it.</string>
+    <string name="skill_choose">Please choose the one you want this time on the screen. Last time: %1$s. Then press I\'ve done it.</string>
+    <string name="skill_submit">Everything is filled in. Please check it. If it is right, press “%1$s” yourself.</string>
+    <string name="skill_missing">I can\'t find “%1$s” on this page. Please press it yourself, then press I\'ve done it.</string>
+    <string name="skill_missing_plain">I can\'t find the next step on this page. Please do it yourself, then press I\'ve done it.</string>
+    <string name="skill_changed">This page looks different from when I learned it. Shall we learn it again together?</string>
+    <string name="skill_looking">🔍 Looking for it on the page…</string>
+    <string name="fill_title">Fill in this form</string>
+    <string name="fill_none_known">I don\'t know your details yet. Ask your family to add them in Family settings, or fill in a form once while I learn it.</string>
+    <string name="fill_nothing_here">I can\'t see any boxes here that I know how to fill. Scroll down and ask me again.</string>
+    <string name="fill_offer">I can fill in:\n%1$s\nShall I?</string>
+    <string name="btn_fill_yes">✍️ Yes, fill them in</string>
+    <string name="fill_offer_say">I can fill in %1$d boxes for you. Shall I?</string>
+    <string name="fill_done">Done. Please check them. I did not press send.</string>
+    <string name="concept_name">Name</string>
+    <string name="concept_ic">IC number</string>
+    <string name="concept_passport">Passport number</string>
+    <string name="concept_phone">Phone number</string>
+    <string name="concept_email">Email</string>
+    <string name="concept_address">Address</string>
+    <string name="concept_postcode">Postcode</string>
+    <string name="concept_dob">Date of birth</string>
+    <string name="home_ask_title">What do you want to do?</string>
+    <string name="home_ask_example">For example: “Book an appointment at Gleneagles”</string>
+    <string name="home_ask_speak">🎤 Tap and tell me</string>
+    <string name="home_ask_listening">🎤 I\'m listening… please speak.</string>
+    <string name="home_ask_type">Or type it here</string>
+    <string name="home_ask_go">Go</string>
+    <string name="home_ask_not_heard">I didn\'t hear anything. Please try again.</string>
+    <string name="home_skills_title">Things I learned</string>
+    <string name="home_skill_last">Last time: %1$s</string>
+    <string name="home_skill_go">▶ Do it for me</string>
+    <string name="setup_details_title">My details (for forms)</string>
+    <string name="setup_details_body">CucuTech uses these to fill in forms when grandma or grandpa asks. They stay on this phone and are never sent to the AI.</string>
+    <string name="setup_skills_title">Things CucuTech learned</string>
+    <string name="setup_skills_body">Tasks CucuTech watched grandma or grandpa do once and can now do again, with the answers it remembers.</string>
+    <string name="setup_skills_empty">Nothing yet. Press Help and say “learn this”, or ask to book an appointment.</string>
+    <string name="setup_skill_used">Used %1$d times · %2$d steps</string>
+    <string name="setup_skill_forget">Forget it</string>
+    <string name="setup_skill_forget_sure">Yes, forget it and its answers</string>
+</resources>

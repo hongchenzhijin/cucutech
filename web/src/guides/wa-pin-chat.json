@@ -1,0 +1,26 @@
+{
+  "id": "wa-pin-chat",
+  "version": 1,
+  "_check": "ms and ta need a native-speaker review; check the pin icon on Honor and the 3-pin limit",
+  "app": "whatsapp",
+  "icon": "📌",
+  "title": { "zh": "把 WhatsApp 聊天放到最上面", "ms": "Semat chat WhatsApp di atas", "ta": "WhatsApp உரையாடலை மேலே வை", "en": "Pin a WhatsApp chat to the top" },
+  "keywords": {
+    "zh": ["置顶", "放在上面", "放上面", "放到上面", "最上面", "最前面", "放前面"],
+    "ms": ["semat", "pin", "letak atas", "paling atas"],
+    "ta": ["பின்", "மேலே"],
+    "en": ["pin", "on top", "at the top", "to the top"]
+  },
+  "done": { "zh": "好了，这个聊天放在最上面了。最多可以放三个。", "ms": "Siap, chat ini di atas sekarang. Boleh semat sehingga tiga.", "ta": "முடிந்தது, இந்த உரையாடல் மேலே உள்ளது. மூன்று வரை வைக்கலாம்.", "en": "Done, this chat is at the top. You can pin up to three." },
+  "testedOn": [],
+  "steps": [
+    { "id": "open", "gesture": "tap", "highlight": [0.264, 0.442, 0.233, 0.129], "openApp": "whatsapp",
+      "say": { "zh": "回到手机主页，按 WhatsApp，就是绿色的聊天图案。", "ms": "Pergi ke skrin utama, tekan WhatsApp, gambar chat hijau.", "ta": "முகப்புத் திரைக்குச் சென்று, பச்சை நிற WhatsApp படத்தை அழுத்துங்கள்.", "en": "Go to your home screen and tap WhatsApp, the green chat picture." } },
+    { "id": "pick", "gesture": "long_press", "highlight": [0, 0.339, 1, 0.097],
+      "say": { "zh": "找到要放在最上面的聊天，用手指按住它，等两秒。", "ms": "Cari chat yang hendak diletak di atas. Tekan dan tahan dua saat.", "ta": "மேலே வைக்க வேண்டிய உரையாடலை இரண்டு விநாடி அழுத்திப் பிடியுங்கள்.", "en": "Find the chat to put on top. Press and hold it for two seconds." },
+      "check": { "zh": "上面会出现几个小图案，其中一个像图钉。", "ms": "Beberapa gambar kecil muncul di atas, satu seperti pin.", "ta": "மேலே சில சிறிய படங்கள் தோன்றும், ஒன்று பின் போல இருக்கும்.", "en": "A few small pictures appear at the top, one looks like a pin." } },
+    { "id": "pin", "gesture": "tap", "highlight": [0.425, 0.046, 0.117, 0.058], "verify": true,
+      "say": { "zh": "按上面像图钉的图案。", "ms": "Tekan gambar pin di atas.", "ta": "மேலே உள்ள பின் படத்தை அழுத்துங்கள்.", "en": "Tap the pin picture at the top." },
+      "check": { "zh": "这个聊天跑到最上面，旁边有一个小图钉。", "ms": "Chat itu naik ke atas dengan pin kecil di sebelahnya.", "ta": "உரையாடல் மேலே சென்று, அருகில் சிறிய பின் தெரியும்.", "en": "The chat moves to the top with a small pin next to it." } }
+  ]
+}

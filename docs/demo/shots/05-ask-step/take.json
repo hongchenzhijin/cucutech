@@ -1,0 +1,21 @@
+{
+  "shot": "05-ask-step",
+  "title": "Stuck? “Ask about this step”",
+  "seconds": 36.367,
+  "aiWaitCut": [
+    1.42
+  ],
+  "readAloudClips": 3,
+  "deviceVoice": [],
+  "conversation": [
+    {
+      "heard": "你问的是这一步：\n删除 WhatsApp 聊天 · 第 3 步\n“按上面的垃圾桶。”\n\n我看不到垃圾桶"
+    },
+    {
+      "answer": "看起来您还没有按住聊天。请用手指按住您要删除的聊天，等它变色。\n\n跟着做：\nWhatsApp\n相机\n更多\nFamily\nAh Ming: Lunch on Sunday?\nAh Ming\nMa, remember to take your medici\nMei Ling\nPhoto\n这是画出来的，你的手机可能有一点不一样。\n\n用手指按住您要删除的聊天，不要放手，等两秒。\n\n回到第 2 步\n来自 CucuTech 教学\n再说一次"
+    }
+  ],
+  "problems": [],
+  "take": 1,
+  "recordedAt": "2026-12-03T04:01:01.280Z"
+}

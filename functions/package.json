@@ -1,0 +1,17 @@
+{
+  "name": "cucutech-functions",
+  "private": true,
+  "type": "module",
+  "description": "AI chat server for the CucuTech website (docs/DESIGN.md §17)",
+  "dependencies": {
+    "jose": "^6.2.19"
+  },
+  "devDependencies": {
+    "wrangler": "^4.170.0"
+  },
+  "scripts": {
+    "bundle-guides": "node scripts/bundle-guides.mjs",
+    "dev": "node scripts/bundle-guides.mjs && wrangler dev",
+    "deploy": "node ../web/scripts/copy-apk.mjs && node scripts/bundle-guides.mjs && wrangler deploy"
+  }
+}

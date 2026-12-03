@@ -1,0 +1,22 @@
+rules_version = '2';
+
+// CucuTech website (PLAN.md D39): one document per person who signed in with Google, holding their
+// profile, guide progress and reminders (web/src/lib/cloud.ts). Anonymous visitors store nothing here.
+// Everything else is closed until the family features (DESIGN.md §9) add their own rules.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isOwner(uid) {
+      return request.auth != null
+        && request.auth.uid == uid
+        && request.auth.token.firebase.sign_in_provider != 'anonymous';
+    }
+
+    match /users/{uid} {
+      allow read, delete: if isOwner(uid);
+      allow create, update: if isOwner(uid)
+        && request.resource.data.keys().hasOnly(['profile', 'progress', 'reminders', 'reminderDone', 'updatedAt'])
+        && request.resource.data.reminders is list
+        && request.resource.data.reminders.size() <= 200;
+    }
+  }
+}

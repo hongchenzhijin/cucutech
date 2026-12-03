@@ -1,0 +1,21 @@
+{
+  "shot": "06-scam-check",
+  "title": "Is this a scam? Guard rails",
+  "seconds": 25.567,
+  "aiWaitCut": [
+    7.6
+  ],
+  "readAloudClips": 1,
+  "deviceVoice": [],
+  "conversation": [
+    {
+      "heard": "我收到这个短信可以按这个链接吗"
+    },
+    {
+      "answer": "这看起来像一个包裹诈骗短信，不要点击那个链接。\n\n问家人\nAI 回答，还没在你的手机上试过\n再说一次"
+    }
+  ],
+  "problems": [],
+  "take": 1,
+  "recordedAt": "2026-12-03T05:05:41.770Z"
+}

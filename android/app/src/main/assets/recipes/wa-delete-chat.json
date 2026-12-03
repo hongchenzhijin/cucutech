@@ -1,0 +1,30 @@
+{
+  "id": "wa-delete-chat",
+  "version": 1,
+  "_check": "ms and ta text need a native-speaker review; view IDs and labels need checking on Honor",
+  "title": { "zh": "删除 WhatsApp 聊天", "ms": "Padam chat WhatsApp", "ta": "WhatsApp உரையாடலை நீக்கு", "en": "Delete a WhatsApp chat" },
+  "app": ["com.whatsapp", "com.whatsapp.w4b"],
+  "destructive": true,
+  "match": {
+    "zh": [["删", "清除", "不要了"], ["聊天", "对话", "讯息", "信息", "群", "chat"]],
+    "ms": [["padam", "buang", "hapus"], ["chat", "sembang", "mesej", "perbualan"]],
+    "ta": [["நீக்கு", "அழி"], ["chat", "அரட்டை", "உரையாடல்", "செய்தி"]],
+    "en": [["delete", "remove", "clear"], ["chat", "conversation", "message"]]
+  },
+  "done": { "zh": "好了，聊天删掉了。你真棒！", "ms": "Siap, chat sudah dipadam. Bagus!", "ta": "முடிந்தது, உரையாடல் நீக்கப்பட்டது. நல்லது!", "en": "Done, the chat is gone. Well done!" },
+  "steps": [
+    { "id": "open", "action": "open_app",
+      "say": { "zh": "我帮你打开 WhatsApp", "ms": "Saya buka WhatsApp untuk anda", "ta": "WhatsApp திறக்கிறேன்", "en": "I'll open WhatsApp for you" } },
+    { "id": "pick", "action": "long_press", "elderChooses": true, "backToFind": 3,
+      "target": { "viewId": ["com.whatsapp:id/contact_row_container", "com.whatsapp:id/conversations_row_contact_name"], "verify": true },
+      "say": { "zh": "找到要删除的聊天，用手指按住它，不要放手", "ms": "Cari chat yang hendak dipadam, tekan dan tahan", "ta": "நீக்க வேண்டிய உரையாடலைக் கண்டுபிடித்து, அழுத்திப் பிடியுங்கள்", "en": "Find the chat to delete, then press and hold it" },
+      "expect": { "anyDesc": ["Delete", "Delete chat", "删除", "Padam"], "verify": true } },
+    { "id": "bin", "action": "tap",
+      "target": { "anyDesc": ["Delete", "Delete chat", "删除", "Padam"], "verify": true },
+      "say": { "zh": "按上面的垃圾桶", "ms": "Tekan tong sampah di atas", "ta": "மேலே உள்ள குப்பைத் தொட்டியை அழுத்துங்கள்", "en": "Tap the bin at the top" },
+      "expect": { "anyText": ["Delete chat", "Delete", "删除聊天", "删除", "Padam sembang", "Padam"], "verify": true } },
+    { "id": "confirm", "action": "tap", "destructive": true,
+      "target": { "anyText": ["Delete chat", "Delete", "删除聊天", "删除", "Padam sembang", "Padam"], "verify": true },
+      "say": { "zh": "按“Delete”，聊天就会不见", "ms": "Tekan Padam, chat akan hilang", "ta": "Delete அழுத்துங்கள், உரையாடல் மறைந்துவிடும்", "en": "Tap Delete and the chat will be gone" } }
+  ]
+}

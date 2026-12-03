@@ -1,0 +1,26 @@
+{
+  "id": "wa-video-call",
+  "version": 1,
+  "_check": "ms and ta text need a native-speaker review; view IDs and labels need checking on Honor",
+  "title": { "zh": "WhatsApp 视频通话", "ms": "Panggilan video WhatsApp", "ta": "WhatsApp வீடியோ அழைப்பு", "en": "WhatsApp video call" },
+  "app": ["com.whatsapp", "com.whatsapp.w4b"],
+  "destructive": false,
+  "match": {
+    "zh": [["视频", "视讯", "video", "看到脸"]],
+    "ms": [["video"]],
+    "ta": [["வீடியோ"]],
+    "en": [["video"]]
+  },
+  "done": { "zh": "电话在打了，等一下就会接通。", "ms": "Sedang memanggil, tunggu sekejap.", "ta": "அழைக்கிறது, சற்று காத்திருங்கள்.", "en": "It's calling now, wait a moment." },
+  "steps": [
+    { "id": "open", "action": "open_app",
+      "say": { "zh": "我帮你打开 WhatsApp", "ms": "Saya buka WhatsApp untuk anda", "ta": "WhatsApp திறக்கிறேன்", "en": "I'll open WhatsApp for you" } },
+    { "id": "pick", "action": "tap", "elderChooses": true, "backToFind": 3,
+      "target": { "viewId": ["com.whatsapp:id/contact_row_container", "com.whatsapp:id/conversations_row_contact_name"], "verify": true },
+      "say": { "zh": "找到你要打给的人，按一下他的名字", "ms": "Cari orang yang anda mahu panggil, tekan namanya", "ta": "அழைக்க வேண்டியவரின் பெயரை அழுத்துங்கள்", "en": "Find the person you want to call and tap their name" },
+      "expect": { "anyDesc": ["Video call", "视频通话", "Panggilan video"], "verify": true } },
+    { "id": "video", "action": "tap",
+      "target": { "anyDesc": ["Video call", "视频通话", "Panggilan video"], "verify": true },
+      "say": { "zh": "按上面像摄像机的图案", "ms": "Tekan gambar kamera video di atas", "ta": "மேலே உள்ள வீடியோ கேமரா படத்தை அழுத்துங்கள்", "en": "Tap the video camera picture at the top" } }
+  ]
+}

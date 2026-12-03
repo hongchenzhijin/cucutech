@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="phone.css">
+<style>
+  /* The point of this picture: a typical Malaysian "parcel fee" scam SMS. Sender, link and wording are made up
+     (555 numbers are fictional; the .top domain is invented). No real company is named. */
+  body { background: #f5f5f5; }
+  .status { background: #f5f5f5; }
+  .head { display: flex; align-items: center; gap: 12px; padding: 8px 16px 12px 12px; }
+  .head .avatar { width: 40px; height: 40px; background: #b0b8c1; font-size: 18px; }
+  .head .who { flex: 1; }
+  .head .who b { font-size: 17px; display: block; }
+  .head .who span { font-size: 12px; color: #6b7280; }
+  .head .acts { display: flex; gap: 20px; color: #222; }
+  .wall { padding: 6px 14px; display: flex; flex-direction: column; gap: 10px; }
+  .day { align-self: center; color: #6b7280; font-size: 12px; margin: 8px 0 4px; }
+  .b { max-width: 82%; background: #fff; border-radius: 18px 18px 18px 6px; padding: 12px 14px; font-size: 15.5px; line-height: 1.5; box-shadow: 0 1px 2px rgba(0,0,0,.06); }
+  .b a { color: #1a73e8; text-decoration: underline; word-break: break-all; }
+  .t { font-size: 11px; color: #9aa0a6; margin: -4px 0 0 6px; }
+  .note { align-self: center; font-size: 12px; color: #6b7280; background: #e8eaed; border-radius: 12px; padding: 6px 12px; margin-top: 6px; }
+  .bar { position: absolute; left: 12px; right: 12px; bottom: 26px; display: flex; gap: 8px; align-items: center; }
+  .bar .box { flex: 1; height: 44px; background: #fff; border-radius: 22px; display: flex; align-items: center; padding: 0 16px; font-size: 15px; color: #9aa0a6; }
+  .bar .send { width: 44px; height: 44px; border-radius: 50%; background: #dadce0; display: flex; align-items: center; justify-content: center; color: #fff; }
+</style></head>
+<body>
+  <div class="status"><span>09:42</span><span class="icons">
+    <svg width="16" height="12" viewBox="0 0 16 12"><path d="M1 11h2V8H1zm4 0h2V6H5zm4 0h2V3H9zm4 0h2V0h-2z" fill="#111b21"/></svg>
+    <svg width="22" height="11" viewBox="0 0 22 11"><rect x=".7" y=".7" width="18" height="9.6" rx="2" fill="none" stroke="#111b21" stroke-width="1.3"/><rect x="2.5" y="2.5" width="12" height="6" rx="1" fill="#111b21"/><rect x="19.6" y="3.5" width="1.6" height="4" rx=".8" fill="#111b21"/></svg>
+  </span></div>
+  <div class="head">
+    <svg class="ic" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+    <div class="avatar"><svg class="ic" viewBox="0 0 24 24" style="color:#fff"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></div>
+    <div class="who"><b>+60 11-555 0317</b><span>Malaysia</span></div>
+    <div class="acts">
+      <svg class="ic" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg>
+      <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="19" r="1.3" fill="currentColor"/></svg>
+    </div>
+  </div>
+  <div class="wall">
+    <div class="day">Today 09:41</div>
+    <div class="b">[Parcel Notice] Your parcel could not be delivered because the address is incomplete. Update your address and pay the RM1.50 redelivery fee within 24 hours:<br><a>http://parcel-my.top/r/8k2q</a><br>Unclaimed parcels will be returned to the sender.</div>
+    <div class="t">09:41</div>
+  </div>
+  <div class="bar">
+    <div class="box">Text message</div>
+    <div class="send"><svg class="ic" viewBox="0 0 24 24"><path d="M4 12 20 4l-4 16-4-7z"/></svg></div>
+  </div>
+  <div class="nav-pill"></div>
+</body></html>

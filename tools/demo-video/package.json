@@ -1,0 +1,15 @@
+{
+  "name": "cucutech-demo-video",
+  "private": true,
+  "type": "module",
+  "description": "Records the 30-second demo video (docs/demo/DEMO-QUESTIONS.md). Drives the installed Edge; needs `npm run dev` running in web/.",
+  "scripts": {
+    "record": "node record.mjs",
+    "combine": "node combine.mjs"
+  },
+  "dependencies": {
+    "ffmpeg-static": "^5.2.0",
+    "playwright-core": "^1.49.1",
+    "pptxgenjs": "^3.12.0"
+  }
+}

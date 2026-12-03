@@ -1,0 +1,27 @@
+{
+  "id": "wa-clear-cache",
+  "version": 1,
+  "_check": "ms and ta text need a native-speaker review; Honor App info labels need checking",
+  "title": { "zh": "手机满了：清理 WhatsApp 空间", "ms": "Telefon penuh: kosongkan ruang WhatsApp", "ta": "போன் நிரம்பியது: WhatsApp இடத்தைக் காலி செய்", "en": "Phone is full: free up WhatsApp space" },
+  "app": ["com.whatsapp", "com.whatsapp.w4b"],
+  "destructive": false,
+  "match": {
+    "zh": [["空间", "容量", "内存", "存储", "储存", "满了", "缓存"]],
+    "ms": [["storan", "ruang", "penuh", "memori", "cache"]],
+    "ta": [["சேமிப்பு", "நிரம்பி", "இடம்"]],
+    "en": [["storage", "space", "full", "memory", "cache"]]
+  },
+  "done": { "zh": "好了，空出一些空间了。照片和聊天都还在。", "ms": "Siap, ada ruang sekarang. Gambar dan chat masih ada.", "ta": "முடிந்தது, இடம் கிடைத்தது. படங்களும் உரையாடல்களும் அப்படியே உள்ளன.", "en": "Done, there is more space now. Your photos and chats are still there." },
+  "steps": [
+    { "id": "info", "action": "open_settings",
+      "intent": "android.settings.APPLICATION_DETAILS_SETTINGS", "data": "package:{app}",
+      "say": { "zh": "我帮你打开 WhatsApp 的设定", "ms": "Saya buka tetapan WhatsApp", "ta": "WhatsApp அமைப்புகளைத் திறக்கிறேன்", "en": "I'll open WhatsApp's settings" } },
+    { "id": "storage", "action": "tap",
+      "target": { "anyText": ["Storage", "Storage & cache", "Storage usage", "存储", "存储占用", "存储和缓存", "Storan", "Penyimpanan", "சேமிப்பகம்"], "verify": true },
+      "say": { "zh": "按“Storage”", "ms": "Tekan Storan", "ta": "Storage அழுத்துங்கள்", "en": "Tap Storage" },
+      "expect": { "anyText": ["Clear cache", "清空缓存", "清除缓存", "Kosongkan cache", "Padam cache", "தற்காலிகச் சேமிப்பை அழி"], "verify": true } },
+    { "id": "cache", "action": "tap",
+      "target": { "anyText": ["Clear cache", "清空缓存", "清除缓存", "Kosongkan cache", "Padam cache", "தற்காலிகச் சேமிப்பை அழி"], "verify": true },
+      "say": { "zh": "按“Clear cache”。不要按“Clear data”", "ms": "Tekan Kosongkan cache. Jangan tekan Kosongkan data", "ta": "Clear cache அழுத்துங்கள். Clear data அழுத்த வேண்டாம்", "en": "Tap Clear cache. Not Clear data" } }
+  ]
+}

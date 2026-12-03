@@ -1,0 +1,22 @@
+{
+  "brand": "honor",
+  "os": "MagicOS",
+  "_note": "Facts are given to the AI as grounding ONLY when verified is true. Check each one on grandma's (Honor 200) or grandpa's (Honor X9d) phone, then set verified: true and checkedOn.",
+  "facts": [
+    { "id": "text-size", "verified": false,
+      "topic": { "zh": "把字变大", "en": "Make text bigger" },
+      "path": { "zh": "设置 → 显示和亮度 → 文字和显示大小", "en": "Settings → Display & brightness → Text and display size" } },
+    { "id": "storage-clean", "verified": false,
+      "topic": { "zh": "清理手机空间", "en": "Free up phone storage" },
+      "path": { "zh": "设置 → 存储 → 清理加速", "en": "Settings → Storage → Cleanup" } },
+    { "id": "app-info", "verified": false,
+      "topic": { "zh": "某个应用的设置（清缓存、权限）", "en": "One app's settings (clear cache, permissions)" },
+      "path": { "zh": "设置 → 应用 → 应用 → 选那个应用", "en": "Settings → Apps → Apps → pick the app" } },
+    { "id": "ringtone-volume", "verified": false,
+      "topic": { "zh": "铃声大小 / 静音", "en": "Ringtone volume / silent mode" },
+      "path": { "zh": "设置 → 声音和振动", "en": "Settings → Sounds & vibration" } },
+    { "id": "wifi", "verified": false,
+      "topic": { "zh": "连接 Wi-Fi", "en": "Connect to Wi-Fi" },
+      "path": { "zh": "设置 → WLAN", "en": "Settings → Wi-Fi" } }
+  ]
+}

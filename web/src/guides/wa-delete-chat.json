@@ -1,0 +1,30 @@
+{
+  "id": "wa-delete-chat",
+  "version": 1,
+  "_check": "ms and ta need a native-speaker review; check the bin position and Delete pop-up on Honor",
+  "app": "whatsapp",
+  "icon": "🗑️",
+  "title": { "zh": "删除 WhatsApp 聊天", "ms": "Padam chat WhatsApp", "ta": "WhatsApp உரையாடலை நீக்கு", "en": "Delete a WhatsApp chat" },
+  "keywords": {
+    "zh": ["删除", "删掉", "清除", "不要了", "聊天", "对话"],
+    "ms": ["padam", "buang", "hapus", "sembang", "perbualan"],
+    "ta": ["நீக்கு", "அழி", "அரட்டை", "உரையாடல்"],
+    "en": ["delete", "remove", "chat", "conversation"]
+  },
+  "destructive": true,
+  "done": { "zh": "好了，聊天删掉了。你真棒！", "ms": "Siap, chat sudah dipadam. Bagus!", "ta": "முடிந்தது, உரையாடல் நீக்கப்பட்டது. நல்லது!", "en": "Done, the chat is gone. Well done!" },
+  "testedOn": [],
+  "steps": [
+    { "id": "open", "gesture": "tap", "highlight": [0.264, 0.442, 0.233, 0.129], "openApp": "whatsapp",
+      "say": { "zh": "回到手机主页，按 WhatsApp，就是绿色的聊天图案。", "ms": "Pergi ke skrin utama, tekan WhatsApp, gambar chat hijau.", "ta": "முகப்புத் திரைக்குச் சென்று, பச்சை நிற WhatsApp படத்தை அழுத்துங்கள்.", "en": "Go to your home screen and tap WhatsApp, the green chat picture." } },
+    { "id": "pick", "gesture": "long_press", "highlight": [0, 0.632, 1, 0.097],
+      "say": { "zh": "找到要删除的聊天，用手指按住它，不要放手，等两秒。", "ms": "Cari chat yang hendak dipadam. Tekan dan tahan dua saat.", "ta": "நீக்க வேண்டிய உரையாடலைக் கண்டுபிடித்து, இரண்டு விநாடி அழுத்திப் பிடியுங்கள்.", "en": "Find the chat to delete. Press and hold it for two seconds." },
+      "check": { "zh": "聊天会变颜色，上面会出现一个垃圾桶。", "ms": "Chat itu bertukar warna dan tong sampah muncul di atas.", "ta": "உரையாடல் நிறம் மாறும், மேலே குப்பைத் தொட்டி தோன்றும்.", "en": "The chat changes colour and a bin appears at the top." } },
+    { "id": "bin", "gesture": "tap", "highlight": [0.542, 0.046, 0.117, 0.058], "verify": true,
+      "say": { "zh": "按上面的垃圾桶。", "ms": "Tekan tong sampah di atas.", "ta": "மேலே உள்ள குப்பைத் தொட்டியை அழுத்துங்கள்.", "en": "Tap the bin at the top." },
+      "check": { "zh": "会跳出一个小框问你要不要删除。", "ms": "Satu kotak kecil muncul bertanya sama ada mahu padam.", "ta": "நீக்க வேண்டுமா என்று ஒரு சிறிய பெட்டி கேட்கும்.", "en": "A small box pops up asking if you want to delete." } },
+    { "id": "confirm", "gesture": "tap", "highlight": [0.617, 0.555, 0.283, 0.058], "destructive": true,
+      "say": { "zh": "看清楚是对的聊天，再按“Delete”（删除）。", "ms": "Pastikan chat yang betul, kemudian tekan Delete (Padam).", "ta": "சரியான உரையாடல் என்று பார்த்து, Delete அழுத்துங்கள்.", "en": "Make sure it is the right chat, then tap Delete." },
+      "warn": { "zh": "删除后聊天就不见了，不能拿回来。", "ms": "Selepas dipadam, chat tidak boleh dikembalikan.", "ta": "நீக்கிய பிறகு உரையாடலைத் திரும்பப் பெற முடியாது.", "en": "Once deleted, the chat cannot be brought back." } }
+  ]
+}

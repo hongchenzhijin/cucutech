@@ -1,0 +1,40 @@
+{
+  "id": "wa-clear-cache",
+  "version": 1,
+  "_check": "ms and ta need a native-speaker review; every Settings label per brand needs checking on a real phone",
+  "app": "settings",
+  "icon": "🧹",
+  "title": { "zh": "手机满了：清理 WhatsApp 空间", "ms": "Telefon penuh: kosongkan ruang WhatsApp", "ta": "போன் நிரம்பியது: WhatsApp இடத்தைக் காலி செய்", "en": "Phone is full: free up WhatsApp space" },
+  "keywords": {
+    "zh": ["空间", "容量", "内存", "存储", "储存", "满了", "缓存", "清理"],
+    "ms": ["storan", "ruang", "penuh", "memori", "cache"],
+    "ta": ["சேமிப்பு", "நிரம்பி", "இடம்"],
+    "en": ["storage", "space", "full", "memory", "cache", "clean"]
+  },
+  "done": { "zh": "好了，空出一些空间了。照片和聊天都还在。", "ms": "Siap, ada ruang sekarang. Gambar dan chat masih ada.", "ta": "முடிந்தது, இடம் கிடைத்தது. படங்களும் உரையாடல்களும் அப்படியே உள்ளன.", "en": "Done, there is more space now. Your photos and chats are still there." },
+  "testedOn": [],
+  "steps": [
+    { "id": "settings", "gesture": "tap", "highlight": [0.025, 0.442, 0.233, 0.129],
+      "say": { "zh": "回到手机主页，按“设置”，就是灰色齿轮的图案。", "ms": "Pergi ke skrin utama, tekan Tetapan, gambar gear kelabu.", "ta": "முகப்புத் திரைக்குச் சென்று, சாம்பல் நிற சக்கரப் படமான Settings அழுத்துங்கள்.", "en": "Go to your home screen and tap Settings, the grey gear picture." } },
+    { "id": "apps", "gesture": "tap", "highlight": [0.039, 0.705, 0.922, 0.074], "verify": true,
+      "say": { "zh": "往下滑，按“应用”（Apps）。", "ms": "Leret ke bawah, tekan Aplikasi (Apps).", "ta": "கீழே தள்ளி, Apps அழுத்துங்கள்.", "en": "Scroll down and tap Apps." } },
+    { "id": "apps2", "gesture": "tap", "highlight": [0.039, 0.142, 0.922, 0.082], "verify": true, "onlyBrands": ["honor", "huawei", "xiaomi"],
+      "say": { "zh": "再按一次“应用”（Apps）。", "ms": "Tekan Apps sekali lagi.", "ta": "மீண்டும் Apps அழுத்துங்கள்.", "en": "Tap Apps once more." },
+      "byBrand": {
+        "xiaomi": { "say": { "zh": "按“应用管理”（Manage apps）。", "ms": "Tekan Manage apps.", "ta": "Manage apps அழுத்துங்கள்.", "en": "Tap Manage apps." } }
+      } },
+    { "id": "whatsapp", "gesture": "tap", "highlight": [0.039, 0.768, 0.922, 0.082],
+      "say": { "zh": "在名单里找到 WhatsApp，按一下。找不到就往下滑。", "ms": "Cari WhatsApp dalam senarai dan tekan. Leret ke bawah jika tidak nampak.", "ta": "பட்டியலில் WhatsApp கண்டுபிடித்து அழுத்துங்கள். தெரியவில்லை என்றால் கீழே தள்ளுங்கள்.", "en": "Find WhatsApp in the list and tap it. Scroll down if you can't see it." } },
+    { "id": "storage", "gesture": "tap", "highlight": [0.039, 0.632, 0.922, 0.082], "verify": true,
+      "say": { "zh": "按“存储”（Storage）。", "ms": "Tekan Storan (Storage).", "ta": "Storage அழுத்துங்கள்.", "en": "Tap Storage." },
+      "byBrand": {
+        "xiaomi": { "highlight": [0.678, 0.876, 0.311, 0.095], "say": { "zh": "按最下面的“清除数据”（Clear data）。别担心，现在还不会删除东西。", "ms": "Tekan Clear data di bawah. Jangan risau, belum ada yang dipadam.", "ta": "கீழே உள்ள Clear data அழுத்துங்கள். கவலை வேண்டாம், இன்னும் எதுவும் நீங்காது.", "en": "Tap Clear data at the bottom. Don't worry, nothing is deleted yet." } }
+      } },
+    { "id": "cache", "gesture": "tap", "highlight": [0.506, 0.479, 0.444, 0.084], "verify": true,
+      "say": { "zh": "只按“清除缓存”（Clear cache）。", "ms": "Tekan Clear cache sahaja.", "ta": "Clear cache மட்டும் அழுத்துங்கள்.", "en": "Tap Clear cache only." },
+      "warn": { "zh": "不要按“清除数据”或“清除存储”（Clear data / Clear storage），那会删掉你的聊天。", "ms": "Jangan tekan Clear data atau Clear storage, itu akan memadam chat anda.", "ta": "Clear data அல்லது Clear storage அழுத்த வேண்டாம், அது உங்கள் உரையாடல்களை நீக்கும்.", "en": "Do not tap Clear data or Clear storage: that deletes your chats." },
+      "byBrand": {
+        "xiaomi": { "highlight": [0.061, 0.782, 0.878, 0.089], "say": { "zh": "选“清除缓存”（Clear cache）。不要选“清除全部数据”。", "ms": "Pilih Clear cache. Jangan pilih Clear all data.", "ta": "Clear cache தேர்ந்தெடுங்கள். Clear all data வேண்டாம்.", "en": "Choose Clear cache. Do not choose Clear all data." } }
+      } }
+  ]
+}

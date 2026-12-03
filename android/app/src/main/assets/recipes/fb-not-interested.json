@@ -1,0 +1,26 @@
+{
+  "id": "fb-not-interested",
+  "version": 1,
+  "_check": "ms and ta text need a native-speaker review; Facebook labels change often, check on Honor",
+  "title": { "zh": "Facebook：不想看这个帖子", "ms": "Facebook: tak mahu lihat hantaran ini", "ta": "Facebook: இந்தப் பதிவு வேண்டாம்", "en": "Facebook: I don't want to see this post" },
+  "app": ["com.facebook.katana", "com.facebook.lite"],
+  "destructive": false,
+  "match": {
+    "zh": [["不想看", "不感兴趣", "隐藏", "不要看", "不喜欢看", "帖子", "贴文"]],
+    "ms": [["tidak berminat", "tak minat", "sembunyi", "hantaran"]],
+    "ta": [["பதிவு", "மறை", "விருப்பமில்லை"]],
+    "en": [["not interested", "hide", "post"]]
+  },
+  "done": { "zh": "好了，这种帖子以后会少出现。", "ms": "Siap, hantaran begini akan kurang muncul.", "ta": "முடிந்தது, இப்படிப்பட்ட பதிவுகள் குறைவாக வரும்.", "en": "Done, you'll see fewer posts like this." },
+  "steps": [
+    { "id": "open", "action": "open_app",
+      "say": { "zh": "我帮你打开 Facebook", "ms": "Saya buka Facebook untuk anda", "ta": "Facebook திறக்கிறேன்", "en": "I'll open Facebook for you" } },
+    { "id": "dots", "action": "tap", "elderChooses": true,
+      "target": { "anyDesc": ["More options", "Actions for this post", "Hide or report this", "更多选项", "更多", "Lagi pilihan"], "verify": true },
+      "say": { "zh": "找到那个帖子，按它右上角的三个点", "ms": "Cari hantaran itu, tekan tiga titik di atas kanannya", "ta": "அந்தப் பதிவின் மேல் வலதுபுறம் உள்ள மூன்று புள்ளிகளை அழுத்துங்கள்", "en": "Find the post, then tap the three dots at its top right" },
+      "expect": { "anyText": ["Not interested", "Hide post", "不感兴趣", "隐藏帖子", "Tidak berminat", "Sembunyikan hantaran"], "verify": true } },
+    { "id": "hide", "action": "tap",
+      "target": { "anyText": ["Not interested", "Hide post", "不感兴趣", "隐藏帖子", "Tidak berminat", "Sembunyikan hantaran"], "verify": true },
+      "say": { "zh": "按“Not interested”", "ms": "Tekan Tidak berminat", "ta": "Not interested அழுத்துங்கள்", "en": "Tap Not interested" } }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "fb-not-interested",
+  "version": 1,
+  "_check": "ms and ta need a native-speaker review; Facebook labels change often, check on Honor",
+  "app": "facebook",
+  "icon": "🙈",
+  "title": { "zh": "Facebook：不想看这种帖子", "ms": "Facebook: tak mahu lihat hantaran ini", "ta": "Facebook: இந்தப் பதிவு வேண்டாம்", "en": "Facebook: see fewer posts like this" },
+  "keywords": {
+    "zh": ["不想看", "不感兴趣", "隐藏", "不要看", "不喜欢", "帖子", "贴文"],
+    "ms": ["tidak berminat", "tak minat", "sembunyi", "hantaran"],
+    "ta": ["பதிவு", "மறை", "விருப்பமில்லை"],
+    "en": ["not interested", "hide", "post", "facebook"]
+  },
+  "done": { "zh": "好了，这种帖子以后会少出现。", "ms": "Siap, hantaran begini akan kurang muncul.", "ta": "முடிந்தது, இப்படிப்பட்ட பதிவுகள் குறைவாக வரும்.", "en": "Done, you'll see fewer posts like this." },
+  "testedOn": [],
+  "steps": [
+    { "id": "open", "gesture": "tap", "highlight": [0.503, 0.442, 0.233, 0.129], "openApp": "facebook",
+      "say": { "zh": "回到手机主页，按 Facebook，就是蓝色的 f 图案。", "ms": "Pergi ke skrin utama, tekan Facebook, huruf f biru.", "ta": "முகப்புத் திரைக்குச் சென்று, நீல நிற f படமான Facebook அழுத்துங்கள்.", "en": "Go to your home screen and tap Facebook, the blue f." } },
+    { "id": "dots", "gesture": "tap", "highlight": [0.767, 0.213, 0.133, 0.058], "verify": true,
+      "say": { "zh": "找到那个帖子，按它右上角的三个点。", "ms": "Cari hantaran itu, tekan tiga titik di atas kanannya.", "ta": "அந்தப் பதிவின் மேல் வலதுபுறம் உள்ள மூன்று புள்ளிகளை அழுத்துங்கள்.", "en": "Find the post, then tap the three dots at its top right." },
+      "check": { "zh": "下面会跳出一个选项单。", "ms": "Satu senarai pilihan muncul dari bawah.", "ta": "கீழிருந்து ஒரு பட்டியல் தோன்றும்.", "en": "A list of choices slides up from the bottom." } },
+    { "id": "hide", "gesture": "tap", "highlight": [0.022, 0.539, 0.956, 0.089], "verify": true,
+      "say": { "zh": "按“Not interested”（不感兴趣）或“Hide post”（隐藏帖子）。", "ms": "Tekan Not interested atau Hide post.", "ta": "Not interested அல்லது Hide post அழுத்துங்கள்.", "en": "Tap Not interested or Hide post." } }
+  ]
+}

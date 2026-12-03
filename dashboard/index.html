@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CucuTech Tracker</title>
+<style>
+  :root {
+    --bg: #f5f6f4;
+    --surface: #ffffff;
+    --surface-2: #eef0ec;
+    --text: #171a17;
+    --muted: #5e655e;
+    --border: #e0e4de;
+    --accent: #0f766e;
+    --accent-soft: #e0f2ef;
+    --todo: #7c847c;     --todo-soft: #eceeea;
+    --prog: #a15c07;     --prog-bar: #f59e0b; --prog-soft: #fdf1d8;
+    --done: #15803d;     --done-bar: #22c55e; --done-soft: #dcf5e3;
+    --block: #b42318;    --block-bar: #ef4444; --block-soft: #fde4e1;
+    --shadow: 0 1px 2px rgba(20, 30, 20, .06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0f1210; --surface: #171b18; --surface-2: #212622; --text: #e7ebe7; --muted: #9ca59d;
+      --border: #2a302b; --accent: #2dd4bf; --accent-soft: #10302c;
+      --todo: #8c948d; --todo-soft: #232824;
+      --prog: #fbbf24; --prog-soft: #2e2510;
+      --done: #4ade80; --done-soft: #13291b;
+      --block: #f87171; --block-soft: #2e1614;
+      --shadow: none;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0f1210; --surface: #171b18; --surface-2: #212622; --text: #e7ebe7; --muted: #9ca59d;
+    --border: #2a302b; --accent: #2dd4bf; --accent-soft: #10302c;
+    --todo: #8c948d; --todo-soft: #232824;
+    --prog: #fbbf24; --prog-soft: #2e2510;
+    --done: #4ade80; --done-soft: #13291b;
+    --block: #f87171; --block-soft: #2e1614;
+    --shadow: none;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 28px 16px 56px; }
+  h1, h2, h3 { margin: 0; line-height: 1.25; }
+  h2 { font-size: 17px; margin-bottom: 12px; }
+  code { font-family: Consolas, "Cascadia Mono", ui-monospace, monospace; font-size: .88em; background: var(--surface-2); padding: 1px 5px; border-radius: 4px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow); }
+  section { margin-top: 28px; }
+
+  /* Header */
+  .top { display: flex; flex-wrap: wrap; gap: 16px 32px; justify-content: space-between; align-items: flex-end; }
+  .eyebrow { color: var(--accent); font-weight: 600; font-size: 12.5px; letter-spacing: .05em; text-transform: uppercase; }
+  .top h1 { font-size: 30px; margin-top: 4px; }
+  .sub { color: var(--muted); margin-top: 4px; max-width: 560px; }
+  .next { text-align: right; }
+  .next .label { color: var(--muted); font-size: 13px; }
+  .next .big { font-size: 26px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .next .what { font-size: 14px; }
+  .theme-btn { margin-top: 8px; background: none; border: 1px solid var(--border); color: var(--muted); border-radius: 8px; padding: 3px 10px; font: inherit; font-size: 12.5px; cursor: pointer; }
+
+  /* Stats */
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 22px; }
+  .stat { padding: 14px 16px; }
+  .stat .k { color: var(--muted); font-size: 13px; }
+  .stat .v { font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; margin-top: 2px; }
+  .stat .v small { font-size: 14px; color: var(--muted); font-weight: 500; }
+  .bar { height: 8px; background: var(--surface-2); border-radius: 99px; overflow: hidden; margin-top: 8px; }
+  .bar > i { display: block; height: 100%; background: var(--accent); border-radius: 99px; transition: width .4s; }
+
+  /* Phases */
+  .phases { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+  .phase { padding: 14px; cursor: pointer; text-align: left; font: inherit; color: inherit; transition: border-color .15s; }
+  .phase:hover { border-color: var(--muted); }
+  .phase[aria-pressed="true"] { border-color: var(--accent); outline: 2px solid var(--accent-soft); }
+  .phase .id { font-size: 12px; font-weight: 700; color: var(--muted); }
+  .phase .name { font-weight: 600; margin: 2px 0 10px; min-height: 2.5em; }
+  .phase .meta { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; color: var(--muted); margin-top: 8px; }
+  .pill { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 99px; }
+  .s-not-started { color: var(--todo); background: var(--todo-soft); }
+  .s-in-progress { color: var(--prog); background: var(--prog-soft); }
+  .s-done { color: var(--done); background: var(--done-soft); }
+  .s-blocked { color: var(--block); background: var(--block-soft); }
+  .b-not-started > i { background: var(--todo); }
+  .b-in-progress > i { background: var(--prog-bar); }
+  .b-done > i { background: var(--done-bar); }
+  .b-blocked > i { background: var(--block-bar); }
+
+  /* Phase detail */
+  .detail { margin-top: 12px; padding: 18px 20px; }
+  .detail .head { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: baseline; justify-content: space-between; }
+  .detail h3 { font-size: 18px; }
+  .detail .goal { color: var(--muted); margin-top: 4px; }
+  .group { margin-top: 16px; }
+  .group h4 { margin: 0 0 6px; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+  ul.tasks { list-style: none; margin: 0; padding: 0; }
+  ul.tasks li { display: flex; gap: 10px; padding: 6px 0; border-top: 1px solid var(--border); }
+  ul.tasks li:first-child { border-top: 0; }
+  .box { flex: none; width: 18px; height: 18px; border-radius: 5px; border: 2px solid var(--border); margin-top: 2px; display: grid; place-items: center; }
+  li.done .box { background: var(--done-bar); border-color: var(--done-bar); }
+  li.done .box::after { content: ""; width: 5px; height: 9px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg) translate(-1px, -1px); }
+  li.done .t { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--border); }
+
+  /* Two columns */
+  .cols { display: grid; grid-template-columns: 1fr 1.6fr; gap: 16px; }
+  .dates { padding: 6px 18px; }
+  .date { display: flex; gap: 12px; padding: 10px 0; border-top: 1px solid var(--border); }
+  .date:first-child { border-top: 0; }
+  .date .when { flex: none; width: 92px; font-variant-numeric: tabular-nums; }
+  .date .when b { display: block; }
+  .date .when span { font-size: 12.5px; color: var(--muted); }
+  .date.past { opacity: .5; }
+  .date.soon .when b { color: var(--accent); }
+  .date .note { font-size: 13px; color: var(--muted); }
+
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; vertical-align: top; padding: 9px 12px; border-top: 1px solid var(--border); }
+  th { font-size: 12.5px; color: var(--muted); font-weight: 600; border-top: 0; }
+  td:first-child, th:first-child { white-space: nowrap; font-weight: 600; }
+  .tbl { overflow-x: auto; }
+  .pending { color: var(--prog); font-style: italic; }
+  details > summary { cursor: pointer; list-style: none; }
+  details > summary::-webkit-details-marker { display: none; }
+  details > summary h2::after { content: " ▸"; color: var(--muted); }
+  details[open] > summary h2::after { content: " ▾"; }
+
+  footer { margin-top: 32px; color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; gap: 6px 16px; justify-content: space-between; }
+  .live { display: inline-flex; align-items: center; gap: 6px; }
+  .live::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--done-bar); }
+  .empty { padding: 40px 20px; text-align: center; color: var(--muted); }
+
+  @media (max-width: 900px) {
+    .phases { grid-template-columns: repeat(2, 1fr); }
+    .cols { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 520px) {
+    .phases { grid-template-columns: 1fr; }
+    .phase .name { min-height: 0; }
+    .next { text-align: left; }
+    .top h1 { font-size: 26px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap" id="app"><div class="card empty">Loading tracker… If this stays, run <code>open-dashboard.bat</code> to generate <code>tracker-data.js</code>.</div></div>
+
+<script>
+(function () {
+  var TZ = "+08:00"; // Malaysia time
+  var THEME_KEY = "cucutech-theme";
+  var PHASE_KEY = "cucutech-phase";
+  var selected = null;
+  var lastStamp = null;
+
+  try { var th = localStorage.getItem(THEME_KEY); if (th) document.documentElement.setAttribute("data-theme", th); } catch (e) {}
+  try { selected = localStorage.getItem(PHASE_KEY); } catch (e) {}
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function md(s) {
+    return esc(s)
+      .replace(/`([^`]+)`/g, "<code>$1</code>")
+      .replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>")
+      .replace(/(^|\s)_([^_]+)_(?=\s|$|[.,;])/g, '$1<span class="pending">$2</span>');
+  }
+  var STATUS = { "not-started": "Not started", "in-progress": "In progress", "done": "Done", "blocked": "Blocked" };
+
+  function parseDate(s) {
+    var m = String(s).match(/(\d{4})-(\d{2})-(\d{2})(?:\s+(\d{1,2}):(\d{2}))?/);
+    if (!m) return null;
+    return new Date(m[1] + "-" + m[2] + "-" + m[3] + "T" + (m[4] ? ("0" + m[4]).slice(-2) + ":" + m[5] : "00:00") + ":00" + TZ);
+  }
+  function fmtDay(d) {
+    return d.toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "Asia/Kuala_Lumpur" });
+  }
+  function rel(d, now) {
+    var ms = d - now, abs = Math.abs(ms), day = 864e5, hr = 36e5;
+    var txt = abs >= day ? Math.floor(abs / day) + "d " + Math.floor((abs % day) / hr) + "h" : Math.floor(abs / hr) + "h " + Math.floor((abs % hr) / 6e4) + "m";
+    return ms >= 0 ? "in " + txt : txt + " ago";
+  }
+
+  function render(T) {
+    var now = new Date();
+    var dates = (T.keyDates || []).map(function (r) { return { d: parseDate(r.Date), raw: r.Date, ev: r.Event, note: r.Note }; }).filter(function (x) { return x.d; });
+    var next = dates.filter(function (x) { return x.d > now; })[0];
+    var cur = T.phases.filter(function (p) { return p.id === T.overall.currentPhase; })[0];
+    if (!selected || !T.phases.some(function (p) { return p.id === selected; })) selected = cur ? cur.id : (T.phases[0] && T.phases[0].id);
+
+    var h = "";
+    h += '<header class="top"><div><div class="eyebrow">ILMUcode: Jom Bina · Solo build</div><h1>CucuTech Tracker</h1>' +
+         '<div class="sub">A patient grandchild inside the phone, for grandparents who need help with everyday phone tasks.</div></div>';
+    h += '<div class="next">';
+    if (next) {
+      h += '<div class="label">Next: ' + esc(next.ev) + '</div><div class="big">' + esc(rel(next.d, now)) + '</div><div class="what">' + esc(fmtDay(next.d)) + (next.raw.indexOf(":") > -1 ? ", " + esc(next.raw.split(" ")[1]) : "") + '</div>';
+    }
+    h += '<button class="theme-btn" id="themeBtn">Theme</button></div></header>';
+
+    var o = T.overall;
+    h += '<div class="stats">';
+    h += '<div class="card stat"><div class="k">Overall progress</div><div class="v">' + o.percent + '%</div><div class="bar"><i style="width:' + o.percent + '%"></i></div></div>';
+    h += '<div class="card stat"><div class="k">Tasks done</div><div class="v">' + o.done + ' <small>/ ' + o.total + '</small></div></div>';
+    h += '<div class="card stat"><div class="k">Phases done</div><div class="v">' + o.phasesDone + ' <small>/ ' + o.phasesTotal + '</small></div></div>';
+    h += '<div class="card stat"><div class="k">Current phase</div><div class="v" style="font-size:18px;margin-top:6px">' + (cur ? esc(cur.id + " · " + cur.name) : "All done") + '</div></div>';
+    h += '</div>';
+
+    h += '<section><h2>Phases</h2><div class="phases">';
+    T.phases.forEach(function (p) {
+      h += '<button class="card phase" data-phase="' + esc(p.id) + '" aria-pressed="' + (p.id === selected) + '">' +
+           '<div class="id">' + esc(p.id) + '</div><div class="name">' + esc(p.name) + '</div>' +
+           '<div class="bar b-' + p.status + '"><i style="width:' + p.percent + '%"></i></div>' +
+           '<div class="meta"><span class="pill s-' + p.status + '">' + STATUS[p.status] + '</span><span>' + p.done + '/' + p.total + ' · ' + p.percent + '%</span></div></button>';
+    });
+    h += '</div>';
+
+    var sp = T.phases.filter(function (p) { return p.id === selected; })[0];
+    if (sp) {
+      h += '<div class="card detail"><div class="head"><h3>' + esc(sp.id + " · " + sp.name) + '</h3><span class="pill s-' + sp.status + '">' + STATUS[sp.status] + ' · ' + sp.done + '/' + sp.total + '</span></div>';
+      if (sp.goal) h += '<div class="goal">' + md(sp.goal) + '</div>';
+      var groups = [];
+      sp.tasks.forEach(function (t) {
+        var g = groups[groups.length - 1];
+        if (!g || g.name !== t.group) { g = { name: t.group, tasks: [] }; groups.push(g); }
+        g.tasks.push(t);
+      });
+      groups.forEach(function (g) {
+        var gd = g.tasks.filter(function (t) { return t.done; }).length;
+        h += '<div class="group">' + (g.name ? '<h4>' + esc(g.name) + ' · ' + gd + '/' + g.tasks.length + '</h4>' : '') + '<ul class="tasks">';
+        g.tasks.forEach(function (t) { h += '<li class="' + (t.done ? "done" : "") + '"><span class="box"></span><span class="t">' + md(t.text) + '</span></li>'; });
+        h += '</ul></div>';
+      });
+      if (!sp.tasks.length) h += '<div class="goal">No tasks yet.</div>';
+      h += '</div>';
+    }
+    h += '</section>';
+
+    h += '<section class="cols"><div><h2>Key dates</h2><div class="card dates">';
+    dates.forEach(function (x) {
+      var cls = x.d < now ? "past" : (x === next ? "soon" : "");
+      h += '<div class="date ' + cls + '"><div class="when"><b>' + esc(fmtDay(x.d)) + '</b><span>' + esc(rel(x.d, now)) + '</span></div><div><div>' + esc(x.ev) + '</div>' + (x.note ? '<div class="note">' + md(x.note) + '</div>' : '') + '</div></div>';
+    });
+    h += '</div></div>';
+
+    var qs = T.questions || [];
+    var open = qs.filter(function (q) { return /pending|ask/i.test(q.Answer || ""); }).length;
+    h += '<div><h2>Open questions <span class="pill s-in-progress">' + open + ' open</span></h2><div class="card tbl"><table><thead><tr><th>#</th><th>Question</th><th>Answer</th></tr></thead><tbody>';
+    qs.forEach(function (q) {
+      h += '<tr><td>' + esc(q["#"]) + '</td><td>' + md(q.Question) + '<div class="note" style="color:var(--muted);font-size:12.5px">' + md(q["Why it matters"]) + '</div></td><td>' + md(q.Answer) + '</td></tr>';
+    });
+    h += '</tbody></table></div></div></section>';
+
+    h += '<section><details><summary><h2>Decisions (' + (T.decisions || []).length + ')</h2></summary><div class="card tbl"><table><thead><tr><th>#</th><th>Decision</th><th>Why</th></tr></thead><tbody>';
+    (T.decisions || []).forEach(function (d) { h += '<tr><td>' + esc(d["#"]) + '</td><td>' + md(d.Decision) + '</td><td>' + md(d.Why) + '</td></tr>'; });
+    h += '</tbody></table></div></details></section>';
+
+    var gen = new Date(T.generatedAt);
+    h += '<footer><span class="live">Updates automatically from PLAN.md</span><span>Last built ' + esc(gen.toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })) + '</span></footer>';
+
+    var openDetails = document.querySelector("details") && document.querySelector("details").open;
+    document.getElementById("app").innerHTML = h;
+    if (openDetails) document.querySelector("details").open = true;
+
+    Array.prototype.forEach.call(document.querySelectorAll(".phase"), function (b) {
+      b.addEventListener("click", function () {
+        selected = b.getAttribute("data-phase");
+        try { localStorage.setItem(PHASE_KEY, selected); } catch (e) {}
+        render(T);
+      });
+    });
+    document.getElementById("themeBtn").addEventListener("click", function () {
+      var cur = document.documentElement.getAttribute("data-theme");
+      var dark = cur ? cur === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+      var nextTheme = dark ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", nextTheme);
+      try { localStorage.setItem(THEME_KEY, nextTheme); } catch (e) {}
+    });
+  }
+
+  // Load tracker-data.js, then poll it so the page follows PLAN.md edits.
+  function load() {
+    var old = document.getElementById("trackerData");
+    if (old) old.remove();
+    var s = document.createElement("script");
+    s.id = "trackerData";
+    s.src = "tracker-data.js?t=" + Date.now();
+    s.onload = function () {
+      var T = window.TRACKER;
+      if (T && T.generatedAt !== lastStamp) { lastStamp = T.generatedAt; render(T); }
+    };
+    document.head.appendChild(s);
+  }
+  load();
+  setInterval(load, 3000);
+  setInterval(function () { if (window.TRACKER) render(window.TRACKER); }, 60000); // keep countdowns fresh
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,568 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bahasa Melayu. check: every string needs a native-speaker review before P3 testing. -->
+<resources>
+    <!-- check -->
+    <string name="a11y_label">Pembantu CucuTech</string>
+    <!-- check -->
+    <string name="a11y_description">Benarkan CucuTech melihat skrin dan tunjuk butang apabila datuk atau nenek perlukan bantuan. Skrin hanya dibaca semasa membantu.</string>
+
+    <!-- check -->
+    <string name="bubble_label">Tolong</string>
+    <!-- check -->
+    <string name="sheet_help_me">Tolong saya</string>
+    <!-- check -->
+    <string name="sheet_close">Tutup</string>
+    <!-- check -->
+    <string name="tool_read">Bacakan untuk saya</string>
+    <!-- check -->
+
+    <!-- check -->
+    <string name="listen_prompt">Apa yang anda mahu buat? Sila beritahu saya.</string>
+    <!-- check -->
+    <string name="listen_hearing">Saya sedang dengar…</string>
+    <!-- check -->
+    <string name="listen_heard">Anda kata: %1$s\nSaya tengok dulu…</string>
+    <!-- check -->
+    <string name="listen_or_choose">Sila tekan apa yang anda mahu buat.</string>
+    <!-- check -->
+    <string name="listen_choose_title">Atau tekan satu:</string>
+    <string name="confirm_goal">Anda mahu: %1$s, betul?</string> <!-- check -->
+    <string name="listen_say_again">Baik. Sila cakap sekali lagi, perlahan-lahan.</string> <!-- check -->
+    <string name="read_by_default">Anda tidak bercakap, jadi saya terangkan apa di skrin ini.</string> <!-- check -->
+    <string name="btn_see_more">🔎 Lihat lagi di internet</string> <!-- check -->
+    <string name="web_searching">Saya carikan di internet untuk anda.</string> <!-- check -->
+    <string name="web_opened">Ini yang Google jumpa. Mahu saya bacakan?</string> <!-- check -->
+    <string name="answer_thinking">Sekejap, saya fikir…</string> <!-- check -->
+    <!-- check -->
+    <string name="thinking">Saya tengok dulu…</string>
+
+    <!-- check -->
+    <string name="btn_say_again">🔁 Cakap lagi</string>
+    <!-- check -->
+    <string name="btn_do_it">✋ Tolong tekan</string>
+    <!-- check -->
+    <string name="btn_call">📞 Panggil keluarga</string>
+    <!-- check -->
+    <string name="btn_stop">Berhenti</string>
+    <!-- check -->
+    <string name="btn_done_step">✓ Sudah</string>
+    <!-- check -->
+    <string name="btn_yes">Ya</string>
+    <!-- check -->
+    <string name="btn_yes_delete">Ya, padam</string>
+    <!-- check -->
+    <string name="btn_no">Tidak</string>
+    <!-- check -->
+    <string name="btn_keep_trying">Saya cuba lagi</string>
+    <!-- check -->
+    <string name="btn_ok">OK</string>
+    <!-- check -->
+    <string name="btn_ok_now">Dah okay</string>
+    <!-- check -->
+    <string name="btn_back_more">Undur sekali lagi</string>
+
+    <!-- check -->
+    <string name="helping_badge">CucuTech sedang membantu</string>
+    <!-- check -->
+    <string name="step_wrong_tap">Tak apa. Tekan tempat yang bercahaya.</string>
+    <!-- check -->
+    <string name="step_not_worked">Belum berjaya. Tak apa, kita cuba sekali lagi.</string>
+    <!-- check -->
+    <string name="step_offer_help">Mahu saya tekan untuk anda, atau panggil keluarga?</string>
+    <!-- check -->
+    <string name="its_okay">Tak apa.</string>
+    <!-- check -->
+    <string name="doing_it">Baik, saya tekan untuk anda.</string>
+    <!-- check -->
+    <string name="going_back">Saya undur untuk anda.</string>
+    <!-- check -->
+    <string name="confirm_destructive">Ini akan memadam: %1$s.\nAnda pasti?</string>
+    <!-- check -->
+    <string name="confirm_destructive_generic">Ini akan memadam sesuatu.\nAnda pasti?</string>
+    <string name="confirm_spending">Langkah ini akan guna duit (tempah kereta, pesanan atau bayaran). Sila semak harga dulu. Mahu teruskan?</string> <!-- check -->
+    <!-- check -->
+    <string name="confirm_type">Saya akan tulis: %1$s.\nBoleh?</string>
+
+    <!-- check -->
+    <string name="done_well">Siap! Bagus sekali!</string>
+    <!-- check -->
+    <string name="not_sure">Saya kurang pasti tentang ini. Mahu saya panggil keluarga?</string>
+    <string name="ask_is_done">Adakah ini yang anda mahu?</string> <!-- check -->
+    <!-- check -->
+    <string name="blocked">Ini halaman wang atau kata laluan. Saya tak boleh tekan di sini. Mahu panggil keluarga?</string>
+    <!-- check -->
+    <string name="not_installed">Telefon ini tiada aplikasi itu. Mahu panggil keluarga?</string>
+    <!-- check -->
+    <string name="ai_error">Saya tak dapat fikir sekarang. Cuba lagi nanti, atau panggil keluarga.</string>
+    <!-- check -->
+    <string name="calling">Saya telefon %1$s untuk anda.</string>
+    <!-- check -->
+    <string name="no_contact">Keluarga belum masukkan nombor telefon. Sila minta mereka.</string>
+    <!-- check -->
+    <string name="stopped">Baik, saya berhenti.</string>
+
+    <!-- check -->
+    <string name="wrong_start">Tak apa. Saya bawa anda balik.</string>
+    <!-- check -->
+    <string name="wrong_done">Dah okay sekarang?</string>
+    <!-- check -->
+    <string name="read_nothing">Tiada perkataan di sini untuk dibaca.</string>
+    <!-- check -->
+    <string name="read_preparing">Saya bacakan untuk anda…</string>
+    <!-- check -->
+    <string name="scam_checking">Saya periksa mesej ini…</string>
+    <!-- check -->
+    <string name="scam_safe">Ini nampak selamat.</string>
+    <!-- check -->
+    <string name="scam_suspicious">Hati-hati. Ini nampak pelik.\nJangan tekan pautan. Jangan hantar wang.</string>
+    <!-- check -->
+    <string name="scam_scam">Ini nampak seperti penipuan!\nJangan tekan pautan. Jangan hantar wang. Jangan beri sebarang kod.</string>
+    <!-- check -->
+    <string name="scam_unknown">Saya tak pasti. Tanya keluarga dulu sebelum buat apa-apa.</string>
+    <!-- check -->
+    <string name="scam_ask_family">📞 Tanya keluarga</string>
+    <!-- check -->
+    <string name="call_choose">Anda mahu telefon siapa?</string>
+
+    <!-- check -->
+    <string name="setup_title">Sediakan CucuTech</string>
+    <!-- check -->
+    <string name="setup_intro">Buat sekali sahaja untuk datuk atau nenek. Kira-kira 5 minit.</string>
+    <!-- check -->
+    <string name="setup_lang_title">1. Bahasa</string>
+    <!-- check -->
+    <string name="setup_lang_body">CucuTech patut bercakap dalam bahasa apa?</string>
+    <!-- check -->
+    <string name="setup_perm_title">2. Mikrofon, panggilan dan peringatan</string>
+    <!-- check -->
+    <string name="setup_perm_body">Supaya mereka boleh bercakap dengan CucuTech, ia boleh telefon anda apabila mereka tersekat, dan peringatan ubat serta temu janji boleh muncul.</string>
+    <!-- check -->
+    <string name="setup_perm_btn">Benarkan</string>
+    <!-- check -->
+    <string name="setup_restricted_title">3. Benarkan tetapan terhad</string>
+    <!-- check -->
+    <string name="setup_restricted_body">Android menyekat pembantu daripada aplikasi yang bukan dari Play Store. Buka Maklumat aplikasi, tekan ⋮ di atas kanan, kemudian “Benarkan tetapan terhad”. (Jika tiada ⋮, cuba langkah 4 dahulu.)</string>
+    <!-- check -->
+    <string name="setup_restricted_btn">Buka Maklumat aplikasi</string>
+    <!-- check -->
+    <string name="setup_a11y_title">4. Hidupkan pembantu</string>
+    <!-- check -->
+    <string name="setup_a11y_body">Cari “Aplikasi dimuat turun” atau “Perkhidmatan dipasang”, pilih “Pembantu CucuTech” dan hidupkan.</string>
+    <!-- check -->
+    <string name="setup_a11y_btn">Buka tetapan Kebolehcapaian</string>
+    <!-- check -->
+    <string name="setup_battery_title">5. Pastikan pembantu sentiasa aktif</string>
+    <!-- check -->
+    <string name="setup_battery_body_honor">Honor: Tetapan → Aplikasi → Pelancaran aplikasi → CucuTech → matikan “Urus secara automatik”, kemudian hidupkan ketiga-tiga suis.</string>
+    <!-- check -->
+    <string name="setup_battery_body_generic">Benarkan CucuTech berjalan di latar belakang, dan matikan penjimatan bateri untuknya.</string>
+    <!-- check -->
+    <string name="setup_battery_btn">Buka tetapan auto-lancar</string>
+    <!-- check -->
+    <string name="setup_battery_ignore_btn">Hentikan penjimatan bateri untuk CucuTech</string>
+    <!-- check -->
+    <string name="setup_family_title">6. Kenalan keluarga</string>
+    <!-- check -->
+    <string name="setup_family_body">Siapa yang CucuTech patut telefon apabila mereka tersekat?</string>
+    <!-- check -->
+    <string name="setup_family_name">Nama</string>
+    <!-- check -->
+    <string name="setup_family_phone">Nombor telefon</string>
+    <!-- check -->
+    <string name="setup_save">Simpan</string>
+    <!-- check -->
+    <string name="setup_doit_title">Benarkan “Tolong tekan”</string>
+    <!-- check -->
+    <string name="setup_doit_body">CucuTech boleh tekan butang untuk mereka. Apa-apa yang memadam akan sentiasa bertanya dahulu.</string>
+    <!-- check -->
+    <string name="setup_status_on">Pembantu HIDUP ✓</string>
+    <!-- check -->
+    <string name="setup_status_off">Pembantu MATI</string>
+    <!-- check -->
+    <string name="setup_try">Cuba: tekan butang oren Tolong di mana-mana skrin.</string>
+    <!-- check -->
+    <string name="setup_ai_on">AI: disambung (%1$s)</string>
+    <!-- check -->
+    <string name="setup_ai_off">AI: belum disediakan. Tugasan terbina dalam masih berfungsi. Tambah LLM_API_KEY dalam android/local.properties.</string>
+    <!-- check -->
+    <string name="setup_done_badge">Siap ✓</string>
+    <!-- check -->
+    <string name="setup_recent">Bantuan terkini</string>
+
+    <!-- Home screen (elder-facing, after setup) -->
+    <!-- check -->
+    <string name="again_start">Baik, mari buat sekali lagi: %1$s</string>
+    <!-- check -->
+    <string name="home_hello">Helo! Saya di sini untuk membantu.</string>
+    <!-- check -->
+    <string name="home_bubble_title">Butang Tolong</string>
+    <!-- check -->
+    <string name="home_bubble_on">Hidup. Butang Tolong oren ada di skrin anda.</string>
+    <!-- check -->
+    <string name="home_bubble_off">Tutup. Butang Tolong disembunyikan.</string>
+    <!-- check -->
+    <string name="home_helper_off">Pembantu sudah ditutup. Sila minta keluarga hidupkannya.</string>
+    <!-- check -->
+    <string name="home_helper_off_btn">Hidupkan pembantu (untuk keluarga)</string>
+    <!-- check -->
+    <string name="home_call">📞 Telefon %1$s</string>
+    <!-- check -->
+    <string name="home_history_title">Apa yang anda minta sebelum ini</string>
+    <!-- check -->
+    <string name="home_history_empty">Belum ada. Tekan Tolong dan beritahu saya apa yang anda mahu buat.</string>
+    <!-- check -->
+    <string name="home_again">🔁 Buat sekali lagi</string>
+    <!-- check -->
+    <string name="home_status_done">✅ Siap</string>
+    <!-- check -->
+    <string name="home_status_family">📞 Telefon keluarga</string>
+    <!-- check -->
+    <string name="home_status_other">Belum siap</string>
+    <!-- check -->
+    <string name="time_today">Hari ini %1$s</string>
+    <!-- check -->
+    <string name="time_yesterday">Semalam %1$s</string>
+    <!-- check -->
+    <string name="home_family_settings">⚙️ Tetapan keluarga</string>
+    <!-- check -->
+    <string name="setup_finish">Selesai: pergi ke skrin utama</string>
+    <!-- check -->
+    <string name="setup_switch_title">Biar aplikasi hidupkan semula pembantu (pilihan)</string>
+    <!-- check -->
+    <string name="setup_switch_body">Sesetengah telefon (termasuk Honor) menutup pembantu sendiri. Dengan komputer, jalankan sekali: adb shell pm grant com.cucutech android.permission.WRITE_SECURE_SETTINGS. Selepas itu suis Butang Tolong dalam aplikasi boleh hidupkan semula pembantu tanpa masuk Tetapan.</string>
+
+    <!-- Close an advert -->
+    <!-- check -->
+    <string name="ad_looking">Saya cari butang tutup…</string>
+    <!-- check -->
+    <string name="ad_wait">Iklan ini belum boleh ditutup. Saya tunggu sekejap.</string>
+    <!-- check -->
+    <string name="ad_closing">Sudah jumpa. Saya tutup iklan ini untuk anda.</string>
+    <!-- check -->
+    <string name="ad_press_here">Tekan pangkah kecil yang bercahaya untuk tutup iklan.</string>
+    <!-- check -->
+    <string name="ad_opened_back">Iklan itu terbuka. Tak apa, saya sudah kembali.</string>
+    <!-- check -->
+    <string name="ad_closed">Iklan sudah ditutup.</string>
+    <!-- check -->
+    <string name="ad_not_found">Saya tak jumpa butang tutup. Boleh saya tekan Kembali? Selalunya itu boleh menutupnya.</string>
+
+    <!-- Reminders (alarm, notification, big card) -->
+    <!-- check -->
+    <string name="rem_say_medicine">Sudah pukul %1$s. Masa makan ubat: %2$s.</string>
+    <!-- check -->
+    <string name="rem_say_appointment">Pukul %1$s anda perlu pergi ke: %2$s. Sila bersiap.</string>
+    <!-- check -->
+    <string name="rem_say_exercise">Sudah pukul %1$s. Masa bersenam: %2$s.</string>
+    <!-- check -->
+    <string name="rem_say_other">Sudah pukul %1$s. Ingat: %2$s.</string>
+    <!-- check -->
+    <string name="rem_channel">Peringatan</string>
+    <!-- check -->
+    <string name="rem_channel_desc">Ubat, temu janji dan senaman</string>
+    <!-- check -->
+    <string name="rem_btn_done">✓ Sudah buat</string>
+    <!-- check -->
+    <string name="rem_btn_later">⏰ Ingatkan lagi 10 minit</string>
+
+    <!-- My day (calendar) -->
+    <!-- check -->
+    <string name="home_title">Utama</string>
+    <!-- check -->
+    <string name="cal_title">📅 Hari saya</string>
+    <!-- check -->
+    <string name="cal_today">Hari ini</string>
+    <!-- check -->
+    <string name="cal_tomorrow">Esok</string>
+    <!-- check -->
+    <string name="cal_yesterday">Semalam</string>
+    <!-- check -->
+    <string name="cal_prev">‹ Sehari sebelum</string>
+    <!-- check -->
+    <string name="cal_next">Hari berikut ›</string>
+    <!-- check -->
+    <string name="cal_back_today">Kembali ke hari ini</string>
+    <!-- check -->
+    <string name="cal_empty">Tiada apa-apa pada hari ini.</string>
+    <!-- check -->
+    <string name="cal_read">🔊 Bacakan hari saya</string>
+    <!-- check -->
+    <string name="cal_add">＋ Tambah peringatan</string>
+    <!-- check -->
+    <string name="cal_coming">Temu janji akan datang</string>
+    <!-- check -->
+    <string name="cal_done">✓ Sudah</string>
+    <!-- check -->
+    <string name="cal_mark_done">Sudah buat</string>
+    <!-- check -->
+    <string name="cal_edit">✏️ Tukar</string>
+    <!-- check -->
+    <string name="cal_every_day">Setiap hari</string>
+    <!-- check -->
+    <string name="cal_some_days">Setiap %1$s</string>
+    <!-- check -->
+    <string name="cal_once">Hari ini sahaja</string>
+    <!-- check -->
+    <string name="cal_local_note">Peringatan disimpan dalam telefon ini sahaja buat masa ini.</string>
+    <!-- check -->
+    <string name="cal_notify_title">Benarkan peringatan muncul dan berbunyi pada telefon ini.</string>
+    <!-- check -->
+    <string name="cal_notify_btn">Benarkan</string>
+    <!-- check -->
+    <string name="cal_said_intro">%1$s:</string>
+    <!-- check -->
+    <string name="cal_said_item">%1$s, %2$s.</string>
+    <!-- check -->
+    <string name="cal_said_done"> Sudah dibuat.</string>
+    <!-- check -->
+    <string name="home_next">Seterusnya: %1$s, %2$s</string>
+    <!-- check -->
+    <string name="home_nothing_today">Tiada apa-apa lagi hari ini.</string>
+    <!-- check -->
+    <string name="home_open_calendar">Buka hari saya</string>
+    <!-- check -->
+    <string name="kind_medicine">💊 Ubat</string>
+    <!-- check -->
+    <string name="kind_appointment">🩺 Doktor atau temu janji</string>
+    <!-- check -->
+    <string name="kind_exercise">🚶 Senaman</string>
+    <!-- check -->
+    <string name="kind_other">🔔 Lain-lain</string>
+    <!-- check -->
+    <string name="ed_step">Langkah %1$d daripada %2$d</string>
+    <!-- check -->
+    <string name="ed_kind_q">Peringatan untuk apa?</string>
+    <!-- check -->
+    <string name="ed_title_q">Apa namanya?</string>
+    <!-- check -->
+    <string name="ed_title_ph">Tulis, atau tekan satu di bawah</string>
+    <!-- check -->
+    <string name="ed_time_q">Pukul berapa?</string>
+    <!-- check -->
+    <string name="ed_time_other">🕐 Masa lain…</string>
+    <!-- check -->
+    <string name="ed_time_appt_note">Pilih masa temu janji. Saya akan ingatkan sejam lebih awal.</string>
+    <!-- check -->
+    <string name="ed_repeat_q">Berapa kerap?</string>
+    <!-- check -->
+    <string name="ed_repeat_daily">Setiap hari</string>
+    <!-- check -->
+    <string name="ed_repeat_weekly">Beberapa hari seminggu</string>
+    <!-- check -->
+    <string name="ed_repeat_once">Satu hari sahaja</string>
+    <!-- check -->
+    <string name="ed_pick_date">📅 Pilih hari</string>
+    <!-- check -->
+    <string name="ed_note_q">Ada apa-apa untuk diingat? Boleh langkau.</string>
+    <!-- check -->
+    <string name="ed_note_ph">Contoh: selepas makan, 2 biji</string>
+    <!-- check -->
+    <string name="ed_next">Seterusnya</string>
+    <!-- check -->
+    <string name="ed_back">Kembali</string>
+    <!-- check -->
+    <string name="ed_save">✓ Simpan</string>
+    <!-- check -->
+    <string name="ed_cancel">Batal</string>
+    <!-- check -->
+    <string name="ed_delete">🗑 Padam peringatan ini</string>
+    <!-- check -->
+    <string name="ed_delete_q">Padam “%1$s”?\nIa tidak akan mengingatkan lagi.</string>
+    <!-- check -->
+    <string name="period_morning">pagi</string>
+    <!-- check -->
+    <string name="period_noon">tengah hari</string>
+    <!-- check -->
+    <string name="period_afternoon">petang</string>
+    <!-- check -->
+    <string name="period_evening">senja</string>
+    <!-- check -->
+    <string name="period_night">malam</string>
+    <!-- check -->
+    <string name="clock_with_period">%2$s %1$s</string>
+    <!-- check -->
+    <string-array name="sug_medicine">
+        <item>Ubat darah tinggi</item>
+        <item>Ubat kencing manis</item>
+        <item>Ubat kolesterol</item>
+        <item>Vitamin</item>
+    </string-array>
+    <!-- check -->
+    <string-array name="sug_appointment">
+        <item>Pemeriksaan doktor</item>
+        <item>Klinik Kesihatan</item>
+        <item>Temu janji hospital</item>
+        <item>Doktor gigi</item>
+    </string-array>
+    <!-- check -->
+    <string-array name="sug_exercise">
+        <item>Jalan pagi</item>
+        <item>Regangan</item>
+        <item>Tai chi</item>
+        <item>Jalan petang</item>
+    </string-array>
+    <!-- check -->
+    <string-array name="sug_other">
+        <item>Minum air</item>
+        <item>Telefon keluarga</item>
+        <item>Cas telefon</item>
+    </string-array>
+
+    <!-- Drag the help button to the bin to hide it -->
+    <!-- check -->
+    <string name="bin_label">Seret ke sini untuk sembunyi</string>
+    <!-- check -->
+    <string name="bubble_hidden">Butang Tolong disembunyikan. Untuk keluarkan semula, buka aplikasi CucuTech dan hidupkan butang Tolong.</string>
+
+    <!-- Learn once, do it again: skills and form filling (DESIGN.md §20) -->
+    <!-- check -->
+    <string name="learn_offer">Saya boleh belajar ini bersama anda. Buat sekali sambil saya tengok, dan lain kali saya isikan untuk anda. Mahu saya belajar?</string>
+    <!-- check -->
+    <string name="btn_learn_yes">👀 Ya, belajar</string>
+    <!-- check -->
+    <string name="btn_learn_no">Tidak, tolong saya sekarang saja</string>
+    <!-- check -->
+    <string name="learn_intro">Jom buat “%1$s” bersama sekali. Buat macam biasa, saya tengok dan ingat. Saya tidak pernah ingat kata laluan atau kod.</string>
+    <!-- check -->
+    <string name="btn_start">▶ Mula</string>
+    <!-- check -->
+    <string name="learn_watching">👀 Saya sedang tengok dan belajar…</string>
+    <!-- check -->
+    <string name="learn_blocked">🔒 Saya tidak tengok di sini (bank, kata laluan atau kod). Saya sambung selepas ini.</string>
+    <!-- check -->
+    <string name="btn_finished">✓ Sudah siap</string>
+    <!-- check -->
+    <string name="btn_say_it">🎤 Sebut, saya tulis</string>
+    <!-- check -->
+    <string name="btn_what_next">🙋 Tekan mana?</string>
+    <!-- check -->
+    <string name="learn_say_prompt">Beritahu saya apa yang perlu ditulis dalam kotak ini.</string>
+    <!-- check -->
+    <string name="learn_ai_done">Nampaknya sudah siap. Tekan Sudah siap, saya akan ingat.</string>
+    <!-- check -->
+    <string name="learn_ai_unsure">Saya tidak pasti langkah seterusnya. Teruskan sendiri, atau panggil keluarga.</string>
+    <!-- check -->
+    <string name="learn_nothing">Saya tidak nampak langkah untuk diingat. Kita cuba lain kali.</string>
+    <!-- check -->
+    <string name="learn_review">Saya akan ingat cara: %1$s. Boleh?</string>
+    <!-- check -->
+    <string name="learn_fills">Lain kali saya akan tulis:</string>
+    <!-- check -->
+    <string name="learn_will_ask">Perkara yang berubah, seperti tarikh, saya akan tanya setiap kali.</string>
+    <!-- check -->
+    <string name="btn_remember">✓ Ya, ingat</string>
+    <!-- check -->
+    <string name="learn_not_saved">Baik, saya tidak ingat.</string>
+    <!-- check -->
+    <string name="learn_saved">Sudah ingat! Lain kali sebut saja “%1$s”, saya buat untuk anda.</string>
+    <!-- check -->
+    <string name="skill_opening">Saya bukakan untuk anda.</string>
+    <!-- check -->
+    <string name="skill_this_box">kotak ini</string>
+    <!-- check -->
+    <string name="skill_intro">Saya ingat cara: %1$s.\nSaya buat macam kali lepas. Anda pilih yang berubah, seperti tarikh, dan anda tekan butang terakhir sendiri.</string>
+    <!-- check -->
+    <string name="btn_do_for_me">▶ Buatkan untuk saya</string>
+    <!-- check -->
+    <string name="btn_show_me">👀 Tunjuk caranya</string>
+    <!-- check -->
+    <string name="skill_done">Sudah siap, sama macam kali lepas!</string>
+    <!-- check -->
+    <string name="skill_press">Tekan “%1$s”.</string>
+    <!-- check -->
+    <string name="skill_press_circled">Tekan butang dalam bulatan.</string>
+    <!-- check -->
+    <string name="skill_ask_value">Apa yang perlu ditulis untuk “%1$s”?\nKali lepas: %2$s</string>
+    <!-- check -->
+    <string name="skill_ask_new">Apa yang perlu ditulis untuk “%1$s”?</string>
+    <!-- check -->
+    <string name="btn_same">✓ Sama macam kali lepas</string>
+    <!-- check -->
+    <string name="btn_say_new">🎤 Sebut yang baru</string>
+    <!-- check -->
+    <string name="btn_write_myself">✍️ Saya tulis sendiri</string>
+    <!-- check -->
+    <string name="skill_say_value">Beritahu saya apa yang perlu ditulis untuk “%1$s”.</string>
+    <!-- check -->
+    <string name="skill_writing">✍️ Saya sedang tulis: %1$s</string>
+    <!-- check -->
+    <string name="skill_write_yourself">Sila tulis “%1$s” dalam kotak yang dibulatkan, kemudian tekan Sudah.</string>
+    <!-- check -->
+    <string name="skill_choose">Sila pilih yang anda mahu kali ini di skrin. Kali lepas: %1$s. Kemudian tekan Sudah.</string>
+    <!-- check -->
+    <string name="skill_submit">Semua sudah diisi. Sila semak. Kalau betul, tekan “%1$s” sendiri.</string>
+    <!-- check -->
+    <string name="skill_missing">Saya tidak jumpa “%1$s” di halaman ini. Sila tekan sendiri, kemudian tekan Sudah.</string>
+    <!-- check -->
+    <string name="skill_missing_plain">Saya tidak jumpa langkah seterusnya di halaman ini. Sila buat sendiri, kemudian tekan Sudah.</string>
+    <!-- check -->
+    <string name="skill_changed">Halaman ini nampak lain daripada masa saya belajar. Mahu kita belajar semula bersama?</string>
+    <!-- check -->
+    <string name="skill_looking">🔍 Saya sedang cari di halaman ini…</string>
+    <!-- check -->
+    <string name="fill_title">Isi borang ini</string>
+    <!-- check -->
+    <string name="fill_none_known">Saya belum tahu butiran anda. Minta keluarga tambah dalam Tetapan keluarga, atau isi borang sekali sambil saya belajar.</string>
+    <!-- check -->
+    <string name="fill_nothing_here">Saya tidak nampak kotak yang saya tahu isi di sini. Tatal ke bawah dan tanya saya lagi.</string>
+    <!-- check -->
+    <string name="fill_offer">Saya boleh isi:\n%1$s\nBoleh?</string>
+    <!-- check -->
+    <string name="btn_fill_yes">✍️ Ya, isikan</string>
+    <!-- check -->
+    <string name="fill_offer_say">Saya boleh isi %1$d kotak untuk anda. Boleh?</string>
+    <!-- check -->
+    <string name="fill_done">Siap. Sila semak. Saya tidak tekan hantar.</string>
+    <!-- check -->
+    <string name="concept_name">Nama</string>
+    <!-- check -->
+    <string name="concept_ic">Nombor IC</string>
+    <!-- check -->
+    <string name="concept_passport">Nombor pasport</string>
+    <!-- check -->
+    <string name="concept_phone">Nombor telefon</string>
+    <!-- check -->
+    <string name="concept_email">E-mel</string>
+    <!-- check -->
+    <string name="concept_address">Alamat</string>
+    <!-- check -->
+    <string name="concept_postcode">Poskod</string>
+    <!-- check -->
+    <string name="concept_dob">Tarikh lahir</string>
+    <!-- check -->
+    <string name="home_ask_title">Anda mahu buat apa?</string>
+    <!-- check -->
+    <string name="home_ask_example">Contoh: “Buat temujanji di Gleneagles”</string>
+    <!-- check -->
+    <string name="home_ask_speak">🎤 Tekan dan beritahu saya</string>
+    <!-- check -->
+    <string name="home_ask_listening">🎤 Saya sedang dengar… sila cakap.</string>
+    <!-- check -->
+    <string name="home_ask_type">Atau taip di sini</string>
+    <!-- check -->
+    <string name="home_ask_go">Pergi</string>
+    <!-- check -->
+    <string name="home_ask_not_heard">Saya tidak dengar apa-apa. Sila cuba lagi.</string>
+    <!-- check -->
+    <string name="home_skills_title">Perkara yang saya sudah belajar</string>
+    <!-- check -->
+    <string name="home_skill_last">Kali lepas: %1$s</string>
+    <!-- check -->
+    <string name="home_skill_go">▶ Buatkan untuk saya</string>
+    <!-- check -->
+    <string name="setup_details_title">Butiran saya (untuk borang)</string>
+    <!-- check -->
+    <string name="setup_details_body">CucuTech guna ini untuk isi borang apabila datuk atau nenek minta. Ia kekal dalam telefon ini dan tidak dihantar kepada AI.</string>
+    <!-- check -->
+    <string name="setup_skills_title">Perkara yang CucuTech sudah belajar</string>
+    <!-- check -->
+    <string name="setup_skills_body">Tugas yang CucuTech tengok datuk atau nenek buat sekali dan kini boleh buat semula, dengan jawapan yang diingat.</string>
+    <!-- check -->
+    <string name="setup_skills_empty">Belum ada. Tekan Tolong dan sebut “belajar cara ini”, atau minta buat temujanji.</string>
+    <!-- check -->
+    <string name="setup_skill_used">Digunakan %1$d kali · %2$d langkah</string>
+    <!-- check -->
+    <string name="setup_skill_forget">Lupakan</string>
+    <!-- check -->
+    <string name="setup_skill_forget_sure">Ya, lupakan dan jawapannya</string>
+</resources>

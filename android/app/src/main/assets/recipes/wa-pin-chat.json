@@ -1,0 +1,25 @@
+{
+  "id": "wa-pin-chat",
+  "version": 1,
+  "_check": "ms and ta text need a native-speaker review; pin button descriptions need checking on Honor. Found 27 Nov: grandpa asked to put 4-5 contacts 'on top'",
+  "title": { "zh": "把 WhatsApp 聊天放到最上面", "ms": "Semat chat WhatsApp di atas", "ta": "WhatsApp உரையாடலை மேலே வை", "en": "Pin a WhatsApp chat to the top" },
+  "app": ["com.whatsapp", "com.whatsapp.w4b"],
+  "match": {
+    "zh": [["置顶", "放在上面", "放上面", "放到上面", "放在前面", "放前面", "放到前面", "最上面", "最前面", "pin"], ["聊天", "对话", "contact", "名字", "whatsapp", "群", "人"]],
+    "ms": [["pin", "semat", "letak atas", "letak di atas", "atas sekali", "paling atas"], ["chat", "sembang", "nama", "contact", "kenalan", "whatsapp"]],
+    "ta": [["பின்", "மேலே"], ["chat", "அரட்டை", "உரையாடல்", "whatsapp", "பெயர்"]],
+    "en": [["pin", "on top", "at the top", "to the top"], ["chat", "contact", "name", "whatsapp", "group"]]
+  },
+  "done": { "zh": "好了，这个聊天放在最上面了。要再放一个，就再按我一次。", "ms": "Siap, chat ini sudah di atas. Untuk satu lagi, tekan saya sekali lagi.", "ta": "முடிந்தது, இந்த உரையாடல் மேலே உள்ளது. இன்னொன்றுக்கு என்னை மீண்டும் அழுத்துங்கள்.", "en": "Done, this chat is at the top now. To pin another, press me again." },
+  "steps": [
+    { "id": "open", "action": "open_app",
+      "say": { "zh": "我帮你打开 WhatsApp", "ms": "Saya buka WhatsApp untuk anda", "ta": "WhatsApp திறக்கிறேன்", "en": "I'll open WhatsApp for you" } },
+    { "id": "pick", "action": "long_press", "elderChooses": true, "backToFind": 3,
+      "target": { "viewId": ["com.whatsapp:id/contact_row_container", "com.whatsapp:id/conversations_row_contact_name"], "verify": true },
+      "say": { "zh": "找到要放在最上面的聊天，用手指按住它，不要放手", "ms": "Cari chat yang hendak diletak di atas, tekan dan tahan", "ta": "மேலே வைக்க வேண்டிய உரையாடலைக் கண்டுபிடித்து, அழுத்திப் பிடியுங்கள்", "en": "Find the chat to put on top, then press and hold it" },
+      "expect": { "anyDesc": ["Pin chat", "Pin", "Unpin chat", "置顶聊天", "取消置顶", "Sematkan sembang"], "verify": true } },
+    { "id": "pin", "action": "tap",
+      "target": { "anyDesc": ["Pin chat", "Pin", "置顶聊天", "置顶", "Sematkan sembang", "Semat"], "avoid": ["Unpin", "取消置顶", "Nyahsemat"], "verify": true },
+      "say": { "zh": "按上面的图钉", "ms": "Tekan gambar pin di atas", "ta": "மேலே உள்ள பின் படத்தை அழுத்துங்கள்", "en": "Tap the pin picture at the top" } }
+  ]
+}

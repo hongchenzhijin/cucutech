@@ -1,0 +1,26 @@
+{
+  "id": "wa-video-call",
+  "version": 1,
+  "_check": "ms and ta need a native-speaker review; check the video icon position on Honor",
+  "app": "whatsapp",
+  "icon": "📹",
+  "title": { "zh": "WhatsApp 视频通话", "ms": "Panggilan video WhatsApp", "ta": "WhatsApp வீடியோ அழைப்பு", "en": "WhatsApp video call" },
+  "keywords": {
+    "zh": ["视频", "视讯", "看到脸", "打电话", "通话"],
+    "ms": ["video", "panggilan", "telefon"],
+    "ta": ["வீடியோ", "அழைப்பு"],
+    "en": ["video", "call", "face"]
+  },
+  "done": { "zh": "电话在打了，等一下就会接通。", "ms": "Sedang memanggil, tunggu sekejap.", "ta": "அழைக்கிறது, சற்று காத்திருங்கள்.", "en": "It's calling now, wait a moment." },
+  "testedOn": [],
+  "steps": [
+    { "id": "open", "gesture": "tap", "highlight": [0.264, 0.442, 0.233, 0.129], "openApp": "whatsapp",
+      "say": { "zh": "回到手机主页，按 WhatsApp，就是绿色的聊天图案。", "ms": "Pergi ke skrin utama, tekan WhatsApp, gambar chat hijau.", "ta": "முகப்புத் திரைக்குச் சென்று, பச்சை நிற WhatsApp படத்தை அழுத்துங்கள்.", "en": "Go to your home screen and tap WhatsApp, the green chat picture." } },
+    { "id": "pick", "gesture": "tap", "highlight": [0, 0.339, 1, 0.097],
+      "say": { "zh": "找到你要打给的人，按一下他的名字。", "ms": "Cari orang yang anda mahu panggil, tekan namanya.", "ta": "அழைக்க வேண்டியவரின் பெயரை அழுத்துங்கள்.", "en": "Find the person you want to call and tap their name." },
+      "check": { "zh": "你会看到你们的聊天。", "ms": "Anda nampak chat anda dengan dia.", "ta": "உங்கள் உரையாடல் தெரியும்.", "en": "You see your chat with them." } },
+    { "id": "video", "gesture": "tap", "highlight": [0.644, 0.047, 0.128, 0.058], "verify": true,
+      "say": { "zh": "按右上角像摄像机的图案。", "ms": "Tekan gambar kamera video di atas sebelah kanan.", "ta": "மேலே வலதுபுறம் உள்ள வீடியோ கேமரா படத்தை அழுத்துங்கள்.", "en": "Tap the video camera picture at the top right." },
+      "check": { "zh": "你会看到自己的脸，手机在响。", "ms": "Anda nampak muka anda dan telefon berdering.", "ta": "உங்கள் முகம் தெரியும், அழைப்பு ஒலிக்கும்.", "en": "You see your own face and it starts ringing." } }
+  ]
+}

@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home Page Picker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700;800&display=swap">
+<style>
+:root {
+  --bg: #f8f4ec; --bg-deep: #f1ebdf; --surface: #fff; --text: #1b2620; --text-muted: #55625a; --text-faint: #6b766f;
+  --border: #e3dccd; --border-strong: #cbc2b0; --primary: #1d5b3f; --primary-soft: #e3efe6; --accent: #e46f0c;
+  --help: #fbe7cd; --help-text: #6e3700; --warn-bg: #fff4dc; --warn-border: #efcf86; --warn-text: #5f4100;
+  --info: #1f4f8f; --info-soft: #e7eef9;
+  --font: "Atkinson Hyperlegible Next", system-ui, -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+  --page: #e9e4d9; --ink: #1b2620;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font-family: var(--font); font-size: 16px; line-height: 1.45; padding-bottom: 120px; }
+button { font-family: inherit; }
+
+/* ---------- Picker chrome ---------- */
+.top { max-width: 1500px; margin: 0 auto; padding: 28px 16px 8px; display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: end; justify-content: space-between; }
+.top h1 { margin: 0 0 4px; font-size: 30px; }
+.top p { margin: 0; max-width: 760px; color: #4a554e; }
+.controls { display: flex; gap: 12px; flex-wrap: wrap; }
+.seg { display: inline-flex; background: #fff; border: 1px solid #cbc2b0; border-radius: 999px; padding: 3px; }
+.seg button { border: 0; background: none; padding: 7px 14px; border-radius: 999px; font-size: 14px; font-weight: 700; color: #55625a; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--primary); color: #fff; }
+.seg-label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: #6b766f; display: block; margin-bottom: 4px; }
+
+.grid { max-width: 1500px; margin: 0 auto; padding: 16px; display: grid; gap: 28px; grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--card-w)), 1fr)); }
+body { --card-w: 440px; }
+body.small { --card-w: 320px; }
+.card { background: #fbf9f4; border: 1px solid #d9d1c1; border-radius: 22px; padding: 18px; display: flex; flex-direction: column; gap: 14px; }
+.card.now { background: #efebe3; border-style: dashed; }
+.card.picked { outline: 3px solid var(--accent); outline-offset: 2px; }
+.card-head { display: flex; gap: 12px; align-items: start; }
+.letter { flex: none; width: 40px; height: 40px; border-radius: 12px; background: var(--primary); color: #fff; font-weight: 800; font-size: 20px; display: grid; place-items: center; }
+.now .letter { background: #8a8577; }
+.card-head h2 { margin: 0; font-size: 20px; line-height: 1.2; }
+.tag { margin: 2px 0 0; color: #55625a; font-size: 15px; }
+.rec { display: inline-block; font-size: 12px; font-weight: 800; color: var(--help-text); background: var(--help); border-radius: 999px; padding: 2px 9px; margin-left: 6px; vertical-align: 2px; }
+.stats { display: flex; gap: 8px; flex-wrap: wrap; }
+.stat { font-size: 13px; font-weight: 700; background: #fff; border: 1px solid #ddd5c6; border-radius: 999px; padding: 3px 10px; color: #3d4842; }
+.stat b { color: var(--primary); }
+.notes { font-size: 14.5px; color: #2f3a33; margin: 0; padding-left: 18px; }
+.notes li { margin: 3px 0; }
+.notes .minus { color: #8a3a12; }
+.pick-btn { align-self: stretch; border: 2px solid var(--primary); background: #fff; color: var(--primary); font-weight: 800; font-size: 16px; border-radius: 12px; padding: 11px; cursor: pointer; }
+.pick-btn:hover { background: var(--primary-soft); }
+.picked .pick-btn { background: var(--primary); color: #fff; }
+.phone-wrap { display: flex; justify-content: center; }
+.small .phone { zoom: .72; }
+
+.bar { position: fixed; left: 0; right: 0; bottom: 0; background: rgba(27,38,32,.96); color: #fff; padding: 12px 16px; z-index: 50; }
+.bar-in { max-width: 1500px; margin: 0 auto; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.bar strong { font-size: 16px; min-width: 150px; }
+.bar input { flex: 1 1 280px; min-width: 0; font: inherit; font-size: 15px; padding: 10px 12px; border-radius: 10px; border: 0; }
+.bar button { font-weight: 800; font-size: 15px; padding: 10px 18px; border-radius: 10px; border: 0; background: var(--accent); color: #fff; cursor: pointer; }
+.bar button:disabled { opacity: .45; cursor: default; }
+.bar .status { font-size: 14px; color: #bfe3cc; }
+
+/* ---------- Phone ---------- */
+.phone { width: 412px; background: #161a18; border-radius: 48px; padding: 11px; box-shadow: 0 24px 50px -18px rgba(0,0,0,.45); }
+.screen { position: relative; height: 743px; border-radius: 38px; overflow: hidden; background: var(--bg); color: var(--text); font-size: 26px; line-height: 1.4; display: flex; flex-direction: column; }
+.scroll { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 20px; padding: 6px 16px 24px; }
+.scroll::-webkit-scrollbar { width: 0; }
+.status-bar { flex: none; height: 38px; padding: 0 26px; display: flex; align-items: center; justify-content: space-between; font-size: 15px; font-weight: 700; color: inherit; }
+.status-bar i { display: inline-block; width: 24px; height: 11px; border: 1.6px solid currentColor; border-radius: 3px; position: relative; }
+.status-bar i::after { content: ""; position: absolute; inset: 1.5px 6px 1.5px 1.5px; background: currentColor; border-radius: 1px; }
+.ic { width: 1.1em; height: 1.1em; flex: none; stroke: currentColor; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+.m-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.m-logo { display: flex; align-items: center; gap: 10px; font-weight: 800; color: var(--primary); }
+.m-logo span.mark { width: 44px; height: 44px; border-radius: 13px; background: var(--primary); color: #fff; display: grid; place-items: center; }
+.m-logo .ic { width: 24px; height: 24px; }
+.m-btn { min-height: 64px; border-radius: 16px; font-size: 24px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 0 18px; border: 2px solid transparent; cursor: pointer; color: var(--text); background: none; line-height: 1.2; text-align: center; }
+.m-btn .ic { width: 30px; height: 30px; }
+.m-primary { background: var(--primary); color: #fff; }
+.m-outline { background: #fff; border-color: var(--border-strong); }
+.m-ghost { color: var(--primary); padding: 0 12px; }
+.m-tint { background: var(--primary-soft); color: var(--primary); }
+.m-tool { background: #fff; border-color: var(--border); padding: 0 14px; }
+.m-full { width: 100%; }
+.m-h1 { font-size: 36px; font-weight: 800; line-height: 1.2; margin: 0; }
+.m-muted { color: var(--text-muted); font-size: 24px; margin: 0; }
+.m-p { margin: 0; }
+.m-card { background: #fff; border: 2px solid var(--border); border-radius: 20px; padding: 16px; }
+.chip { width: 52px; height: 52px; border-radius: 15px; background: var(--primary-soft); color: var(--primary); display: grid; place-items: center; flex: none; }
+.chip .ic { width: 28px; height: 28px; }
+.row { display: flex; align-items: center; gap: 14px; }
+.row-text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.row-text b { line-height: 1.25; }
+.go { color: var(--text-faint); width: 30px; height: 30px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.two .m-btn { flex-direction: column; gap: 6px; padding: 14px 8px; min-height: 104px; }
+.two.flat .m-btn { flex-direction: row; min-height: 64px; padding: 0 10px; }
+
+/* Now */
+.composer { background: #fff; border: 2px solid var(--border-strong); border-radius: 20px; padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+.fake-input { min-height: 96px; color: var(--text-faint); }
+.composer-bar { display: flex; gap: 8px; flex-wrap: wrap; }
+.composer-bar .m-primary { margin-left: auto; opacity: .45; }
+.safety { display: flex; gap: 10px; color: var(--text-muted); font-size: 24px; }
+.safety .ic { margin-top: 5px; color: var(--primary); }
+.count { background: var(--bg-deep); border-radius: 999px; padding: 0 12px; font-weight: 700; color: var(--text-muted); }
+
+/* A */
+.big-mic { align-self: center; width: 230px; height: 230px; border-radius: 50%; border: 0; background: var(--primary); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; font-size: 26px; font-weight: 800; cursor: pointer; box-shadow: 0 0 0 14px var(--primary-soft), 0 18px 34px -12px rgba(29,91,63,.6); margin: 18px 0 10px; font-family: inherit; }
+.big-mic .ic { width: 84px; height: 84px; stroke-width: 2; }
+
+/* B */
+.tile { width: 100%; border-radius: 24px; border: 2px solid var(--border); background: #fff; padding: 20px; display: flex; align-items: center; gap: 18px; text-align: left; cursor: pointer; font-size: 26px; color: var(--text); font-family: inherit; min-height: 150px; }
+.tile .chip { width: 76px; height: 76px; border-radius: 22px; }
+.tile .chip .ic { width: 42px; height: 42px; }
+.tile b { font-size: 30px; display: block; }
+.tile span.sub { color: var(--text-muted); font-size: 24px; display: block; line-height: 1.3; margin-top: 2px; }
+.tile.hero { background: var(--primary); border-color: var(--primary); color: #fff; min-height: 200px; }
+.tile.hero .chip { background: rgba(255,255,255,.16); color: #fff; }
+.tile.hero span.sub { color: #d9ecdf; }
+.tile.warm .chip { background: var(--help); color: var(--help-text); }
+
+/* C */
+.today { background: var(--warn-bg); border: 2px solid var(--warn-border); border-radius: 24px; padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+.today .label { font-size: 24px; font-weight: 700; color: var(--warn-text); display: flex; gap: 8px; align-items: center; }
+.today .time { font-size: 44px; font-weight: 800; line-height: 1.1; }
+.today .what { font-size: 30px; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+.today.done { background: var(--primary-soft); border-color: #b9d6c2; }
+.today.done .label { color: var(--primary); }
+.section-h { font-size: 28px; font-weight: 800; margin: 6px 0 -6px; }
+
+/* D */
+.apps { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.app { border: 2px solid var(--border); background: #fff; border-radius: 24px; padding: 18px 8px 14px; display: flex; flex-direction: column; align-items: center; gap: 10px; cursor: pointer; font-size: 24px; font-weight: 700; font-family: inherit; color: var(--text); min-height: 176px; justify-content: center; text-align: center; line-height: 1.2; }
+.app-ic { width: 84px; height: 84px; border-radius: 24px; display: grid; place-items: center; color: #fff; }
+.app-ic .ic { width: 48px; height: 48px; }
+.app-ic.wa { background: #25a35a; border-radius: 50%; }
+.app-ic.fb { background: #1f5fd1; font-size: 58px; font-weight: 800; font-family: Arial, sans-serif; }
+.app-ic.st { background: #6d7570; }
+.app-ic.cal { background: #e46f0c; }
+.dock { flex: none; padding: 14px 16px 22px; background: #fff; border-top: 2px solid var(--border); display: flex; gap: 10px; }
+.dock .m-primary { flex: 1; min-height: 76px; font-size: 26px; }
+.back { align-self: flex-start; }
+.list { display: flex; flex-direction: column; gap: 12px; }
+.list .m-card { display: flex; align-items: center; gap: 14px; padding: 14px; cursor: pointer; }
+.list b { font-size: 26px; line-height: 1.25; }
+
+/* E */
+.wa-head { flex: none; background: var(--primary); color: #fff; padding: 0 12px 14px 16px; display: flex; align-items: center; gap: 12px; }
+.wa-head .status-bar { color: #fff; }
+.wa-av { width: 56px; height: 56px; border-radius: 50%; background: #fff; color: var(--primary); display: grid; place-items: center; flex: none; }
+.wa-av .ic { width: 30px; height: 30px; }
+.wa-name { flex: 1; min-width: 0; line-height: 1.2; }
+.wa-name b { display: block; font-size: 26px; }
+.wa-name span { font-size: 24px; color: #cfe6d7; }
+.wa-head .m-btn { color: #fff; background: rgba(255,255,255,.14); padding: 0 14px; }
+.chatbg { background-color: #efe7da; background-image: radial-gradient(rgba(29,91,63,.07) 1.5px, transparent 1.5px); background-size: 22px 22px; }
+.bub { max-width: 88%; padding: 12px 16px; border-radius: 20px; background: #fff; box-shadow: 0 1px 1px rgba(0,0,0,.08); }
+.bub.me { align-self: flex-end; background: #d6efd9; border-top-right-radius: 6px; }
+.bub.bot { align-self: flex-start; border-top-left-radius: 6px; }
+.bub p { margin: 0; }
+.quick { display: flex; flex-direction: column; gap: 10px; align-self: stretch; }
+.quick .m-btn { background: #fff; border-color: #b9d6c2; color: var(--primary); justify-content: flex-start; border-radius: 18px; }
+.composer-e { flex: none; display: flex; gap: 10px; align-items: center; padding: 12px 12px 22px; background: #efe7da; }
+.composer-e .field { flex: 1; min-height: 64px; border-radius: 999px; background: #fff; display: flex; align-items: center; padding: 0 22px; color: var(--text-faint); gap: 10px; }
+.round-mic { width: 76px; height: 76px; border-radius: 50%; background: var(--primary); color: #fff; border: 0; display: grid; place-items: center; cursor: pointer; flex: none; }
+.round-mic .ic { width: 38px; height: 38px; }
+
+/* v2 home layouts */
+.big-mic.sm { width: 196px; height: 196px; margin: 6px 0 8px; box-shadow: 0 0 0 10px var(--primary-soft), 0 14px 28px -12px rgba(29,91,63,.6); font-size: 24px; }
+.big-mic.sm .ic { width: 64px; height: 64px; }
+.askbox { background: #fff; border: 2px solid var(--border); border-radius: 28px; padding: 18px 14px 14px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.alt-row { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.alt-row .m-btn { padding: 0 8px; }
+.or { width: 100%; display: flex; align-items: center; gap: 10px; color: var(--text-muted); font-size: 24px; margin: -4px 0 -6px; }
+.or::before, .or::after { content: ""; flex: 1; height: 2px; background: var(--border); }
+.apk-soft { background: linear-gradient(160deg, #f3f8f3, #e5f0e7); border: 2px solid #d3e3d7; border-radius: 24px; padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+.apk-soft .m-muted { line-height: 1.3; }
+.links { background: #fff; border: 2px solid var(--border); border-radius: 22px; padding: 4px 6px; display: flex; flex-direction: column; }
+.links button { display: flex; align-items: center; gap: 14px; min-height: 76px; padding: 6px 8px; background: none; border: 0; font: inherit; color: inherit; cursor: pointer; text-align: left; }
+.links button + button { border-top: 2px solid var(--border); }
+.links b { flex: 1; }
+.hdr2 { display: flex; gap: 12px; align-items: stretch; }
+.day-tile { flex: none; width: 132px; border-radius: 22px; border: 2px solid var(--warn-border); background: var(--warn-bg); color: var(--warn-text); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font: inherit; font-size: 24px; cursor: pointer; padding: 10px 6px; line-height: 1.2; text-align: center; }
+.day-tile .ic { width: 32px; height: 32px; }
+.day-tile b { color: var(--text); }
+.apk-dark { background: var(--primary); color: #fff; border-radius: 24px; padding: 18px 16px 16px; display: flex; flex-direction: column; gap: 6px; }
+.apk-dark > b { font-size: 28px; }
+.apk-dark > span { color: #d9ecdf; font-size: 24px; line-height: 1.3; margin-bottom: 8px; }
+.speak-bar { width: 100%; min-height: 112px; border: 0; border-radius: 28px; background: var(--primary); color: #fff; font: inherit; font-size: 30px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 16px; cursor: pointer; box-shadow: 0 0 0 8px var(--primary-soft); margin: 6px 0; }
+.speak-ic { width: 72px; height: 72px; border-radius: 50%; background: rgba(255,255,255,.16); display: grid; place-items: center; }
+.speak-ic .ic { width: 40px; height: 40px; }
+.apk-show { background: #fff6ec; border: 2px solid #f0cfa6; border-radius: 24px; padding: 16px; display: grid; grid-template-columns: 76px 1fr; gap: 12px 14px; align-items: center; }
+.apk-show-text { display: flex; flex-direction: column; line-height: 1.3; }
+.apk-show-text b { font-size: 26px; }
+.apk-show-text span { font-size: 24px; color: var(--help-text); }
+.mini-phone { width: 66px; height: 112px; border-radius: 12px; border: 4px solid #1b2620; background: #fff; padding: 10px 7px; display: flex; flex-direction: column; gap: 7px; }
+.mini-phone i { display: block; height: 12px; border-radius: 4px; background: #e3dccd; }
+.mini-phone i.ring { background: #fff; outline: 3px solid var(--accent); outline-offset: 1px; }
+
+/* Shared overlays inside a phone */
+.listen { position: absolute; inset: 0; background: rgba(20,30,25,.55); display: flex; align-items: flex-end; z-index: 5; }
+.listen-sheet { background: #fff; width: 100%; border-radius: 30px 30px 0 0; padding: 28px 20px 30px; display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center; }
+.pulse { width: 130px; height: 130px; border-radius: 50%; background: var(--primary); color: #fff; display: grid; place-items: center; animation: pulse 1.4s ease-out infinite; }
+.pulse .ic { width: 56px; height: 56px; }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(29,91,63,.45); } 100% { box-shadow: 0 0 0 34px rgba(29,91,63,0); } }
+@media (prefers-reduced-motion: reduce) { .pulse { animation: none; } }
+.toast { position: absolute; left: 16px; right: 16px; bottom: 110px; background: rgba(27,38,32,.94); color: #fff; font-size: 17px; border-radius: 14px; padding: 10px 14px; z-index: 6; text-align: center; font-family: system-ui, sans-serif; }
+</style>
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>Home page: 3 versions of your layout</h1>
+    <p>Your order: My day top right → speak / type / photo → CucuHelp app → Guides and Settings. Phones are 412 × 705 of page (what Brave showed on your phone at 10:57), so whatever is below the phone's bottom edge needs scrolling. Tap inside the phones; the scroll works too. Pick one, add a note, press <b>Send my pick</b>.</p>
+  </div>
+  <div class="controls">
+    <div><span class="seg-label">Phone language</span><div class="seg" id="lang"><button data-v="zh" aria-pressed="true">中文</button><button data-v="en" aria-pressed="false">English</button></div></div>
+    <div><span class="seg-label">Size</span><div class="seg" id="size"><button data-v="real" aria-pressed="true">Real</button><button data-v="small" aria-pressed="false">Overview</button></div></div>
+  </div>
+</header>
+
+<main class="grid" id="grid"></main>
+
+<div class="bar">
+  <div class="bar-in">
+    <strong id="bar-pick">No pick yet</strong>
+    <input id="bar-note" placeholder="Optional note, e.g. “A, but with C’s ‘next thing today’ card”" aria-label="Note">
+    <button id="bar-send" disabled>Send my pick</button>
+    <span class="status" id="bar-status" role="status"></span>
+  </div>
+</div>
+
+<script>
+// ---------- Icons (Lucide paths, ISC) ----------
+const P = {
+  mic: '<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/>',
+  book: '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
+  cal: '<rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/>',
+  gear: '<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>',
+  right: '<path d="m9 18 6-6-6-6"/>',
+  down: '<path d="m6 9 6 6 6-6"/>',
+  left: '<path d="m12 19-7-7 7-7M19 12H5"/>',
+  keys: '<rect width="20" height="16" x="2" y="4" rx="2"/><path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h.01M12 12h.01M16 12h.01M7 16h10"/>',
+  send: '<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>',
+  img: '<rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/>',
+  shield: '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
+  phone: '<rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/>',
+  check: '<path d="M20 6 9 17l-5-5"/>',
+  heart: '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
+  video: '<path d="m16 13 5.22 3.48a.5.5 0 0 0 .78-.42V7.87a.5.5 0 0 0-.75-.43L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/>',
+  type: '<path d="M4 7V4h16v3M9 20h6M12 4v16"/>',
+  pin: '<path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/>',
+  trash: '<path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
+  call: '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>',
+  pill: '<path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/>',
+  dl: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/>',
+  compass: '<circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36z"/>',
+  storage: '<path d="M22 12H2M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11zM6 16h.01M10 16h.01"/>',
+  eyeoff: '<path d="M9.88 9.88a3 3 0 1 0 4.24 4.24M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68M6.61 6.61A13.53 13.53 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61M2 2l20 20"/>',
+};
+const I = (n) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${P[n]}</svg>`;
+
+// ---------- State ----------
+const S = { lang: "zh", pick: null };
+const M = {}; // per-phone state
+const st = (id) => (M[id] ??= { listen: false, sub: null, chat: [], done: false, toast: "" });
+const T = (zh, en) => (S.lang === "zh" ? zh : en);
+
+const G = {
+  video: ["WhatsApp 视频通话", "WhatsApp video call", "video"],
+  pin: ["把聊天放到最上面", "Pin a chat to the top", "pin"],
+  del: ["删除 WhatsApp 聊天", "Delete a WhatsApp chat", "trash"],
+  full: ["手机满了：清理空间", "Phone is full: free up space", "storage"],
+  fb: ["Facebook：不想看这种帖子", "Facebook: see fewer posts like this", "eyeoff"],
+  big: ["把字变大", "Make the text bigger", "type"],
+};
+const g = (k) => T(G[k][0], G[k][1]);
+
+// ---------- Shared bits ----------
+const status = () => `<div class="status-bar"><span>9:41</span><i></i></div>`;
+const topBar = () => `<div class="m-top"><span class="m-logo"><span class="mark">${I("heart")}</span>CucuTech</span>
+  <button class="m-btn m-ghost" data-act="toast:${T("打开设定", "Opens Settings")}">${I("gear")}${T("设定", "Settings")}</button></div>`;
+const hello = () => T("你好，阿嬷！", "Hello, Ah Ma!");
+const overlays = (id) => {
+  const s = st(id);
+  let h = "";
+  if (s.listen)
+    h += `<div class="listen" data-act="stop"><div class="listen-sheet"><div class="pulse">${I("mic")}</div>
+      <p class="m-p" style="font-weight:800;font-size:30px">${T("我在听…", "I'm listening…")}</p>
+      <p class="m-muted">${T("说出你要做的事，例如“我要跟孙子视频”", "Say what you want to do, e.g. “video call my grandson”")}</p>
+      <button class="m-btn m-outline m-full" data-act="stop">${T("说完了", "I'm done")}</button></div></div>`;
+  if (s.toast) h += `<div class="toast">Mock: ${s.toast}</div>`;
+  return h;
+};
+const shell = (id, inner, opts = {}) =>
+  `<div class="phone"><div class="screen ${opts.cls || ""}">${opts.head ?? status()}${inner}${overlays(id)}</div></div>`;
+
+// ---------- The options ----------
+const OPTIONS = [
+  {
+    id: "live", letter: "0", now: true,
+    name: "Live now (layout A)",
+    tag: "What your phone showed at 10:57.",
+    stats: [["5", "things to tap"], ["Cut off", "My day / Guides"]],
+    notes: [
+      ["-", "Type / Photo look just like My day / Guides, though they do very different jobs."],
+      ["-", "In Brave the page has ~705px of height, so the bottom row is cut in half."],
+      ["-", "The CucuHelp app is hidden at the bottom of Settings."],
+    ],
+    render: (id) => shell(id, `<div class="scroll">${topBar()}
+      <div><h3 class="m-h1">${hello()}</h3><p class="m-muted" style="margin-top:4px">${T("今天要做什么？", "What do you want to do today?")}</p></div>
+      <button class="big-mic" style="width:250px;height:250px;margin:30px 0 20px" data-act="listen">${I("mic")}${T("按我，说出来", "Press and speak")}</button>
+      <div class="two"><button class="m-btn m-outline" data-act="toast:Type">${I("keys")}${T("用写的", "Type")}</button><button class="m-btn m-outline" data-act="toast:Photo">${I("img")}${T("发照片", "Photo")}</button></div>
+      <div class="two"><button class="m-btn m-tint">${I("cal")}${T("我的日程", "My day")}</button><button class="m-btn m-tint">${I("book")}${T("所有教学", "All guides")}</button></div>
+    </div>`),
+  },
+  {
+    id: "1", letter: "1", rec: true,
+    name: "Ask box + app card",
+    tag: "The three ways to ask share one white box; the app gets its own green card.",
+    stats: [["7", "things to tap"], ["Ask + app", "above the fold"], ["Small", "effort"]],
+    notes: [
+      ["+", "Speak, Type and Photo are clearly one group (one box), so they don't look like menu buttons."],
+      ["+", "My day sits where Settings used to be, top right, always in reach."],
+      ["+", "App card is a full card with a big Download button, right after the ask box."],
+      ["+", "Guides and Settings become quiet list rows at the bottom: findable, not competing."],
+      ["-", "Smaller mic (200px) so the app card reaches the screen."],
+    ],
+    render: (id) => shell(id, `<div class="scroll" style="gap:16px">
+      <div class="m-top"><span class="m-logo"><span class="mark">${I("heart")}</span>CucuTech</span>
+        <button class="m-btn m-outline" style="padding:0 14px" data-act="toast:${T("打开我的日程", "Opens My day")}">${I("cal")}${T("我的日程", "My day")}</button></div>
+      <div><h3 class="m-h1">${hello()}</h3><p class="m-muted" style="margin-top:2px">${T("今天要做什么？", "What do you want to do today?")}</p></div>
+      <div class="askbox">
+        <button class="big-mic sm" data-act="listen">${I("mic")}${T("按我，说出来", "Press and speak")}</button>
+        <div class="alt-row"><button class="m-btn m-tint" data-act="toast:${T("打开写字的聊天", "Opens the chat with the keyboard")}">${I("keys")}${T("用写的", "Type")}</button>
+        <button class="m-btn m-tint" data-act="toast:${T("选照片 → 聊天", "Pick a photo → chat")}">${I("img")}${T("发照片", "Photo")}</button></div>
+      </div>
+      <div class="apk-soft"><div class="row"><span class="chip" style="background:#fff">${I("phone")}</span><span class="row-text"><b>${T("CucuHelp 手机助手", "CucuHelp phone helper")}</b><span class="m-muted">${T("在手机上圈出要按的地方", "Circles what to tap, on your phone")}</span></span></div>
+        <div class="two flat"><button class="m-btn m-primary" data-act="toast:${T("下载 APK", "Downloads the APK")}">${I("dl")}${T("下载", "Download")}</button><button class="m-btn m-outline" data-act="toast:${T("打开介绍页", "Opens the app tour")}">${I("compass")}${T("看看", "Explore")}</button></div></div>
+      <div class="links">
+        <button data-act="toast:${T("打开所有教学", "Opens all guides")}"><span class="chip">${I("book")}</span><b>${T("所有教学", "All guides")}</b>${I("right").replace('class="ic"', 'class="ic go"')}</button>
+        <button data-act="toast:${T("打开设定", "Opens Settings")}"><span class="chip" style="background:var(--bg-deep);color:var(--text-muted)">${I("gear")}</span><b>${T("设定", "Settings")}</b>${I("right").replace('class="ic"', 'class="ic go"')}</button>
+      </div>
+    </div>`),
+  },
+  {
+    id: "2", letter: "2",
+    name: "My day tile + app banner",
+    tag: "Greeting beside a My day tile that shows the next thing; a dark-green app banner.",
+    stats: [["8", "things to tap"], ["Ask", "above the fold"], ["Small", "effort"]],
+    notes: [
+      ["+", "My day tile shows the next reminder (3:00 吃药) right at the top, beside the greeting."],
+      ["+", "“或者” (or) line inside the ask card says Type / Photo are alternatives to speaking."],
+      ["+", "The app is the boldest block on the page after the mic: you can't miss it."],
+      ["-", "Busiest top area; the app banner starts just under the fold on a 705px screen."],
+    ],
+    render: (id) => shell(id, `<div class="scroll" style="gap:16px">
+      <div class="hdr2"><div style="min-width:0;flex:1"><span class="m-logo" style="font-size:22px"><span class="mark" style="width:36px;height:36px;border-radius:11px">${I("heart")}</span>CucuTech</span>
+        <h3 class="m-h1" style="margin-top:10px;font-size:30px">${hello()}</h3><p class="m-muted" style="margin-top:2px">${T("今天要做什么？", "What to do today?")}</p></div>
+        <button class="day-tile" data-act="toast:${T("打开我的日程", "Opens My day")}">${I("cal")}<b>${T("我的日程", "My day")}</b><span>${T("3:00 吃药", "3:00 pill")}</span></button></div>
+      <div class="askbox">
+        <button class="big-mic sm" data-act="listen">${I("mic")}${T("按我，说出来", "Press and speak")}</button>
+        <div class="or"><span>${T("或者", "or")}</span></div>
+        <div class="alt-row"><button class="m-btn m-outline" data-act="toast:${T("打开写字的聊天", "Opens the chat with the keyboard")}">${I("keys")}${T("用写的", "Type")}</button>
+        <button class="m-btn m-outline" data-act="toast:${T("选照片 → 聊天", "Pick a photo → chat")}">${I("img")}${T("发照片", "Photo")}</button></div>
+      </div>
+      <div class="apk-dark"><b>${T("CucuHelp 手机助手", "CucuHelp phone helper")}</b><span>${T("按一下，它就在手机上圈出要按的地方", "Press once and it circles what to tap on your phone")}</span>
+        <div class="two flat"><button class="m-btn" style="background:#fff;color:var(--primary)" data-act="toast:${T("下载 APK", "Downloads the APK")}">${I("dl")}${T("下载", "Download")}</button><button class="m-btn" style="background:rgba(255,255,255,.14);color:#fff" data-act="toast:${T("打开介绍页", "Opens the app tour")}">${I("compass")}${T("看看", "Explore")}</button></div></div>
+      <div class="two flat"><button class="m-btn m-tint" data-act="toast:${T("打开所有教学", "Opens all guides")}">${I("book")}${T("教学", "Guides")}</button><button class="m-btn m-tint" style="background:var(--bg-deep);color:var(--text)" data-act="toast:${T("打开设定", "Opens Settings")}">${I("gear")}${T("设定", "Settings")}</button></div>
+    </div>`),
+  },
+  {
+    id: "3", letter: "3",
+    name: "Wide speak bar + app showcase",
+    tag: "A wide speak button saves height, so the app card can show what the app does.",
+    stats: [["7", "things to tap"], ["Ask + app", "above the fold"], ["Medium", "effort"]],
+    notes: [
+      ["+", "The wide green bar still reads as the main action, but takes half the height of a circle."],
+      ["+", "App card shows a tiny phone with the orange ring, so people see what the app does before downloading."],
+      ["+", "Most room for the app: best if you want the APK to feel like the main product."],
+      ["-", "Loses the big friendly circle; Type / Photo are smaller."],
+    ],
+    render: (id) => shell(id, `<div class="scroll" style="gap:16px">
+      <div class="m-top"><span class="m-logo"><span class="mark">${I("heart")}</span>CucuTech</span>
+        <button class="m-btn m-tint" style="padding:0 14px" data-act="toast:${T("打开我的日程", "Opens My day")}">${I("cal")}${T("我的日程", "My day")}</button></div>
+      <div><h3 class="m-h1">${hello()}</h3><p class="m-muted" style="margin-top:2px">${T("今天要做什么？", "What do you want to do today?")}</p></div>
+      <button class="speak-bar" data-act="listen"><span class="speak-ic">${I("mic")}</span>${T("按我，说出来", "Press and speak")}</button>
+      <div class="two flat"><button class="m-btn m-outline" data-act="toast:${T("打开写字的聊天", "Opens the chat with the keyboard")}">${I("keys")}${T("用写的", "Type")}</button>
+        <button class="m-btn m-outline" data-act="toast:${T("选照片 → 聊天", "Pick a photo → chat")}">${I("img")}${T("发照片", "Photo")}</button></div>
+      <div class="apk-show"><div class="mini-phone"><i></i><i></i><i class="ring"></i><i></i></div>
+        <div class="apk-show-text"><b>${T("让手机自己教你", "Let your phone teach you")}</b><span>${T("CucuHelp 在屏幕上圈出要按的地方", "CucuHelp circles what to tap on screen")}</span></div>
+        <button class="m-btn m-full" style="background:var(--accent);color:#fff;grid-column:1/-1" data-act="toast:${T("下载 APK", "Downloads the APK")}">${I("dl")}${T("下载 CucuHelp", "Download CucuHelp")}</button>
+        <button class="m-btn m-ghost m-full" style="grid-column:1/-1;color:var(--help-text)" data-act="toast:${T("打开介绍页", "Opens the app tour")}">${T("看看怎么用", "See how it works")}${I("right")}</button></div>
+      <div class="links">
+        <button data-act="toast:${T("打开所有教学", "Opens all guides")}"><span class="chip">${I("book")}</span><b>${T("所有教学", "All guides")}</b>${I("right").replace('class="ic"', 'class="ic go"')}</button>
+        <button data-act="toast:${T("打开设定", "Opens Settings")}"><span class="chip" style="background:var(--bg-deep);color:var(--text-muted)">${I("gear")}</span><b>${T("设定", "Settings")}</b>${I("right").replace('class="ic"', 'class="ic go"')}</button>
+      </div>
+    </div>`),
+  },
+];
+
+// ---------- Render ----------
+const grid = document.getElementById("grid");
+function cardHtml(o) {
+  const picked = S.pick === o.id;
+  return `<article class="card ${o.now ? "now" : ""} ${picked ? "picked" : ""}" data-card="${o.id}">
+    <div class="card-head"><span class="letter">${o.now ? "•" : o.letter}</span><div><h2>${o.name}${o.rec ? '<span class="rec">My suggestion</span>' : ""}</h2><p class="tag">${o.tag}</p></div></div>
+    <div class="phone-wrap" data-phone="${o.id}">${o.render(o.id)}</div>
+    <div class="stats">${o.stats.map(([n, l]) => `<span class="stat"><b>${n}</b> ${l}</span>`).join("")}</div>
+    <ul class="notes">${o.notes.map(([k, t]) => `<li class="${k === "-" ? "minus" : ""}">${t}</li>`).join("")}</ul>
+    ${o.now ? "" : `<button class="pick-btn" data-pick="${o.id}">${picked ? "✓ Picked " + o.letter : "Pick " + o.letter}</button>`}
+  </article>`;
+}
+function renderAll() { grid.innerHTML = OPTIONS.map(cardHtml).join(""); renderBar(); }
+function renderPhone(id) {
+  const o = OPTIONS.find((x) => x.id === id);
+  const wrap = grid.querySelector(`[data-phone="${id}"]`);
+  const prevScroll = wrap.querySelector(".scroll")?.scrollTop ?? 0;
+  wrap.innerHTML = o.render(id);
+  const sc = wrap.querySelector(".scroll");
+  if (sc) sc.scrollTop = id === "E" ? sc.scrollHeight : prevScroll;
+}
+function renderBar() {
+  const o = OPTIONS.find((x) => x.id === S.pick);
+  document.getElementById("bar-pick").textContent = o ? `Your pick: ${o.letter} · ${o.name}` : "No pick yet";
+  document.getElementById("bar-send").disabled = !o;
+}
+
+const timers = {};
+grid.addEventListener("click", (e) => {
+  const pickBtn = e.target.closest("[data-pick]");
+  if (pickBtn) { S.pick = pickBtn.dataset.pick; renderAll(); return; }
+  const actEl = e.target.closest("[data-act]");
+  const wrap = e.target.closest("[data-phone]");
+  if (!actEl || !wrap) return;
+  e.stopPropagation();
+  const id = wrap.dataset.phone, s = st(id), act = actEl.dataset.act;
+  if (act === "listen") s.listen = true;
+  else if (act === "stop") { if (actEl.classList.contains("listen") && e.target !== actEl) return; s.listen = false; }
+  else if (act === "done") s.done = true;
+  else if (act === "back") s.sub = null;
+  else if (act.startsWith("sub:")) s.sub = act.slice(4);
+  else if (act.startsWith("chip:")) s.chat.push(act.slice(5));
+  else if (act.startsWith("toast:")) {
+    s.toast = act.slice(6);
+    clearTimeout(timers[id]);
+    timers[id] = setTimeout(() => { s.toast = ""; renderPhone(id); }, 1800);
+  }
+  renderPhone(id);
+});
+
+function seg(elId, onPick) {
+  const el = document.getElementById(elId);
+  el.addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    el.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    onPick(b.dataset.v);
+  });
+}
+seg("lang", (v) => { S.lang = v; for (const k in M) M[k].toast = ""; renderAll(); });
+seg("size", (v) => document.body.classList.toggle("small", v === "small"));
+
+document.getElementById("bar-send").addEventListener("click", async () => {
+  const o = OPTIONS.find((x) => x.id === S.pick);
+  const status = document.getElementById("bar-status");
+  try {
+    const r = await fetch("/pick", { method: "POST", headers: { "content-type": "application/json" },
+      body: JSON.stringify({ pick: o.letter, name: o.name, note: document.getElementById("bar-note").value.trim() }) });
+    status.textContent = r.ok ? `Saved. Tell Claude “done” and it will read your pick.` : "Couldn't save, is serve.mjs running?";
+  } catch { status.textContent = "Couldn't save, is serve.mjs running?"; }
+});
+
+renderAll();
+</script>
+</body>
+</html>

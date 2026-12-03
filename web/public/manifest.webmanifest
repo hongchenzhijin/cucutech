@@ -1,0 +1,10 @@
+{
+  "name": "CucuTech",
+  "short_name": "CucuTech",
+  "description": "Step-by-step phone help for elders, made for your phone brand.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fff8ee",
+  "theme_color": "#1f6f4a",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
