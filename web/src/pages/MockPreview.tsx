@@ -86,6 +86,161 @@ function samples(lang: Lang): Sample[] {
       },
     },
     {
+      name: "home · app icons",
+      gesture: "tap",
+      screen: {
+        layout: "home",
+        items: (["youtube", "whatsapp", "telegram", "facebook", "shopee", "grab", "tiktok", "wechat"] as const).map((a) => ({
+          label: { youtube: "YouTube", whatsapp: "WhatsApp", telegram: "Telegram", facebook: "Facebook", shopee: "Shopee", grab: "Grab", tiktok: "TikTok", wechat: l("微信", "WeChat") }[a],
+          app: a,
+        })),
+        target: { area: "items", index: 0 },
+      },
+    },
+    {
+      name: "app · youtube",
+      gesture: "tap",
+      screen: {
+        layout: "app", app: "youtube",
+        bar: [{ icon: "search", label: l("搜索", "Search") }, { icon: "more", label: l("更多", "More") }],
+        items: [
+          { label: l("Python 入门课", "Python for beginners"), detail: l("编程频道", "Code Channel") },
+          { label: l("家常菜做法", "Easy home cooking"), detail: l("厨房", "Kitchen") },
+        ],
+        tabs: [{ icon: "home", label: l("首页", "Home") }, { icon: "play", label: "Shorts" }, { icon: "add", label: l("创建", "Create") }, { icon: "group", label: l("订阅", "Subscriptions") }, { icon: "person", label: l("我", "You") }],
+        target: { area: "bar", index: 0 },
+      },
+    },
+    {
+      name: "app · youtube search typed",
+      gesture: "tap",
+      screen: {
+        layout: "app", app: "youtube", search: l("python 课程", "python course"),
+        items: [{ label: l("python 课程 初学者", "python course for beginners") }, { label: l("python 课程 中文", "python course full") }, { label: l("python 课程 免费", "python course free") }],
+        target: { area: "items", index: 0 },
+      },
+    },
+    {
+      name: "app · whatsapp",
+      gesture: "tap",
+      screen: {
+        layout: "app", app: "whatsapp", bar: [{ icon: "camera", label: l("相机", "Camera") }, { icon: "more", label: l("更多", "More") }],
+        items: [{ label: l("家人群", "Family"), icon: "group", detail: l("照片", "Photo") }, { label: l("阿明", "Ahmad"), detail: l("好的，明天见", "OK, see you") }, { label: l("小美", "Mei"), detail: l("吃饭了吗？", "Have you eaten?") }],
+        tabs: [{ icon: "message", label: l("对话", "Chats") }, { icon: "rotate", label: l("动态", "Updates") }, { icon: "group", label: l("社群", "Communities") }, { icon: "call", label: l("通话", "Calls") }],
+        target: { area: "tabs", index: 3 },
+      },
+    },
+    {
+      name: "app · telegram",
+      gesture: "tap",
+      screen: {
+        layout: "app", app: "telegram", bar: [{ icon: "search", label: l("搜索", "Search") }],
+        items: [{ label: l("老同学", "Old friends"), icon: "group", detail: l("早安", "Good morning") }, { label: l("阿明", "Ahmad"), detail: l("收到", "Got it") }],
+        tabs: [{ icon: "message", label: l("聊天", "Chats") }, { icon: "contacts", label: l("联系人", "Contacts") }, { icon: "settings", label: l("设置", "Settings") }],
+        target: { area: "items", index: 0 },
+      },
+    },
+    {
+      name: "app · facebook",
+      gesture: "tap",
+      screen: {
+        layout: "app", app: "facebook", bar: [{ icon: "add", label: l("发布", "Create") }, { icon: "search", label: l("搜索", "Search") }, { icon: "message", label: "Messenger" }],
+        items: [{ label: l("美食分享", "Food Lovers"), detail: l("2 小时", "2 h") }],
+        tabs: [{ icon: "home", label: l("首页", "Home") }, { icon: "play", label: l("视频", "Video") }, { icon: "group", label: l("朋友", "Friends") }, { icon: "store", label: "Marketplace" }, { icon: "menu", label: l("菜单", "Menu") }],
+        target: { area: "bar", index: 1 },
+      },
+    },
+    {
+      name: "app · facebook friends page",
+      gesture: "tap",
+      screen: {
+        layout: "app", app: "facebook", title: l("朋友", "Friends"),
+        items: [{ label: l("阿明", "Ahmad"), detail: l("到了新地方", "is at a new place") }, { label: l("小美", "Mei"), detail: l("分享了照片", "shared a photo") }],
+        tabs: [{ icon: "home", label: l("首页", "Home") }, { icon: "play", label: l("视频", "Video") }, { icon: "group", label: l("朋友", "Friends") }, { icon: "store", label: "Marketplace" }, { icon: "menu", label: l("菜单", "Menu") }],
+        target: { area: "items", index: 0 },
+      },
+    },
+    {
+      name: "app · shopee",
+      gesture: "type",
+      screen: {
+        layout: "app", app: "shopee", search: "", title: l("搜索商品", "Search Shopee"), bar: [{ icon: "cart", label: l("购物车", "Cart") }],
+        items: [{ label: l("保温杯", "Flask"), detail: "RM12.90" }, { label: l("老花镜", "Reading glasses"), detail: "RM9.50" }],
+        tabs: [{ icon: "home", label: l("首页", "Home") }, { icon: "play", label: "Live" }, { icon: "notifications", label: l("通知", "Notifications") }, { icon: "person", label: l("我", "Me") }],
+        target: { area: "search", index: 0 },
+      },
+    },
+    {
+      name: "app · grab",
+      gesture: "tap",
+      screen: {
+        layout: "app", app: "grab", search: "", title: l("搜索地点", "Search places"),
+        items: [
+          { label: l("叫车", "Car"), icon: "car" }, { label: l("超市", "Mart"), icon: "cart" }, { label: l("美食", "Food"), icon: "store" },
+          { label: l("快递", "Express"), icon: "download" }, { label: l("商城", "Mall"), icon: "store" }, { label: l("地图", "Map"), icon: "location" },
+        ],
+        tabs: [{ icon: "home", label: l("首页", "Home") }, { icon: "compass", label: "Moments" }, { icon: "scan", label: l("扫码", "Scan") }, { icon: "clock", label: l("活动", "Activity") }, { icon: "message", label: l("信息", "Messages") }],
+        target: { area: "items", index: 0 },
+      },
+    },
+    {
+      name: "app · grab where to (list)",
+      gesture: "type",
+      screen: {
+        layout: "app", app: "grab", view: "list", search: "", title: l("要去哪里？", "Where to?"),
+        items: [
+          { label: l("中央车站", "KL Sentral"), detail: l("吉隆坡 50470", "Jalan Stesen Sentral, 50470 Kuala Lumpur") },
+          { label: l("中央医院", "Hospital Kuala Lumpur"), icon: "location", detail: l("巴转路", "Jalan Pahang, 50586 Kuala Lumpur") },
+          { label: l("谷中城", "Mid Valley Megamall"), detail: l("灵吉菩提", "Lingkaran Syed Putra, 59200 Kuala Lumpur") },
+        ],
+        target: { area: "search", index: 0 },
+      },
+    },
+    {
+      name: "app · grab pickup (map)",
+      gesture: "tap",
+      screen: {
+        layout: "app", app: "grab", view: "map", search: "", title: l("在哪里上车？", "Pick up at?"),
+        items: [{ label: l("家", "Home"), icon: "home", detail: "0.0km" }, { label: l("巴士站", "Bus stop"), icon: "location", detail: "120m" }],
+        button: l("选这个上车点", "Choose this pickup"),
+        target: { area: "button", index: 0 },
+      },
+    },
+    {
+      name: "app · grab ride type (map)",
+      gesture: "tap",
+      screen: {
+        layout: "app", app: "grab", view: "map",
+        items: [
+          { label: "Standard", icon: "car", detail: l("6 分钟到 · 4 人", "6 mins away · 4 seats"), selected: true },
+          { label: "Executive", icon: "car", detail: l("9 分钟到 · 6 人", "9 mins away · 6 seats") },
+          { label: "Standard Plus", icon: "car", detail: l("9 分钟到 · 4 人", "9 mins away · 4 seats") },
+        ],
+        button: l("预订 Standard", "Book Standard"),
+        target: { area: "button", index: 0 },
+      },
+    },
+    {
+      name: "app · tiktok",
+      gesture: "tap",
+      screen: {
+        layout: "app", app: "tiktok", title: l("推荐", "For You"), bar: [{ icon: "search", label: l("搜索", "Search") }],
+        items: [{ label: "12K", icon: "like" }, { label: "340", icon: "message" }, { label: l("收藏", "Save"), icon: "star" }, { label: l("分享", "Share"), icon: "share" }],
+        tabs: [{ icon: "home", label: l("首页", "Home") }, { icon: "group", label: l("朋友", "Friends") }, { icon: "add", label: l("发布", "Post") }, { icon: "message", label: l("消息", "Inbox") }, { icon: "person", label: l("我", "Profile") }],
+        target: { area: "items", index: 3 },
+      },
+    },
+    {
+      name: "app · wechat",
+      gesture: "tap",
+      screen: {
+        layout: "app", app: "wechat", title: l("微信", "WeChat"), bar: [{ icon: "search", label: l("搜索", "Search") }, { icon: "add", label: l("更多", "More") }],
+        items: [{ label: l("家人群", "Family"), icon: "group", detail: l("[语音]", "[Voice]") }, { label: l("阿明", "Ahmad"), detail: l("好的", "OK") }],
+        tabs: [{ icon: "message", label: l("微信", "Chats") }, { icon: "contacts", label: l("通讯录", "Contacts") }, { icon: "compass", label: l("发现", "Discover") }, { icon: "person", label: l("我", "Me") }],
+        target: { area: "items", index: 0 },
+      },
+    },
+    {
       name: "quick · long press",
       gesture: "long_press",
       screen: {

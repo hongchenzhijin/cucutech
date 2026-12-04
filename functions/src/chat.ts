@@ -19,7 +19,7 @@ import { resolveSteps, searchGuides, testedOnBrand, tr } from "../../web/src/sha
 import type { LlmClient } from "./ai/LlmClient.ts";
 import { MSG, fill } from "./messages.ts";
 import { systemPrompt } from "./prompt.ts";
-import { parseScreen, screenText } from "../../web/src/shared/mockScreen.ts";
+import { parseScreen, placeScreens, screenText } from "../../web/src/shared/mockScreen.ts";
 import { isAcceptablePhoto, looksLikeSharedCode, mentionsMoneyApp } from "./safety.ts";
 
 export interface ChatContext {
@@ -161,20 +161,27 @@ function validate(raw: string, req: ChatRequest, byId: Map<string, Guide>, factI
   }
 
   const reply = str(o.reply, 700) ?? MSG.unsure[lang];
-  const steps: ChatStep[] = Array.isArray(o.steps)
-    ? o.steps
-        .map((s) => s as Record<string, unknown>)
-        .filter((s) => typeof s?.say === "string" && s.say.trim())
-        .slice(0, 6)
-        .map((s) => {
-          const step: ChatStep = { say: String(s.say).slice(0, 200), gesture: GESTURES.includes(s.gesture as Gesture) ? (s.gesture as Gesture) : undefined };
-          // Only presses get a drawn screen: a swipe or drag has no button to circle.
-          const pressable = !step.gesture || step.gesture === "tap" || step.gesture === "long_press" || step.gesture === "type" || step.gesture === "look";
-          const screen = pressable ? parseScreen(s.screen) : undefined;
-          if (screen && !mentionsMoneyApp(screenText(screen))) step.screen = screen;
-          return step;
-        })
-    : [];
+  const rawSteps = (Array.isArray(o.steps) ? o.steps : [])
+    .map((s) => s as Record<string, unknown>)
+    .filter((s) => typeof s?.say === "string" && s.say.trim())
+    .slice(0, 7); // a Grab booking needs 7
+  const steps: ChatStep[] = rawSteps.map((s) => ({
+    say: String(s.say).slice(0, 200),
+    gesture: GESTURES.includes(s.gesture as Gesture) ? (s.gesture as Gesture) : undefined,
+  }));
+  // Only presses get a drawn screen: a swipe or drag has no button to circle.
+  const pressable = steps.map((st) => !st.gesture || ["tap", "long_press", "type", "look"].includes(st.gesture));
+  const screens = rawSteps.map((s, i) => {
+    const screen = pressable[i] ? parseScreen(s.screen) : undefined;
+    // A step that loses its picture is hard to debug from the site; say which screen was refused.
+    if (pressable[i] && s.screen && !screen) console.warn("[chat] drawn screen refused:", JSON.stringify(s.screen));
+    return screen && !mentionsMoneyApp(screenText(screen)) ? screen : undefined;
+  });
+  const placed = placeScreens(steps.map((st, i) => (pressable[i] ? st.say : null)), screens);
+  placed.forEach((screen, i) => {
+    if (screen) steps[i].screen = screen;
+    if (screens[i] && screen !== screens[i]) console.warn(`[chat] step ${i + 1} picture did not fit its words:`, steps[i].say, JSON.stringify(screens[i]));
+  });
 
   const actions: ChatAction[] = [];
   for (const a of Array.isArray(o.actions) ? o.actions : []) {

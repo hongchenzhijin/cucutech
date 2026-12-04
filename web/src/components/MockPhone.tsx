@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useLayoutEffect, useRef, type ReactNode } from "react";
 import {
   Accessibility,
   ALargeSmall,
@@ -54,9 +54,24 @@ import {
   Volume2,
   Wifi,
   HardDrive,
+  House,
+  ShoppingCart,
+  ShoppingBag,
+  Car,
+  Compass,
+  Menu,
+  Send,
+  Music2,
+  MessagesSquare,
+  MessageSquarePlus,
+  Ellipsis,
+  Disc3,
+  Heart,
+  ScanLine,
+  Bus,
   type LucideIcon,
 } from "lucide-react";
-import type { Gesture, MockScreen, Phone, ScreenIcon, ScreenItem } from "../shared/types.ts";
+import type { Gesture, MockApp, MockScreen, Phone, ScreenIcon, ScreenItem } from "../shared/types.ts";
 import { useApp } from "../lib/app.tsx";
 import { GESTURE_ICON } from "../lib/icons.tsx";
 import { frameFor, skinFor } from "../lib/mockPhones.ts";
@@ -110,6 +125,29 @@ const ICON: Record<ScreenIcon, LucideIcon> = {
   accessibility: Accessibility,
   store: Store,
   globe: Globe,
+  home: House,
+  cart: ShoppingCart,
+  car: Car,
+  compass: Compass,
+  menu: Menu,
+  send: Send,
+  scan: ScanLine,
+};
+
+/**
+ * Per-app look for the "app" layout: a plain picture for its icon (never the official logo; the
+ * colours are in styles.css, .mock[data-app]) and the shape of its main page.
+ * [verify] each against the real app; apps redesign often.
+ */
+const APP_LOOK: Record<MockApp, { name: string; glyph: LucideIcon | string; content: "chat" | "video" | "post" | "grid" | "tiles" | "side" }> = {
+  youtube: { name: "YouTube", glyph: Play, content: "video" },
+  whatsapp: { name: "WhatsApp", glyph: MessageCircle, content: "chat" },
+  telegram: { name: "Telegram", glyph: Send, content: "chat" },
+  facebook: { name: "facebook", glyph: "f", content: "post" },
+  shopee: { name: "Shopee", glyph: ShoppingBag, content: "grid" },
+  grab: { name: "Grab", glyph: "Grab", content: "tiles" },
+  tiktok: { name: "TikTok", glyph: Music2, content: "side" },
+  wechat: { name: "WeChat", glyph: MessagesSquare, content: "chat" },
 };
 
 /** Colour family per icon, like the coloured icons in phone Settings (see .hue-* in styles.css). */
@@ -122,6 +160,7 @@ const HUE: Record<ScreenIcon, string> = {
   contacts: "teal", flashlight: "orange", location: "blue", moon: "purple", share: "blue", star: "orange",
   add: "blue", check: "green", download: "blue", rotate: "teal", mic: "blue", group: "teal",
   language: "blue", accessibility: "blue", store: "orange", globe: "blue",
+  home: "grey", cart: "orange", car: "green", compass: "blue", menu: "grey", send: "blue", scan: "grey",
 };
 
 interface Props {
@@ -138,11 +177,26 @@ export function MockPhone({ screen, phone, gesture = "tap" }: Props) {
   const { t } = useApp();
   const frame = frameFor(phone);
   const { layout, items, bar = [], target } = screen;
-  const isTarget = (area: "items" | "bar", i: number) => target.area === area && target.index === i;
+  const isTarget = (area: MockScreen["target"]["area"], i: number) => target.area === area && target.index === i;
   const ring = (on: boolean) => (on ? <Ring gesture={gesture} /> : null);
+  const bodyRef = useRef<HTMLDivElement>(null);
+
+  // The screen has a fixed height like a real phone. If the circled button falls below the
+  // bottom edge, scroll its page (an app's middle part, else the whole body) until it shows.
+  useLayoutEffect(() => {
+    const body = bodyRef.current;
+    const hit = body?.querySelector<HTMLElement>(".is-target");
+    if (!body || !hit) return;
+    const box = hit.closest<HTMLElement>(".app-content") ?? body;
+    box.scrollTop = 0;
+    const below = hit.getBoundingClientRect().bottom - box.getBoundingClientRect().bottom;
+    if (below > 0) box.scrollTop = below + 12;
+  }, [screen]);
 
   let body: ReactNode;
-  if (layout === "dialog") {
+  if (layout === "app" && screen.app) {
+    body = <AppScreen screen={screen} app={screen.app} isTarget={isTarget} ring={ring} />;
+  } else if (layout === "dialog") {
     body = (
       <div className="mock-dialog-wrap">
         <div className="mock-ghost" aria-hidden>
@@ -171,9 +225,13 @@ export function MockPhone({ screen, phone, gesture = "tap" }: Props) {
       <div className={`mock-home ${items.some((it) => labelWidth(it.label) > 4.2) ? "mock-home-wide" : ""}`}>
         {items.map((it, i) => (
           <span key={i} className={`mock-app ${isTarget("items", i) ? "is-target" : ""}`}>
-            <span className={`mock-app-icon hue-${it.icon ? HUE[it.icon] : "grey"}`}>
-              <ItemIcon icon={it.icon} fallback={Circle} />
-            </span>
+            {it.app ? (
+              <AppMark app={it.app} className="mock-app-icon" />
+            ) : (
+              <span className={`mock-app-icon hue-${it.icon ? HUE[it.icon] : "grey"}`}>
+                <ItemIcon icon={it.icon} fallback={Circle} />
+              </span>
+            )}
             <span className="mock-app-label">{it.label}</span>
             {ring(isTarget("items", i))}
           </span>
@@ -232,7 +290,7 @@ export function MockPhone({ screen, phone, gesture = "tap" }: Props) {
 
   return (
     <figure className="mock-figure">
-      <div className="mock" data-skin={skinFor(phone.brand)} data-layout={layout} data-cutout={frame.cutout}>
+      <div className="mock" data-skin={skinFor(phone.brand)} data-layout={layout} data-cutout={frame.cutout} data-app={layout === "app" ? screen.app : undefined} data-view={layout === "app" && screen.app ? screen.view : undefined}>
         <div className="mock-screen">
           <div className="mock-status" aria-hidden>
             <span className="mock-cutout" />
@@ -242,7 +300,7 @@ export function MockPhone({ screen, phone, gesture = "tap" }: Props) {
               <BatteryFull />
             </span>
           </div>
-          <div className="mock-body">{body}</div>
+          <div className="mock-body" ref={bodyRef}>{body}</div>
           <div className={`mock-nav mock-nav-${frame.nav}`} aria-hidden>
             {frame.nav === "buttons" ? (
               <>
@@ -261,6 +319,287 @@ export function MockPhone({ screen, phone, gesture = "tap" }: Props) {
         {t("mock_note")}
       </figcaption>
     </figure>
+  );
+}
+
+/** The app's icon: its brand colour with a plain picture (styles.css .app-mark). */
+function AppMark({ app, className = "" }: { app: MockApp; className?: string }) {
+  const G = APP_LOOK[app].glyph;
+  return (
+    <span className={`app-mark app-mark-${app} ${className}`} aria-hidden>
+      {typeof G === "string" ? <b>{G}</b> : <G />}
+    </span>
+  );
+}
+
+type Area = MockScreen["target"]["area"];
+
+// Made-up content colours, times and lengths, so app pages look lived-in rather than grey boxes.
+const AVATAR = ["#f4a259", "#5b8def", "#e76f8a", "#43aa8b", "#9b7ede", "#f6c344"];
+const THUMB = [
+  "linear-gradient(135deg, #f6a35b, #e0567a)", "linear-gradient(135deg, #4facfe, #3a5bd9)",
+  "linear-gradient(135deg, #43e97b, #2c9a8a)", "linear-gradient(135deg, #fbc2eb, #a18cd1)",
+  "linear-gradient(135deg, #ffd86f, #fc6262)", "linear-gradient(135deg, #89f7fe, #66a6ff)",
+];
+const TIMES = ["10:24", "09:51", "08:15", "07:02", "06:40", "05:12"];
+const TILE = ["#00a650", "#f08a12", "#e5483d", "#2f7cf6", "#9b59b6", "#11a3a3"];
+const DURATIONS = ["12:34", "8:05", "21:47", "3:16", "15:02", "6:58"];
+
+/** Inside one of the MOCK_APPS: its header, its main-page shape, and its bottom tabs. */
+function AppScreen({ screen, app, isTarget, ring }: {
+  screen: MockScreen;
+  app: MockApp;
+  isTarget: (area: Area, i: number) => boolean;
+  ring: (on: boolean) => ReactNode;
+}) {
+  const look = APP_LOOK[app];
+  const { items, bar = [], tabs = [], search } = screen;
+  const typed = !!search; // text in the search box: the rows are search suggestions
+  const inner = !!screen.view; // a page inside the app: no main-page extras, a back arrow
+  const mainPage = !inner && (!screen.title || screen.title.toLowerCase() === look.name.toLowerCase());
+  const cls = (base: string, i: number, it?: ScreenItem) =>
+    [base, isTarget("items", i) && "is-target", it?.selected && "is-selected"].filter(Boolean).join(" ");
+
+  let content: ReactNode;
+  if (typed || inner) {
+    // Search suggestions, places and results: a small grey picture, the name, a grey second line.
+    const rows = items.map((it, i) => (
+      <div key={i} className={cls("mock-row app-suggest", i, it)}>
+        {it.icon ? <ItemIcon icon={it.icon} fallback={Circle} /> : typed ? <Search aria-hidden /> : <Clock aria-hidden />}
+        <span className="mock-text">
+          <span className="mock-label">{it.label}</span>
+          {it.detail && <span className="mock-detail">{it.detail}</span>}
+        </span>
+        {ring(isTarget("items", i))}
+      </div>
+    ));
+    content =
+      screen.view === "map" ? (
+        <>
+          <span className="app-map" aria-hidden>
+            <i /><i /><i />
+            <b className="app-map-me" />
+            <MapPin className="app-map-pin" />
+          </span>
+          <div className="app-sheet">{rows}</div>
+        </>
+      ) : (
+        rows
+      );
+  } else if (look.content === "chat") {
+    content = items.map((it, i) => (
+      <div key={i} className={cls("mock-row app-chat", i, it)}>
+        <span className="mock-avatar app-avatar-big" style={{ background: AVATAR[i % AVATAR.length] }}>
+          <ItemIcon icon={it.icon} fallback={UserRound} />
+          {it.selected && (
+            <span className="mock-avatar-check">
+              <Check />
+            </span>
+          )}
+        </span>
+        <span className="mock-text">
+          <span className="mock-label">{it.label}</span>
+          {it.detail && <span className="mock-detail">{it.detail}</span>}
+        </span>
+        <span className="app-chat-side" aria-hidden>
+          <span className="app-time">{TIMES[i % TIMES.length]}</span>
+          {i === 0 && <span className="app-badge">2</span>}
+        </span>
+        {ring(isTarget("items", i))}
+      </div>
+    ));
+  } else if (look.content === "video" || look.content === "post") {
+    content = items.map((it, i) => {
+      const meta = (
+        <span className="app-meta">
+          <span className="mock-avatar app-avatar" style={{ background: AVATAR[i % AVATAR.length] }}>
+            <ItemIcon icon={it.icon} fallback={UserRound} />
+          </span>
+          <span className="mock-text">
+            <span className="mock-label">{it.label}</span>
+            {it.detail && <span className="mock-detail">{it.detail}</span>}
+          </span>
+          <Ellipsis className="app-meta-more" aria-hidden />
+        </span>
+      );
+      return (
+        <div key={i} className={cls(`app-${look.content}`, i, it)}>
+          {look.content === "post" && meta}
+          <span className="app-thumb" style={{ background: THUMB[i % THUMB.length] }}>
+            {look.content === "video" && (
+              <>
+                <Play aria-hidden />
+                <span className="app-duration" aria-hidden>{DURATIONS[i % DURATIONS.length]}</span>
+              </>
+            )}
+          </span>
+          {look.content === "video" && meta}
+          {look.content === "post" && (
+            <span className="app-post-actions" aria-hidden>
+              <ThumbsUp />
+              <MessageCircle />
+              <Share2 />
+            </span>
+          )}
+          {ring(isTarget("items", i))}
+        </div>
+      );
+    });
+  } else if (look.content === "grid") {
+    content = (
+      <div className="app-grid">
+        {items.map((it, i) => (
+          <div key={i} className={cls("app-product", i, it)}>
+            <span className="app-thumb" style={{ background: THUMB[(i + 2) % THUMB.length] }}>
+              <ItemIcon icon={it.icon} fallback={ShoppingBag} />
+            </span>
+            <span className="mock-label">{it.label}</span>
+            {it.detail && <span className="app-price">{it.detail}</span>}
+            {ring(isTarget("items", i))}
+          </div>
+        ))}
+      </div>
+    );
+  } else if (look.content === "tiles") {
+    content = (
+      <div className="app-tiles">
+        {items.map((it, i) => (
+          <div key={i} className={cls("app-tile", i, it)}>
+            <span className="app-tile-ic" style={{ color: TILE[i % TILE.length] }}><ItemIcon icon={it.icon} fallback={Circle} /></span>
+            <span className="mock-label">{it.label}</span>
+            {ring(isTarget("items", i))}
+          </div>
+        ))}
+      </div>
+    );
+  } else {
+    // side: a full-screen video with the action buttons down the right edge (TikTok), the
+    // poster's picture above them, a turning record below, and the caption bottom left.
+    content = (
+      <div className="app-side-wrap">
+        <div className="app-caption" aria-hidden>
+          <b>@</b>
+          <i />
+          <i />
+        </div>
+        <div className="app-side">
+          <span className="app-side-avatar" aria-hidden>
+            <UserRound />
+            <Plus />
+          </span>
+          {items.map((it, i) => (
+            <div key={i} className={cls(`app-side-btn ${it.icon ? "" : "is-text"}`, i, it)}>
+              {it.icon === "like" ? <Heart aria-hidden /> : it.icon && <ItemIcon icon={it.icon} fallback={Circle} />}
+              <span className="app-side-label">{it.detail ?? it.label}</span>
+              {ring(isTarget("items", i))}
+            </div>
+          ))}
+          <span className="app-disc" aria-hidden>
+            <Disc3 />
+          </span>
+        </div>
+      </div>
+    );
+  }
+
+  // Fixed parts of each app's main page that are never pressed in a step (no text, so no language).
+  const decor: ReactNode = typed || inner || (app === "facebook" && !mainPage) ? null : (
+    {
+      whatsapp: <span className="app-fake-search" aria-hidden><Search /></span>,
+      wechat: <span className="app-fake-search" aria-hidden><Search /></span>,
+      telegram: null,
+      youtube: <span className="app-chips" aria-hidden><i /><i /><i /><i /></span>,
+      facebook: (
+        <span className="app-fb-top" aria-hidden>
+          <span className="app-composer">
+            <span className="mock-avatar app-avatar" style={{ background: AVATAR[3] }}><UserRound /></span>
+            <i />
+            <Images />
+          </span>
+          <span className="app-stories"><i /><i /><i /><i /></span>
+        </span>
+      ),
+      shopee: (
+        <span className="app-shop-top" aria-hidden>
+          <span className="app-banner" />
+          <span className="app-cats">{[Store, Play, Star, Download, Globe].map((C, k) => <span key={k}><C /></span>)}</span>
+        </span>
+      ),
+      grab: (
+        <>
+          <span className="app-dots" aria-hidden><i /><i /></span>
+          <span className="app-banner app-banner-grab" aria-hidden><i /><i /><b /></span>
+          <span className="app-food" aria-hidden>
+            {[0, 1].map((k) => (
+              <span key={k}>
+                <span className="app-thumb" style={{ background: THUMB[k * 4] }}><i /></span>
+                <b /><b />
+              </span>
+            ))}
+          </span>
+        </>
+      ),
+      tiktok: null,
+    }[app]
+  );
+  const Fab = typed || inner ? null : ({ whatsapp: MessageSquarePlus, telegram: Pencil, grab: Bus } as Partial<Record<MockApp, LucideIcon>>)[app];
+
+  return (
+    <>
+      <div className="app-head">
+        {typed || inner ? <ArrowLeft className="mock-head-back" aria-hidden /> : <AppMark app={app} />}
+        {search !== undefined ? (
+          <span className={`app-search ${isTarget("search", 0) ? "is-target" : ""}`}>
+            <Search aria-hidden />
+            <span className={typed ? "" : "app-search-hint"}>{search || screen.title || ""}</span>
+            {ring(isTarget("search", 0))}
+          </span>
+        ) : (
+          <span className={`mock-title app-title ${mainPage ? "app-title-main" : ""}`}>{screen.title ?? (inner ? "" : look.name)}</span>
+        )}
+        {app === "grab" && !typed && !inner && (
+          <span className="app-grab-me" aria-hidden>
+            <b>G</b>
+            <span><UserRound /></span>
+          </span>
+        )}
+        {bar.length > 0 && (
+          <span className="mock-bar">
+            {bar.map((b, i) => (
+              <span key={i} className={`mock-bar-btn ${isTarget("bar", i) ? "is-target" : ""}`} title={b.label}>
+                <ItemIcon icon={b.icon} fallback={Circle} />
+                <span className="sr-only">{b.label}</span>
+                {ring(isTarget("bar", i))}
+              </span>
+            ))}
+          </span>
+        )}
+      </div>
+      <div className={`app-content app-content-${typed ? "suggest" : look.content}`}>
+        {decor}
+        {content}
+        {Fab && <span className="app-fab" aria-hidden><Fab /></span>}
+      </div>
+      {screen.button && (
+        <div className="app-cta-wrap">
+          <span className={`app-cta ${isTarget("button", 0) ? "is-target" : ""}`}>
+            {screen.button}
+            {ring(isTarget("button", 0))}
+          </span>
+        </div>
+      )}
+      {tabs.length > 0 && (
+        <div className="app-tabs">
+          {tabs.map((b, i) => (
+            <span key={i} className={`app-tab ${isTarget("tabs", i) ? "is-target" : ""}`} title={b.label}>
+              <ItemIcon icon={b.icon} fallback={Circle} />
+              <span className="sr-only">{b.label}</span>
+              {ring(isTarget("tabs", i))}
+            </span>
+          ))}
+        </div>
+      )}
+    </>
   );
 }
 
