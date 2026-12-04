@@ -138,8 +138,16 @@ export const SCREEN_ICONS = [
   "archive", "mute", "call", "video", "camera", "message", "like", "play", "gallery", "clock",
   "calendar", "contacts", "flashlight", "location", "airplane", "moon", "data", "share", "star",
   "add", "check", "download", "rotate", "mic", "group", "language", "accessibility", "store", "globe",
+  "home", "cart", "car", "compass", "menu", "send", "scan",
 ] as const;
 export type ScreenIcon = (typeof SCREEN_ICONS)[number];
+
+/**
+ * Apps with their own drawn look (colours, header, content shape) for the "app" layout, and a
+ * coloured icon on the "home" layout. Not official logos: a brand colour and a plain picture.
+ */
+export const MOCK_APPS = ["youtube", "whatsapp", "telegram", "facebook", "shopee", "grab", "tiktok", "wechat"] as const;
+export type MockApp = (typeof MOCK_APPS)[number];
 
 export interface ScreenItem {
   label: string;
@@ -150,11 +158,26 @@ export interface ScreenItem {
   toggle?: boolean;
   /** Shown as picked (e.g. a chat held down in WhatsApp). */
   selected?: boolean;
+  /** Home layout: draw this app's coloured icon. */
+  app?: MockApp;
 }
 
 export interface MockScreen {
   layout: ScreenLayout;
+  /** "app" layout only: draw this app's own look instead of a plain list. */
+  app?: MockApp;
   title?: string;
+  /** "app" layout only: the top shows a search box with this text ("" = empty box). */
+  search?: string;
+  /**
+   * "app" layout only: a page inside the app instead of its main page. list = rows of places or
+   * results (icon, name, grey second line); map = a map on top with the rows in a sheet below.
+   */
+  view?: "list" | "map";
+  /** "app" layout only: the big full-width button at the bottom ("Choose this pickup"). */
+  button?: string;
+  /** "app" layout only: the bottom tab bar (icons), max 6. */
+  tabs?: ScreenItem[];
   /** Dialog text. */
   message?: string;
   /** Icons at the top right (list and app layouts). */
@@ -162,7 +185,7 @@ export interface MockScreen {
   /** Rows, app icons, tiles, or dialog buttons. */
   items: ScreenItem[];
   /** What to circle. */
-  target: { area: "items" | "bar"; index: number };
+  target: { area: "items" | "bar" | "tabs" | "search" | "button"; index: number };
 }
 
 export interface ChatResponse {
