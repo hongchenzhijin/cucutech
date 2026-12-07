@@ -19,8 +19,8 @@ The screenshots show the Mandarin web interface. The smaller phone pictures **in
 
 | “Can I tap this parcel link?” | “I want to pin a WhatsApp chat.” |
 | :--- | :--- |
-| <img src="docs/readme/scam.png" width="250" alt="Web chat showing a sample parcel message and a warning in Mandarin to avoid its link"> | <img src="docs/readme/helper.png" width="330" alt="Real Android capture with the WhatsApp pin circled above the CucuHelp instruction card"> |
-| **Photo questions on the web.** The user uploads a sample delivery SMS. ILMU reads it and warns them to leave the link alone. They can replay the answer aloud. | **On-screen help on Android.** After the user selects a chat, CucuHelp circles the pin in WhatsApp. The user can hear the step again, ask for help with the tap, call family or stop. The private chat list is cropped out. |
+| <img src="docs/readme/scam.png" width="250" alt="Web chat showing a sample parcel message and a warning in Mandarin to avoid its link"> | <img src="docs/readme/helper.png" width="250" alt="Real Android capture with the WhatsApp pin circled above the CucuHelp instruction card"> |
+| **Photo questions on the web.** The user uploads a sample delivery SMS. ILMU reads it and warns them to leave the link alone. They can replay the answer aloud. | **On-screen help on Android.** After the user selects a chat, CucuHelp circles the pin in WhatsApp. The user can hear the step again, ask for help with the tap, call family or stop. The chat list is blurred for privacy. |
 
 ## Try it in a minute
 
