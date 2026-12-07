@@ -1,4 +1,4 @@
-![CucuTech — phone help for grandparents. The web app’s microphone button and the Android helper guiding a WhatsApp pin.](docs/readme/hackathon-thumbnail.png)
+![CucuTech web home screen beside the full Android screen with the WhatsApp pin highlighted and the prompt to tap it](docs/readme/hackathon-thumbnail.png)
 
 # CucuTech
 
