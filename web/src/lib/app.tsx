@@ -81,7 +81,7 @@ export function otherBrandLabel(lang: Lang): string {
 // ---- Tiny hash router: #/  #/guide/<id>?step=<stepId>  #/guides  #/chat  #/settings  #/calendar?day=YYYY-MM-DD  #/helper ----
 
 export interface Route {
-  page: "home" | "guide" | "guides" | "chat" | "settings" | "calendar" | "mock" | "helper";
+  page: "home" | "guide" | "guides" | "chat" | "settings" | "calendar" | "mock" | "helper" | "thumb";
   id?: string;
   params: URLSearchParams;
 }
@@ -97,6 +97,7 @@ function parseHash(): Route {
   if (parts[0] === "calendar") return { page: "calendar", params };
   if (parts[0] === "mock") return { page: "mock", params };
   if (parts[0] === "helper") return { page: "helper", params };
+  if (parts[0] === "thumb") return { page: "thumb", params };
   return { page: "home", params };
 }
 

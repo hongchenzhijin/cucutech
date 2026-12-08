@@ -10,6 +10,7 @@ import { ErrorBoundary } from "./components/ErrorBoundary.tsx";
 import { ReminderAlert } from "./components/ReminderAlert.tsx";
 import { MockPreview } from "./pages/MockPreview.tsx";
 import { HelperPage } from "./pages/HelperPage.tsx";
+import { Thumbnail } from "./pages/Thumbnail.tsx";
 
 export function App() {
   const { lang } = useApp();
@@ -32,6 +33,7 @@ function Page({ route }: { route: ReturnType<typeof useRoute> }) {
   const { profile } = useApp();
   // The CucuHelp app tour is open to everyone, so family can read it before signing up.
   if (route.page === "helper") return <HelperPage />;
+  if (route.page === "thumb" && import.meta.env.DEV) return <Thumbnail />;
   if (!profile) return <Signup />;
 
   switch (route.page) {
