@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/readme/cover.jpg" alt="CucuTech: “Where do I tap?” in English, Chinese, Malay and Tamil, beside three phones: the CucuTech home screen, CucuTech circling Map inside Grab, and a chat answer with the WhatsApp chat to hold circled" width="100%">
+  <img src="docs/readme/cover.jpg" alt="CucuTech, phone help for grandparents, in Chinese, Malay, Tamil and English. Three phones: press and ask out loud on the CucuTech home page, find a clinic with Grab with Map circled, and pin a chat in WhatsApp with the pin circled"" width="100%">
 </p>
 
 <h1 align="center">CucuTech</h1>
