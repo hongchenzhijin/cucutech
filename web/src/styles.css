@@ -659,6 +659,12 @@ svg { flex-shrink: 0; }
 .mock[data-skin="oneui"] .mock-head-list .mock-title, .mock[data-skin="hyperos"] .mock-head-list .mock-title { order: 3; flex-basis: 100%; font-size: var(--text-2xl); padding: 14px 6px 4px; }
 .mock[data-skin="oneui"] .mock-head-list .mock-title { text-align: center; padding: 28px 6px 18px; font-weight: 650; }
 .mock[data-skin="hyperos"] .mock-head-list .mock-title { font-weight: 800; }
+/* The Settings main page: a big title, then a full-width search box. */
+.mock-head-home { flex: 0 0 auto; flex-wrap: wrap; row-gap: 8px; }
+.mock .mock-head-home .mock-title { order: 0; flex-basis: 100%; font-size: var(--text-2xl); font-weight: 800; text-align: left; padding: 14px 4px 2px; }
+.mock-head-home .mock-bar { order: 1; flex: 1 1 100%; }
+.mock-head-home .mock-searchbox { flex: 1; justify-content: flex-start; gap: 10px; width: auto; height: 44px; padding: 0 14px; border-radius: 22px; background: rgba(127, 127, 127, 0.12); color: var(--m-muted); font-size: 16px; }
+.mock-head-home .mock-searchbox .mock-ring { border-radius: 24px; }
 
 /* Rows */
 .mock-card { margin: 0 10px; background: var(--m-card); border-radius: var(--m-card-r); }
@@ -757,7 +763,9 @@ svg { flex-shrink: 0; }
 .mock[data-app="facebook"] .mock-bar-btn { width: 40px; }
 .mock[data-app="facebook"] .app-head .app-mark, .mock[data-app="whatsapp"] .app-head .app-mark,
 .mock[data-app="youtube"] .app-head .app-mark { width: 30px; height: 22px; border-radius: 7px; }
-.mock[data-app="facebook"] .app-head .app-mark, .mock[data-app="shopee"] .app-head .app-mark, .mock[data-app="grab"] .app-head .app-mark { display: none; }
+.mock[data-app="facebook"] .app-head .app-mark, .mock[data-app="shopee"] .app-head .app-mark, .mock[data-app="grab"] .app-head .app-mark,
+.mock[data-app="whatsapp"] .app-head .app-mark { display: none; }
+.mock[data-app="whatsapp"] .app-title-main { font-size: 1.45rem; letter-spacing: -0.02em; }
 .mock[data-app="wechat"] .app-head { justify-content: center; }
 .mock[data-app="wechat"] .app-head .app-mark { display: none; }
 .mock[data-app="wechat"] .app-title { flex: 0 1 auto; text-align: center; font-weight: 600; }
@@ -832,14 +840,25 @@ svg { flex-shrink: 0; }
 .app-tabs { display: flex; justify-content: space-around; align-items: center; min-height: 58px; padding: 4px 6px; background: var(--a-head); color: var(--m-text); box-shadow: 0 -1px 0 var(--m-line); }
 .mock[data-app="shopee"] .app-tabs, .mock[data-app="grab"] .app-tabs, .mock[data-app="telegram"] .app-tabs { background: #fff; }
 .mock[data-app="tiktok"] .app-tabs { background: #000; color: #fff; box-shadow: none; }
-.app-tab { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 50px; height: 46px; border-radius: 14px; }
+.app-tab { position: relative; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-width: 50px; padding: 2px 2px; border-radius: 14px; }
 .app-tab svg { width: 26px; height: 26px; stroke-width: 2.1; }
+.app-tab-ic { display: inline-flex; align-items: center; justify-content: center; width: 50px; height: 30px; border-radius: 16px; }
+.app-tab-label { max-width: 72px; font-size: 13px; font-weight: 600; line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--m-muted); }
+.app-tab:first-child .app-tab-label { color: inherit; }
+.mock[data-app="tiktok"] .app-tab-label { color: #ddd; }
+/* No words under Facebook's tabs, nor under the big button in the middle of five. */
+.mock[data-app="facebook"] .app-tab-label,
+.mock[data-app="grab"] .app-tabs:has(.app-tab:nth-child(5)) .app-tab:nth-child(3) .app-tab-label,
+.mock[data-app="tiktok"] .app-tab:nth-child(3) .app-tab-label,
+.mock[data-app="youtube"] .app-tabs:has(.app-tab:nth-child(5)) .app-tab:nth-child(3) .app-tab-label { display: none; }
 .app-tab:first-child { color: var(--a); }
 .mock[data-app="tiktok"] .app-tab:first-child { color: #fff; }
 
 /* Lived-in details: coloured avatars and pictures, times, unread counts, banners, floating buttons.
- * All decoration is aria-hidden and has no words, so it needs no translation. */
+ * All decoration is aria-hidden; its few words come from DECOR in MockPhone.tsx, in the reply language. */
 .app-content { position: relative; }
+.app-emoji { font-family: "Noto Color Emoji", "Apple Color Emoji", "Segoe UI Emoji", sans-serif; font-style: normal; line-height: 1; }
+.app-avatar-big .app-emoji { font-size: 30px; }
 .mock[data-app] .mock-avatar { color: #fff; }
 .mock[data-app] .mock-avatar svg { stroke-width: 2.2; }
 .app-avatar-big { width: 50px; height: 50px; }
@@ -857,7 +876,11 @@ svg { flex-shrink: 0; }
 .app-fake-search { display: flex; align-items: center; height: 42px; margin: 4px 12px 8px; padding: 0 14px; border-radius: 21px; background: #f0f2f5; color: var(--m-muted); }
 .mock[data-app="wechat"] .app-fake-search { margin: 0; padding: 6px 10px; height: auto; border-radius: 0; background: #ededed; justify-content: center; }
 .mock[data-app="wechat"] .app-fake-search::before { content: ""; position: absolute; }
-.app-fake-search svg { width: 20px; height: 20px; }
+.app-fake-search svg { width: 20px; height: 20px; flex: 0 0 auto; }
+.app-fake-search > span { margin-left: 10px; font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.app-wa-chips { display: flex; gap: 6px; padding: 0 12px 6px; overflow: hidden; }
+.app-wa-chips i { flex: 0 0 auto; font-style: normal; font-size: 14px; font-weight: 600; padding: 5px 12px; border-radius: 16px; background: #f0f2f5; color: #54656f; }
+.app-wa-chips i:first-child { background: #d9fdd3; color: #0a6e3d; }
 .mock[data-app="wechat"] .app-fake-search svg { width: 100%; height: 34px; padding: 8px; border-radius: 6px; background: #fff; }
 
 .app-chips { display: flex; gap: 8px; padding: 2px 12px 10px; }
@@ -906,19 +929,22 @@ svg { flex-shrink: 0; }
 .mock[data-app="grab"] .app-tiles { order: 0; padding: 12px 6px 4px; gap: 6px 2px; }
 .mock[data-app="grab"] .app-tile-ic { background: none; width: 50px; height: 50px; }
 .mock[data-app="grab"] .app-tile-ic svg { width: 40px; height: 40px; stroke-width: 1.8; fill: color-mix(in srgb, currentColor 22%, transparent); }
+.mock[data-app="grab"] .app-tile-ic .app-emoji { font-size: 42px; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.18)); }
 .app-dots { order: 1; display: flex; justify-content: center; gap: 4px; padding: 4px 0 10px; }
 .app-dots i { width: 22px; height: 5px; border-radius: 3px; background: #222; }
 .app-dots i + i { width: 5px; background: #bbb; }
-.app-banner-grab { order: 2; display: flex; flex-direction: column; justify-content: center; gap: 8px; margin: 4px 12px 12px; padding: 14px 16px; height: auto; min-height: 104px; border-radius: 16px; background: linear-gradient(120deg, #e9d8ff, #d6c2ff); }
-.app-banner-grab i { display: block; height: 14px; width: 62%; border-radius: 7px; background: #6b3fc9; opacity: 0.75; }
-.app-banner-grab i + i { width: 48%; }
-.app-banner-grab b { display: block; width: 96px; height: 32px; border-radius: 16px; background: #fff; }
+.app-banner-grab { order: 2; position: relative; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 10px; margin: 4px 12px 12px; padding: 14px 16px; height: auto; min-height: 104px; border-radius: 16px; background: linear-gradient(120deg, #efe3ff, #dcc8ff); overflow: hidden; }
+.app-banner-grab i { max-width: 64%; font-style: normal; font-size: 18px; font-weight: 800; line-height: 1.15; color: #5b2bb5; }
+.app-banner-grab b { padding: 6px 16px; border-radius: 16px; background: #fff; color: #222; font-size: 15px; font-weight: 700; }
+.app-banner-grab .app-emoji { position: absolute; right: 14px; top: 50%; transform: translateY(-50%) rotate(-8deg); font-size: 60px; }
 .app-food { order: 3; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 0 12px 12px; }
 .app-food > span { display: flex; flex-direction: column; gap: 6px; padding-bottom: 8px; border-radius: 12px; overflow: hidden; box-shadow: 0 0 0 1px #e6e6e6; }
-.app-food .app-thumb { aspect-ratio: 1; }
-.app-food .app-thumb i { position: absolute; left: 0; bottom: 0; width: 70%; height: 22px; border-radius: 0 11px 0 0; background: #f26b1d; }
-.app-food b { display: block; height: 12px; margin: 0 8px; width: 75%; border-radius: 6px; background: #d9d9d9; }
-.app-food b + b { width: 45%; background: #f6c344; }
+.app-food .app-thumb { aspect-ratio: 16 / 11; display: flex; align-items: center; justify-content: center; }
+.app-food .app-thumb .app-emoji { font-size: 74px; filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.2)); }
+.app-food .app-thumb i { position: absolute; left: 0; bottom: 0; padding: 3px 10px; border-radius: 0 11px 0 0; background: #f26b1d; color: #fff; font-style: normal; font-size: 13px; font-weight: 700; white-space: nowrap; }
+.app-food b { margin: 0 8px; font-size: 15px; font-weight: 750; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.app-food small { display: flex; justify-content: space-between; margin: 0 8px; font-size: 13px; color: #555; }
+.app-food small::first-letter { color: #f6b100; }
 .mock[data-app="grab"] .app-tabs { overflow: visible; }
 .mock[data-app="grab"] .app-tab:first-child { color: var(--a); }
 .mock[data-app="grab"] .app-tab:first-child svg { fill: color-mix(in srgb, var(--a) 25%, transparent); }
@@ -930,7 +956,9 @@ svg { flex-shrink: 0; }
 .app-fab { position: absolute; right: 14px; bottom: 14px; width: 56px; height: 56px; border-radius: 16px; display: inline-flex; align-items: center; justify-content: center; background: var(--a); color: #fff; box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25); }
 .mock[data-app="telegram"] .app-fab { border-radius: 50%; background: #3390ec; }
 .app-fab svg { width: 26px; height: 26px; }
-.mock[data-app="whatsapp"] .app-tab:first-child, .mock[data-app="telegram"] .app-tab:first-child { background: color-mix(in srgb, var(--a) 18%, transparent); border-radius: 18px; width: 64px; height: 36px; color: var(--m-text); }
+.mock[data-app="whatsapp"] .app-tab:first-child, .mock[data-app="telegram"] .app-tab:first-child { color: var(--m-text); }
+.mock[data-app="whatsapp"] .app-tab:first-child .app-tab-ic, .mock[data-app="telegram"] .app-tab:first-child .app-tab-ic { background: color-mix(in srgb, var(--a) 22%, transparent); width: 60px; }
+.mock[data-app="whatsapp"] .app-tab:first-child .app-tab-label { font-weight: 750; }
 
 /* TikTok: a coloured video behind everything, caption bottom left, rail on the right. */
 .mock[data-app="tiktok"] .mock-screen { background: radial-gradient(120% 70% at 30% 45%, #3d5a80 0%, #293241 45%, #111318 100%); }
