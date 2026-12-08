@@ -35,7 +35,7 @@ export interface Quote {
   say: string;
 }
 
-interface Message {
+export interface Message {
   role: "user" | "assistant";
   text: string;
   quote?: Quote;
@@ -59,6 +59,11 @@ interface Props {
 }
 
 const memory = new Map<string, Message[]>();
+
+/** Dev pages only (#/thumb): start a conversation with sample messages. */
+export function seedChat(key: string, messages: Message[]): void {
+  memory.set(key, messages);
+}
 
 /** What the home page hands to the chat page: words she said, a photo she picked, or "open the keyboard". */
 export interface HandOff {

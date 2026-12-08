@@ -71,7 +71,7 @@ import {
   Bus,
   type LucideIcon,
 } from "lucide-react";
-import type { Gesture, MockApp, MockScreen, Phone, ScreenIcon, ScreenItem } from "../shared/types.ts";
+import type { Gesture, Lang, MockApp, MockScreen, Phone, ScreenIcon, ScreenItem } from "../shared/types.ts";
 import { useApp } from "../lib/app.tsx";
 import { GESTURE_ICON } from "../lib/icons.tsx";
 import { frameFor, skinFor } from "../lib/mockPhones.ts";
@@ -174,7 +174,7 @@ interface Props {
  * circled (docs/DESIGN.md §17.1). Used when no real screenshot exists. Every label is real text.
  */
 export function MockPhone({ screen, phone, gesture = "tap" }: Props) {
-  const { t } = useApp();
+  const { t, lang } = useApp();
   const frame = frameFor(phone);
   const { layout, items, bar = [], target } = screen;
   const isTarget = (area: MockScreen["target"]["area"], i: number) => target.area === area && target.index === i;
@@ -195,7 +195,7 @@ export function MockPhone({ screen, phone, gesture = "tap" }: Props) {
 
   let body: ReactNode;
   if (layout === "app" && screen.app) {
-    body = <AppScreen screen={screen} app={screen.app} isTarget={isTarget} ring={ring} />;
+    body = <AppScreen screen={screen} app={screen.app} lang={lang} isTarget={isTarget} ring={ring} />;
   } else if (layout === "dialog") {
     body = (
       <div className="mock-dialog-wrap">
@@ -259,18 +259,20 @@ export function MockPhone({ screen, phone, gesture = "tap" }: Props) {
       </div>
     );
   } else {
-    // list (Settings-style) and app (inside an app) share the header + rows shape.
+    // list (Settings-style) and app (inside an app) share the header + rows shape. The Settings
+    // main page has a big title, no back arrow and a search box instead of the magnifier.
+    const home = layout === "list" && SETTINGS_TITLE.test(screen.title ?? "");
     body = (
       <>
-        <div className={`mock-head mock-head-${layout}`}>
-          {layout === "list" && <ArrowLeft className="mock-head-back" aria-hidden />}
+        <div className={`mock-head mock-head-${layout} ${home ? "mock-head-home" : ""}`}>
+          {layout === "list" && !home && <ArrowLeft className="mock-head-back" aria-hidden />}
           <span className="mock-title">{screen.title ?? ""}</span>
           {bar.length > 0 && (
             <span className="mock-bar">
               {bar.map((b, i) => (
-                <span key={i} className={`mock-bar-btn ${isTarget("bar", i) ? "is-target" : ""}`} title={b.label}>
+                <span key={i} className={`mock-bar-btn ${home && b.icon === "search" ? "mock-searchbox" : ""} ${isTarget("bar", i) ? "is-target" : ""}`} title={b.label}>
                   <ItemIcon icon={b.icon} fallback={Circle} />
-                  <span className="sr-only">{b.label}</span>
+                  <span className={home && b.icon === "search" ? "" : "sr-only"}>{b.label}</span>
                   {ring(isTarget("bar", i))}
                 </span>
               ))}
@@ -344,15 +346,46 @@ const THUMB = [
 const TIMES = ["10:24", "09:51", "08:15", "07:02", "06:40", "05:12"];
 const TILE = ["#00a650", "#f08a12", "#e5483d", "#2f7cf6", "#9b59b6", "#11a3a3"];
 const DURATIONS = ["12:34", "8:05", "21:47", "3:16", "15:02", "6:58"];
+// Pictures from the colour emoji font stand in for profile photos and Grab's drawn icons.
+const FACES = ["👨🏻", "👩🏻", "👴🏽", "👵🏻", "🧑🏾", "👩🏽"];
+const FOOD = [
+  { name: "Nasi Lemak Ayam", pic: "🍛", bg: "linear-gradient(135deg, #ffd59e, #f29e4c)", off: 3, stars: "4.5", km: "0.8km" },
+  { name: "Tom Yam Seafood", pic: "🍜", bg: "linear-gradient(135deg, #ffb59e, #e0603b)", off: 7, stars: "4.7", km: "2.5km" },
+];
+
+/** Grab's service pictures, by the tile's name in any language, else by its icon. */
+function grabPicture(it: ScreenItem): string {
+  const l = it.label.toLowerCase();
+  if (/food|美食|外卖|makan|உணவு/.test(l)) return "🍳";
+  if (/mall|商城|மால்/.test(l)) return "🛍️";
+  if (/mart|超市|kedai/.test(l)) return "🛒";
+  if (/express|快递|kurier|courier/.test(l)) return "📦";
+  if (/dine|堂食/.test(l)) return "🍔";
+  if (/map|地图|peta|வரைபடம்/.test(l)) return "🗺️";
+  return ({ car: "🚗", cart: "🛒", store: "🏪", download: "📦", location: "🗺️", home: "🏠", clock: "⏰", star: "⭐", calendar: "📅", gallery: "🖼️" } as Partial<Record<ScreenIcon, string>>)[it.icon ?? "car"] ?? "🚗";
+}
+
+/** The title of the Settings main page, in the four languages. */
+const SETTINGS_TITLE = /^(settings|设置|設定|tetapan|அமைப்புகள்)$/i;
+
+/** Words printed on fixed parts of an app's main page (never circled), in the reply language. */
+const DECOR: Record<Lang, { waSearch: string; waChips: string[]; grabBanner: string; grabJoin: string; grabOff: (rm: number) => string }> = {
+  en: { waSearch: "Ask Meta AI or Search", waChips: ["All", "Unread", "Favourites", "Groups"], grabBanner: "Earn GrabCoins as you ride", grabJoin: "Join now", grabOff: (rm) => `RM${rm}.00 off` },
+  zh: { waSearch: "询问 Meta AI 或搜索", waChips: ["全部", "未读", "收藏", "群组"], grabBanner: "坐车赚 GrabCoins", grabJoin: "立即参加", grabOff: (rm) => `减 RM${rm}.00` },
+  ms: { waSearch: "Tanya Meta AI atau Cari", waChips: ["Semua", "Belum dibaca", "Kegemaran", "Kumpulan"], grabBanner: "Kumpul GrabCoins setiap kali naik", grabJoin: "Sertai sekarang", grabOff: (rm) => `Diskaun RM${rm}.00` },
+  ta: { waSearch: "Meta AI-யிடம் கேளுங்கள் அல்லது தேடுங்கள்", waChips: ["அனைத்தும்", "படிக்காதவை", "பிடித்தவை", "குழுக்கள்"], grabBanner: "பயணம் செய்து GrabCoins பெறுங்கள்", grabJoin: "இப்போது சேருங்கள்", grabOff: (rm) => `RM${rm}.00 தள்ளுபடி` },
+};
 
 /** Inside one of the MOCK_APPS: its header, its main-page shape, and its bottom tabs. */
-function AppScreen({ screen, app, isTarget, ring }: {
+function AppScreen({ screen, app, lang, isTarget, ring }: {
   screen: MockScreen;
   app: MockApp;
+  lang: Lang;
   isTarget: (area: Area, i: number) => boolean;
   ring: (on: boolean) => ReactNode;
 }) {
   const look = APP_LOOK[app];
+  const d = DECOR[lang];
   const { items, bar = [], tabs = [], search } = screen;
   const typed = !!search; // text in the search box: the rows are search suggestions
   const inner = !!screen.view; // a page inside the app: no main-page extras, a back arrow
@@ -390,7 +423,7 @@ function AppScreen({ screen, app, isTarget, ring }: {
     content = items.map((it, i) => (
       <div key={i} className={cls("mock-row app-chat", i, it)}>
         <span className="mock-avatar app-avatar-big" style={{ background: AVATAR[i % AVATAR.length] }}>
-          <ItemIcon icon={it.icon} fallback={UserRound} />
+          {!it.icon || it.icon === "group" ? <span className="app-emoji">{it.icon ? "👨‍👩‍👧" : FACES[i % FACES.length]}</span> : <ItemIcon icon={it.icon} fallback={UserRound} />}
           {it.selected && (
             <span className="mock-avatar-check">
               <Check />
@@ -465,7 +498,9 @@ function AppScreen({ screen, app, isTarget, ring }: {
       <div className="app-tiles">
         {items.map((it, i) => (
           <div key={i} className={cls("app-tile", i, it)}>
-            <span className="app-tile-ic" style={{ color: TILE[i % TILE.length] }}><ItemIcon icon={it.icon} fallback={Circle} /></span>
+            <span className="app-tile-ic" style={{ color: TILE[i % TILE.length] }}>
+              {app === "grab" ? <span className="app-emoji">{grabPicture(it)}</span> : <ItemIcon icon={it.icon} fallback={Circle} />}
+            </span>
             <span className="mock-label">{it.label}</span>
             {ring(isTarget("items", i))}
           </div>
@@ -502,10 +537,15 @@ function AppScreen({ screen, app, isTarget, ring }: {
     );
   }
 
-  // Fixed parts of each app's main page that are never pressed in a step (no text, so no language).
+  // Fixed parts of each app's main page that are never pressed in a step (their few words are in DECOR).
   const decor: ReactNode = typed || inner || (app === "facebook" && !mainPage) ? null : (
     {
-      whatsapp: <span className="app-fake-search" aria-hidden><Search /></span>,
+      whatsapp: (
+        <>
+          <span className="app-fake-search" aria-hidden><Search /><span>{d.waSearch}</span></span>
+          <span className="app-wa-chips" aria-hidden>{d.waChips.map((c) => <i key={c}>{c}</i>)}</span>
+        </>
+      ),
       wechat: <span className="app-fake-search" aria-hidden><Search /></span>,
       telegram: null,
       youtube: <span className="app-chips" aria-hidden><i /><i /><i /><i /></span>,
@@ -528,12 +568,20 @@ function AppScreen({ screen, app, isTarget, ring }: {
       grab: (
         <>
           <span className="app-dots" aria-hidden><i /><i /></span>
-          <span className="app-banner app-banner-grab" aria-hidden><i /><i /><b /></span>
+          <span className="app-banner app-banner-grab" aria-hidden>
+            <i>{d.grabBanner}</i>
+            <b>{d.grabJoin}</b>
+            <span className="app-emoji">🎁</span>
+          </span>
           <span className="app-food" aria-hidden>
-            {[0, 1].map((k) => (
-              <span key={k}>
-                <span className="app-thumb" style={{ background: THUMB[k * 4] }}><i /></span>
-                <b /><b />
+            {FOOD.map((f) => (
+              <span key={f.name}>
+                <span className="app-thumb" style={{ background: f.bg }}>
+                  <span className="app-emoji">{f.pic}</span>
+                  <i>{d.grabOff(f.off)}</i>
+                </span>
+                <b>{f.name}</b>
+                <small>★ {f.stars}<span>{f.km}</span></small>
               </span>
             ))}
           </span>
@@ -592,8 +640,8 @@ function AppScreen({ screen, app, isTarget, ring }: {
         <div className="app-tabs">
           {tabs.map((b, i) => (
             <span key={i} className={`app-tab ${isTarget("tabs", i) ? "is-target" : ""}`} title={b.label}>
-              <ItemIcon icon={b.icon} fallback={Circle} />
-              <span className="sr-only">{b.label}</span>
+              <span className="app-tab-ic"><ItemIcon icon={b.icon} fallback={Circle} /></span>
+              <span className="app-tab-label">{b.label}</span>
               {ring(isTarget("tabs", i))}
             </span>
           ))}

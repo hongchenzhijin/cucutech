@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/readme/cover.jpg" alt="CucuTech: “Where do I tap?” in English, Chinese, Malay and Tamil, beside three phones: the CucuTech home screen, CucuTech circling Map inside Grab, and a chat answer with the WhatsApp chat to hold circled" width="100%">
+  <img src="docs/readme/cover.jpg" alt="CucuTech, phone help for grandparents, in Chinese, Malay, Tamil and English. Three phones: press and ask out loud on the CucuTech home page, find a clinic with Grab with Map circled, and pin a chat in WhatsApp with the pin circled"" width="100%">
 </p>
 
 <h1 align="center">CucuTech</h1>
@@ -7,7 +7,6 @@
 <p align="center">
   <a href="https://ilmu-b34ed.web.app"><img alt="Try it in your browser" src="https://img.shields.io/badge/Try_it-in_your_browser-1d5b3f?style=for-the-badge"></a>
   <a href="docs/demo/cucutech-demo.mp4"><img alt="Watch the web and Android demo" src="https://img.shields.io/badge/Watch-the_demo-e46f0c?style=for-the-badge"></a>
-  <a href="android/"><img alt="CucuHelp Android helper" src="https://img.shields.io/badge/Android-CucuHelp_helper-2a7550?style=for-the-badge"></a>
 </p>
 
 <p align="center">中文 · Bahasa Melayu · தமிழ் · English<br><sub>Built for the <b>ILMUcode · Jom Bina Hackathon</b></sub></p>
