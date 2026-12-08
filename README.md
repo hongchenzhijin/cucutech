@@ -7,7 +7,6 @@
 <p align="center">
   <a href="https://ilmu-b34ed.web.app"><img alt="Try it in your browser" src="https://img.shields.io/badge/Try_it-in_your_browser-1d5b3f?style=for-the-badge"></a>
   <a href="docs/demo/cucutech-demo.mp4"><img alt="Watch the web and Android demo" src="https://img.shields.io/badge/Watch-the_demo-e46f0c?style=for-the-badge"></a>
-  <a href="android/"><img alt="CucuHelp Android helper" src="https://img.shields.io/badge/Android-CucuHelp_helper-2a7550?style=for-the-badge"></a>
 </p>
 
 <p align="center">中文 · Bahasa Melayu · தமிழ் · English<br><sub>Built for the <b>ILMUcode · Jom Bina Hackathon</b></sub></p>
